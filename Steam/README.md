@@ -11,7 +11,7 @@
 ## Change the text
 
 1. Edit `texts/english.json`.
-2. Push to `develop`. The workflow "Steam texts" translates only the changed texts and saves them there. It needs the secret `CLAUDE_CODE_OAUTH_TOKEN`, which `claude setup-token` prints.
+2. Push to `develop`. The workflow "Steam texts" translates only the changed texts and saves them there. For another branch start it by hand on GitHub and choose the branch. It needs the secret `CLAUDE_CODE_OAUTH_TOKEN`, which `claude setup-token` prints.
 
 `node Tools/steam.mjs --translate` does the same on a computer with Claude Code. You can also correct a translation by hand: it stays until its English text changes. If you translate a changed text yourself, run `node Tools/steam.mjs --accept german`.
 

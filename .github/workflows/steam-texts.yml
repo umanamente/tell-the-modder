@@ -1,6 +1,7 @@
 name: Steam texts
 
-# Translates the changed texts of the Workshop page and saves them in develop. See Steam/README.md.
+# Translates the changed texts of the Workshop page and saves them in the same branch. See Steam/README.md.
+# It starts by itself in develop, and by hand in another branch.
 on:
   push:
     branches: [develop]
@@ -18,7 +19,6 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
-        with: { ref: develop }
       - name: Translate
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -31,14 +31,14 @@ jobs:
           npm install --global --no-audit --no-fund @anthropic-ai/claude-code@2.1.358
           node Tools/steam.mjs --translate
       # Finished languages are saved also when another one failed.
-      - name: Save in develop
+      - name: Save
         if: ${{ !cancelled() }}
         run: |
           git add Steam/texts
           if git diff --cached --quiet; then echo "Nothing has changed."; exit; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m "docs(steam): translate the changed texts"
-          git pull -q --rebase origin develop
-          git push origin HEAD:develop
+          git pull -q --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
       - name: Check that the captions fit into the picture
         if: ${{ !cancelled() }}
         run: |
