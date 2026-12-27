@@ -5668,6 +5668,8 @@
   <mod steam="3862601831" package="shunter.plushtoys" github="sam-hunt/PlushToys" name="Plush Toys!" />
   <mod steam="3862651968" package="Lilly.Clothes" github="RimWorldLilly/Lilly-Clothes" sure="no" name="Lilly-Clothes - 옷 395벌 / 모자 40개 / 헤어 19개" />
   <mod steam="3862705349" package="zirize.AreaFilter" github="zirize/RimWorld-AreaFilter" sure="no" name="Area = Group: Pawn Filter" />
+  <mod steam="3862714758" package="w0bderful.wolfeindefectorlegionce" github="w0bderful/Wolfein-Defector-Legion-CE" sure="no" name="Wolfein Rebel - Defector Legion CE Patch" />
+  <mod steam="3862754057" package="w0bderful.kiiroequipmentce" github="w0bderful/Kiiro-Equipment-CE" sure="no" name="Kiiro Equipment Expansion CE" />
   <mod steam="3862857237" package="keitetsu.VanillaRecyclingExpanded.german" github="stotzem/VanillaRecyclingExpandedGerman" sure="no" name="Vanilla Recycling Expanded German / Deutsch (1.7)" />
   <mod steam="3862907330" package="Lilly.EquipmentDefPresetCreator" github="RimWorldLilly/Lilly-Equipment-Def-Preset-Creator" sure="no" name="Lilly Equipment Def Preset Creator" />
   <mod steam="3862908617" package="Lilly.QuantumBed" github="RimWorldLilly/Lilly-Quantum-Bed" sure="no" name="Lilly Quantum Bed" />
