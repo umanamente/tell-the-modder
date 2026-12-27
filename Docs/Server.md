@@ -1,31 +1,82 @@
 # Run your report server
 
-With a server of your own, players send a report with one button and read your answer in the game. The server turns each report into an issue in your private GitHub repository. It runs on the free plan of Cloudflare, without a payment card.
+With a server of your own, players send a report with one button and read your answer in the game. The server turns each report into an issue in your private GitHub repository. It runs on the free plan of Cloudflare, without a payment card, or on a computer of your own. One server can serve all your mods.
 
-You need a GitHub account and a Cloudflare account. One server can serve all your mods.
+## Before you start
 
-## Set it up
+1. [Create a private GitHub repository](https://github.com/new?name=my-mod-reports&visibility=private) for the reports. It stays empty, you put no code there.
+2. [Create a GitHub token](https://github.com/settings/personal-access-tokens/new?name=Tell+the+Modder&expires_in=366&issues=write). Under "Repository access" choose "Only select repositories" and pick that repository. The permission "Issues: read and write" is already filled in. Copy the token.
 
-1. Create a **private** GitHub repository for the reports, for example `my-mod-reports`.
-2. [Create a GitHub token](https://github.com/settings/personal-access-tokens/new?name=Tell+the+Modder&expires_in=366&issues=write). Under "Repository access" choose "Only select repositories" and pick that repository. The permission "Issues: read and write" is already filled in.
-3. Deploy the server:
+Then choose one way:
 
-   [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/umanamente/tell-the-modder/tree/main/Server)
+| Way | Good for you if | You need |
+|---|---|---|
+| [A. Button](#a-button) | you want to do everything in the browser | a free Cloudflare account |
+| [B. One command](#b-one-command) | you want easy updates and no second repository | a free Cloudflare account, Node.js |
+| [C. Your own computer](#c-your-own-computer) | you already have a server | Docker, a domain |
 
-   Enter the repository as `REPOSITORY`, for example `owner/my-mod-reports`, and the token as `GITHUB_TOKEN`.
-4. Open the address of the server. The page says that it is ready, or which step is missing.
-5. Copy the line from that page into `About/TellTheModder.xml` of your mod. See [Connect your mod](Connect.md).
+You can also [let an AI agent do it](ServerForAgents.md).
 
-### Without the button
+## A. Button
 
-You need Node.js 22 and pnpm. Write your repository into `Server/wrangler.toml`, then run in the folder `Server`:
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/umanamente/tell-the-modder/tree/main/Server)
 
-```powershell
-pnpm install
-pnpm wrangler login
-pnpm run deploy
-pnpm wrangler secret put GITHUB_TOKEN
+1. Click the button and sign in to Cloudflare and GitHub.
+2. Enter your reports repository as `REPOSITORY`, for example `owner/my-mod-reports`, and the token as `GITHUB_TOKEN`. Leave the rest as it is.
+3. Wait for the end and open the address of the server. The page says that it is ready, or which step is missing.
+
+Cloudflare puts a copy of the server code into your GitHub account. It is a second repository, not the one with the reports. You need not touch it.
+
+## B. One command
+
+1. Install [Node.js](https://nodejs.org), version 22.13 or newer.
+2. [Download this repository](https://github.com/umanamente/tell-the-modder/archive/refs/heads/main.zip), unpack it and open a terminal in its folder `Server`.
+3. Run:
+
+   ```
+   node setup.mjs
+   ```
+
+The script asks for the repository and the token, opens Cloudflare in the browser for the sign-in, and does the rest.
+
+To update the server later, download the new version and run `node setup.mjs --update`. Reports, settings and the token stay.
+
+## C. Your own computer
+
+The computer must always be on, with ports 80 and 443 open, and a domain must point to it. The game sends reports only to `https` addresses.
+
+1. [Download this repository](https://github.com/umanamente/tell-the-modder/archive/refs/heads/main.zip) and unpack it.
+2. In the folder `Server`, copy `.env.example` to `.env` and fill it in:
+
+   ```
+   GITHUB_TOKEN=github_pat_...
+   REPOSITORY=owner/my-mod-reports
+   DOMAIN=reports.example.com
+   ```
+3. Run in that folder:
+
+   ```
+   docker compose up -d
+   ```
+4. Open `https://reports.example.com`. The page says that the server is ready, or which step is missing.
+
+Caddy, a small web server, starts together with the report server and gets the certificate itself. If you already have a web server, run `docker compose up -d server` and forward your domain to `127.0.0.1:8787`. Your web server must add the header `X-Forwarded-For`, otherwise all players share one daily limit.
+
+To update, replace the folder but keep `.env`, then run `docker compose up -d --build`. The reports are in the Docker volume `reports`.
+
+Without Docker, `npm start` in the folder `Server` does the same as `docker compose up -d server`. It needs only Node.js and keeps the reports in the folder `data`.
+
+## Connect your mod
+
+The page of the server shows one line. Put it into `About/TellTheModder.xml` of your mod:
+
+```xml
+<TellTheModder>
+  <server>https://reports.example.com</server>
+</TellTheModder>
 ```
+
+In your reports repository there is now an issue "The report server is connected". Start the game and send yourself a report to see the rest. More lines for the file are in [Connect your mod](Connect.md).
 
 ## Answer a player
 
@@ -53,7 +104,16 @@ Players see the state of their report. It follows from the issue:
 
 ## Limits
 
-The variables of the Worker set how many reports are accepted: 5 a day from one player and 200 a day in total. Files are deleted after 90 days. The free storage holds 1 GB, about a hundred reports of the largest size. When it is full, reports still arrive, but without files.
+| Setting | Without it | Meaning |
+|---|---|---|
+| `PER_SENDER_DAILY` | 5 | Reports from one player in a day |
+| `TOTAL_DAILY` | 200 | Reports in a day |
+| `ARCHIVE_BYTES` | 10485760 | Largest file of a report. The game sends at most 10 MB |
+| `ARCHIVE_DAYS` | 90 | Days until the files of a report are deleted |
+
+After the button, change them in the settings of the Worker on Cloudflare. In the other two ways write them into `.env` and run the command again.
+
+The free storage of Cloudflare holds 1 GB, about a hundred reports of the largest size. When it is full, reports still arrive, but without files.
 
 If the server refuses reports, the game says so before the player sends anything and offers GitHub or Steam.
 
@@ -64,3 +124,7 @@ Reports hold data of players: what they wrote, their log and mod list, a screens
 The server never stores the network address of a player. It keeps a hash for the daily limit, which changes every day and is removed after two days.
 
 The token expires after a year at most. Two weeks before that day the server opens an issue to remind you.
+
+## Replace the token
+
+Create a new token as above. After the button, put it into the settings of the Worker on Cloudflare as `GITHUB_TOKEN`. In the other two ways run the command from the setup again with the new token.

@@ -1,0 +1,21 @@
+# docker compose up -d           the server and Caddy, which gets the https certificate for DOMAIN itself
+# docker compose up -d server    only the server on 127.0.0.1:8787, for a web server that you already have
+services:
+  server:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports: ["127.0.0.1:8787:8787"]
+    volumes: ["reports:/data"]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [server]
+    command: caddy reverse-proxy --from ${DOMAIN:?Write DOMAIN into .env} --to server:8787
+    ports: ["80:80", "443:443"]
+    volumes: ["certificates:/data"]
+
+volumes:
+  reports:
+  certificates:

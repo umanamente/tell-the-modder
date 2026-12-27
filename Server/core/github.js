@@ -37,7 +37,7 @@ export async function inspect(settings) {
 
 async function call(settings, path, options = {}) {
   const response = await request(settings, `/${path}`, options);
-  if (!response.ok) throw new Error(`GitHub answered ${response.status}`);
+  if (!response.ok) throw Object.assign(new Error(`GitHub answered ${response.status}`), { status: response.status });
   return response.json();
 }
 

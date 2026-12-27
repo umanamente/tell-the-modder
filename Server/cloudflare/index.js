@@ -1,5 +1,6 @@
 import { createRelay } from '../core/relay.js';
-import { D1Reports, KvFiles, schema } from './storage.js';
+import { SqlReports, schema } from '../core/sql.js';
+import { KvFiles } from './storage.js';
 
 let tables = null;
 
@@ -11,7 +12,7 @@ async function relay(env) {
     throw error;
   }
   return createRelay({
-    reports: new D1Reports(env.DB),
+    reports: new SqlReports(env.DB),
     files: new KvFiles(env.ARCHIVES),
     settings: {
       repository: env.REPOSITORY,

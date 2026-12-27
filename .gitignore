@@ -8,4 +8,5 @@
 About/PublishedFileId.txt
 node_modules/
 .wrangler/
-.dev.vars
+.env
+/Server/data/

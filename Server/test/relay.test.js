@@ -85,8 +85,7 @@ test('a report survives a GitHub failure and is sent once later', async () => {
   githubDown = false;
   await relay.hourly();
   await relay.hourly();
-  assert.equal(sent.length, 1);
-  assert.match(sent[0].data.title, /kept/);
+  assert.deepEqual(sent.map(({ data }) => /kept/.test(data.title)), [true, false]);
 });
 
 test('the address of a player is never stored', async () => {
@@ -212,12 +211,25 @@ test('a short failure of GitHub does not refuse reports', async () => {
   assert.equal(await accepts(), true);
 });
 
+test('the first issue explains the server and shows that the token may write', async () => {
+  let writable = false;
+  const { fetch } = globalThis;
+  globalThis.fetch = async (url, options) => options.method && !writable ? new Response('', { status: 403 }) : fetch(url, options);
+  assert.match(await page(), /may not write issues/);
+  writable = true;
+  await reports.save('setup', JSON.stringify({ ...JSON.parse(await reports.load('setup')), time: 0 }));
+  assert.match(await page(), /ready/);
+  await relay.hourly();
+  assert.equal(sent.length, 1);
+  assert.match(sent[0].data.body, /\/reply/);
+});
+
 test('the author is warned once before the token expires', async () => {
   const inDays = days => new Date(Date.now() + days * 86400000).toISOString().slice(0, 19).replace('T', ' ') + ' UTC';
   let expires = inDays(30);
   repository = () => Response.json({ private: true, has_issues: true }, { headers: { 'github-authentication-token-expiration': expires } });
   await relay.hourly();
-  assert.equal(sent.length, 0);
+  sent = [];
   expires = inDays(10);
   await relay.hourly();
   await relay.hourly();

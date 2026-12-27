@@ -1,22 +1,13 @@
 // Every backend must pass these tests. Add a new one to the list.
 import assert from 'node:assert/strict';
-import { DatabaseSync } from 'node:sqlite';
+import { mkdtempSync, utimesSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
-import { D1Reports, KvFiles, schema } from '../cloudflare/storage.js';
+import { KvFiles } from '../cloudflare/storage.js';
+import { SqlReports } from '../core/sql.js';
+import { DiskFiles, openDatabase } from '../node/storage.js';
 import { MemoryFiles, MemoryReports } from './memory.js';
-
-// D1 is SQLite, so its queries run on the SQLite of Node.
-function d1() {
-  const db = new DatabaseSync(':memory:');
-  for (const statement of schema) db.exec(statement);
-  const prepare = (sql, values = []) => ({
-    bind: (...next) => prepare(sql, next),
-    first: async () => db.prepare(sql).get(...values) ?? null,
-    all: async () => ({ results: db.prepare(sql).all(...values) }),
-    run: async () => { db.prepare(sql).run(...values); },
-  });
-  return { prepare };
-}
 
 function kv() {
   const values = new Map();
@@ -29,9 +20,13 @@ function kv() {
   };
 }
 
+const folder = () => mkdtempSync(join(tmpdir(), 'tell-the-modder-'));
+
 const backends = {
   memory: () => ({ reports: new MemoryReports(), files: new MemoryFiles() }),
-  cloudflare: () => ({ reports: new D1Reports(d1()), files: new KvFiles(kv()) }),
+  // D1 is SQLite, so its queries run on the SQLite of Node.
+  cloudflare: () => ({ reports: new SqlReports(openDatabase(':memory:')), files: new KvFiles(kv()) }),
+  node: () => ({ reports: new SqlReports(openDatabase(':memory:')), files: new DiskFiles(folder()) }),
 };
 
 const limits = { perSender: 2, total: 3 };
@@ -124,3 +119,14 @@ for (const [name, create] of Object.entries(backends)) {
     assert.equal(await files.get(2), null);
   });
 }
+
+test('node: files are deleted when their time is over', async () => {
+  const path = folder(), files = new DiskFiles(path);
+  const stream = () => new Response(new Uint8Array([1])).body;
+  await files.put(1, stream(), 90);
+  await files.put(2, stream(), 90);
+  utimesSync(join(path, '1.zip'), new Date(), new Date(Date.now() - 1000));
+  await files.deleteExpired();
+  assert.equal(await files.get(1), null);
+  assert.notEqual(await files.get(2), null);
+});
