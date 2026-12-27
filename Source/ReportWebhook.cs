@@ -73,7 +73,7 @@ internal static class ReportWebhook
         string Line(string title, string name) => report.GetValueOrDefault(name) is { Length: > 0 } value ? $"\n{title}: {value}" : "";
         string error = report.GetValueOrDefault("firstError", "");
         string text = Cut(report["text"], 1800) + "\n" + Line("Mod", "mod") + (report.GetValueOrDefault("modVersion") is { Length: > 0 } version ? " " + version : "")
-            + Line("Game", "gameVersion") + Line("System", "system") + Line("Contact", "contact") + Line("Steam", "steam")
+            + Line("Game", "gameVersion") + Line("System", "system") + Line("Contact", "contact") + Line("Steam", "steam") + Line("Saved game", "save")
             + (error.Length > 0 ? "\n\nFirst error:\n" + Cut(error, 1200) : "");
         var message = new Dictionary<string, object>
         {

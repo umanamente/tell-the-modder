@@ -5,7 +5,12 @@
   <TellTheModder_Contact>E-mail ou Discord (opcional)</TellTheModder_Contact>
   <TellTheModder_Steam>Anexar meu perfil Steam ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Anexar uma captura de tela</TellTheModder_Picture>
-  <TellTheModder_Save>Anexar o último jogo salvo ({0})</TellTheModder_Save>
+  <TellTheModder_Save>Salvar o último jogo ({0}) no meu drive</TellTheModder_Save>
+  <TellTheModder_SaveSend>Enviar também ao desenvolvedor</TellTheModder_SaveSend>
+  <TellTheModder_SaveWarning>Um jogo salvo contém nomes e textos que você digitou, e outros mods podem guardar dados próprios nele. Qualquer pessoa com o link pode abrir o arquivo.</TellTheModder_SaveWarning>
+  <TellTheModder_SaveKeeping>O jogo salvo está sendo enviado para {0}...</TellTheModder_SaveKeeping>
+  <TellTheModder_SaveKept>O jogo salvo está no seu {0}. Só você pode abri-lo.</TellTheModder_SaveKept>
+  <TellTheModder_SaveFailed>Não foi possível enviar o jogo salvo para {0}. Isso não afeta o relato.</TellTheModder_SaveFailed>
   <TellTheModder_Content>O relato inclui o registro do jogo, a lista de mods, as configurações deste mod e os dados dos objetos selecionados. O nome da sua conta e o do seu computador são removidos do registro. Nada é enviado até você apertar um botão.</TellTheModder_Content>
   <TellTheModder_Send>Enviar relato</TellTheModder_Send>
   <TellTheModder_Working>Aguarde...</TellTheModder_Working>
@@ -14,7 +19,6 @@
   <TellTheModder_Sent>Obrigado! O relato {0} foi enviado.</TellTheModder_Sent>
   <TellTheModder_SentAlone>Obrigado! O relato foi enviado.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>A descrição chegou, mas os arquivos anexados não.</TellTheModder_NoFiles>
-  <TellTheModder_SaveTooLarge>O jogo salvo era grande demais para enviar.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Não foi possível enviar o relato. Verifique sua conexão com a internet e tente de novo.</TellTheModder_Failed>
   <TellTheModder_Limit>O servidor não aceita mais relatos hoje. Tente amanhã.</TellTheModder_Limit>
   <TellTheModder_NotCreated>Não foi possível criar o arquivo do relato. Verifique se há espaço livre no disco.</TellTheModder_NotCreated>
@@ -46,7 +50,7 @@
   <TellTheModder_UploadCode>Seu navegador foi aberto. Digite o código {1} no {0}, ele já foi copiado. O GitHub dá acesso a todos os seus gists, mas o Tell the Modder só adiciona um novo.</TellTheModder_UploadCode>
   <TellTheModder_UploadDone>Pronto. Você pode fechar esta página e voltar ao jogo.</TellTheModder_UploadDone>
   <TellTheModder_UploadFailed>Não foi possível enviar os arquivos para o {0}. Tente de novo ou envie o relato sem os arquivos.</TellTheModder_UploadFailed>
-  <TellTheModder_UploadTexts>O {0} só aceita textos, como o registro e a lista de mods. A imagem e o jogo salvo ficam de fora.</TellTheModder_UploadTexts>
+  <TellTheModder_UploadTexts>O {0} só aceita textos, como o registro e a lista de mods. A imagem fica de fora.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Uma página do GitHub foi aberta, e o seu relato já tem um link para os arquivos.\n\nClique em "Create" na página.\n\nÉ preciso ter uma conta do GitHub, e todos podem ver o relato.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>A página do mod no Steam foi aberta, e o texto do seu relato foi copiado. Ele tem um link para os arquivos.\n\n1. Inicie uma nova discussão.\n2. Clique no campo de texto e pressione Ctrl+V.\n\nTodos podem ver o relato.</TellTheModder_DiscussionLinked>
   <TellTheModder_GitHubUnsure>Este link do GitHub foi encontrado automaticamente. A página pode não pertencer ao autor deste mod.</TellTheModder_GitHubUnsure>

@@ -19,12 +19,12 @@ namespace TellTheModder;
 internal sealed record SignInPage(string Address, string Code = null);
 
 /// <summary>
-/// A place for the files of a report in an account of the player. Its links open for everyone.
+/// A place for the files of a report in an account of the player.
 /// The storages need no game, so the unit tests can run them.
 /// </summary>
 internal abstract class Storage(string name)
 {
-    protected static readonly HttpClient Client = new() { Timeout = TimeSpan.FromMinutes(5) };
+    protected static readonly HttpClient Client = new() { Timeout = TimeSpan.FromMinutes(30) };
 
     /// <summary>The storages of this build. One without the number of a registered app is missing.</summary>
     internal static IReadOnlyList<Storage> All { get; set; } = Create();
@@ -52,8 +52,8 @@ internal abstract class Storage(string name)
     /// <summary>Shows the page to the player and waits for the permission. The browser shows the given text at the end.</summary>
     internal abstract Task SignIn(Action<SignInPage> show, string done, CancellationToken cancel);
 
-    /// <summary>Uploads the zip file of a report and returns its link.</summary>
-    internal abstract Task<string> Upload(string path, string name, CancellationToken cancel);
+    /// <summary>Uploads a zip file and returns its address. Only a shared file opens for everyone with the link.</summary>
+    internal abstract Task<string> Upload(string path, string name, bool share, CancellationToken cancel);
 
     protected void Keep(string key, int seconds) => (access, expires) = (key, DateTime.UtcNow.AddSeconds(seconds - 60));
 

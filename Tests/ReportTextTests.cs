@@ -54,6 +54,9 @@ public sealed class ReportTextTests
         Assert.Contains("https://drive.example/1", address);
         Assert.DoesNotContain("Drag", address);
         Assert.Contains("https://drive.example/1", ReportText.Discussion("x", "facts", "", "https://drive.example/1"));
+        Assert.DoesNotContain("Saved game", address);
+        Assert.Contains("Saved game: https://drive.example/2", ReportText.Discussion("x", "facts", "", save: "https://drive.example/2"));
+        Assert.Contains("Drag the file a.zip here.\n\nSaved game: https://drive.example/2", Uri.UnescapeDataString(ReportText.IssueAddress("https://github.com/owner/mod/issues/new", "a.zip", "x", "facts", "", save: "https://drive.example/2")));
     }
 
     [Fact]

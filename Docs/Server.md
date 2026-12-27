@@ -166,7 +166,7 @@ Players see the state of their report. Without GitHub you choose it on the page.
 |---|---|---|
 | `PER_SENDER_DAILY` | 5 | Reports from one player in a day |
 | `TOTAL_DAILY` | 200 | Reports in a day |
-| `ARCHIVE_BYTES` | 10485760 | Largest file of a report. The game leaves out the save if the file would be larger |
+| `ARCHIVE_BYTES` | 10485760 | Largest file of a report. Version 1.0 of the mod leaves out the save if the file would be larger, later versions send a link to the save instead |
 | `ARCHIVE_DAYS` | 90 | Days until the files of a report are deleted |
 
 After the button, add them as variables in the settings of the Worker on Cloudflare. In the other two ways write them into `.env` and run the command again.

@@ -5,7 +5,12 @@
   <TellTheModder_Contact>Пошта або Discord (необов’язково)</TellTheModder_Contact>
   <TellTheModder_Steam>Додати мій профіль Steam ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Додати знімок екрана</TellTheModder_Picture>
-  <TellTheModder_Save>Додати останнє збереження ({0})</TellTheModder_Save>
+  <TellTheModder_Save>Завантажити збереження ({0}) на мій диск</TellTheModder_Save>
+  <TellTheModder_SaveSend>Надіслати його й розробнику</TellTheModder_SaveSend>
+  <TellTheModder_SaveWarning>У збереженні є імена й тексти, які ви ввели, а інші моди можуть зберігати там свої дані. Файл відкриє кожен, хто має посилання.</TellTheModder_SaveWarning>
+  <TellTheModder_SaveKeeping>Збереження завантажується на {0}...</TellTheModder_SaveKeeping>
+  <TellTheModder_SaveKept>Збереження лежить на вашому {0}. Відкрити його можете лише ви.</TellTheModder_SaveKept>
+  <TellTheModder_SaveFailed>Не вдалося завантажити збереження на {0}. На звіт це не впливає.</TellTheModder_SaveFailed>
   <TellTheModder_Content>Звіт містить журнал гри, список модів, налаштування цього мода й дані вибраних об’єктів. Імена вашого облікового запису та комп’ютера вилучаються з журналу. Нічого не надсилається, доки ви не натиснете кнопку.</TellTheModder_Content>
   <TellTheModder_Send>Надіслати звіт</TellTheModder_Send>
   <TellTheModder_Working>Зачекайте...</TellTheModder_Working>
@@ -14,7 +19,6 @@
   <TellTheModder_Sent>Дякуємо! Звіт {0} надіслано.</TellTheModder_Sent>
   <TellTheModder_SentAlone>Дякуємо! Звіт надіслано.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>Опис надійшов, але додані файли надіслати не вдалося.</TellTheModder_NoFiles>
-  <TellTheModder_SaveTooLarge>Збереження завелике, його надіслати не вдалося.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Звіт не вдалося надіслати. Перевірте підключення до інтернету й спробуйте ще раз.</TellTheModder_Failed>
   <TellTheModder_Limit>Сьогодні сервер більше не приймає звіти. Спробуйте завтра.</TellTheModder_Limit>
   <TellTheModder_NotCreated>Файл звіту створити не вдалося. Перевірте, чи є на диску вільне місце.</TellTheModder_NotCreated>
@@ -46,7 +50,7 @@
   <TellTheModder_UploadCode>Відкрився браузер. Введіть код {1} на {0}, він уже скопійований. GitHub дає доступ до всіх ваших gist, але Tell the Modder лише додає новий.</TellTheModder_UploadCode>
   <TellTheModder_UploadDone>Готово. Цю сторінку можна закрити й повернутися до гри.</TellTheModder_UploadDone>
   <TellTheModder_UploadFailed>Не вдалося завантажити файли на {0}. Спробуйте ще раз або надішліть звіт без завантаження.</TellTheModder_UploadFailed>
-  <TellTheModder_UploadTexts>{0} приймає лише тексти: журнал, список модів тощо. Знімок і збереження не потраплять до звіту.</TellTheModder_UploadTexts>
+  <TellTheModder_UploadTexts>{0} приймає лише тексти: журнал, список модів тощо. Знімок не потрапить до звіту.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Відкрилася сторінка GitHub, посилання на файли вже є у звіті.\n\nНатисніть на сторінці «Create».\n\nПотрібен обліковий запис GitHub, і звіт побачать усі.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Відкрилася сторінка мода у Steam, текст звіту скопійовано. У ньому є посилання на файли.\n\n1. Почніть нове обговорення.\n2. Клацніть поле для тексту й натисніть Ctrl+V.\n\nЗвіт побачать усі.</TellTheModder_DiscussionLinked>
   <TellTheModder_GitHubUnsure>Посилання на GitHub знайдено автоматично. Можливо, сторінка не належить автору цього мода.</TellTheModder_GitHubUnsure>

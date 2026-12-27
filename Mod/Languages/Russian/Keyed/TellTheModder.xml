@@ -5,7 +5,12 @@
   <TellTheModder_Contact>Почта или Discord (необязательно)</TellTheModder_Contact>
   <TellTheModder_Steam>Приложить мой профиль Steam ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Приложить снимок экрана</TellTheModder_Picture>
-  <TellTheModder_Save>Приложить последнее сохранение ({0})</TellTheModder_Save>
+  <TellTheModder_Save>Загрузить сохранение ({0}) на мой диск</TellTheModder_Save>
+  <TellTheModder_SaveSend>Отправить его и разработчику</TellTheModder_SaveSend>
+  <TellTheModder_SaveWarning>В сохранении есть имена и тексты, которые вы ввели, а другие моды могут хранить там свои данные. Файл откроет любой, у кого есть ссылка.</TellTheModder_SaveWarning>
+  <TellTheModder_SaveKeeping>Сохранение загружается на {0}...</TellTheModder_SaveKeeping>
+  <TellTheModder_SaveKept>Сохранение лежит на вашем {0}. Открыть его можете только вы.</TellTheModder_SaveKept>
+  <TellTheModder_SaveFailed>Не удалось загрузить сохранение на {0}. На отчёт это не влияет.</TellTheModder_SaveFailed>
   <TellTheModder_Content>Отчёт содержит журнал игры, список модов, настройки этого мода и данные выбранных объектов. Имена вашей учётной записи и компьютера удаляются из журнала. Ничего не отправляется, пока вы не нажмёте кнопку.</TellTheModder_Content>
   <TellTheModder_Send>Отправить отчёт</TellTheModder_Send>
   <TellTheModder_Working>Подождите...</TellTheModder_Working>
@@ -14,7 +19,6 @@
   <TellTheModder_Sent>Спасибо! Отчёт {0} отправлен.</TellTheModder_Sent>
   <TellTheModder_SentAlone>Спасибо! Отчёт отправлен.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>Описание дошло, но приложенные файлы отправить не удалось.</TellTheModder_NoFiles>
-  <TellTheModder_SaveTooLarge>Сохранение слишком большое, его отправить не удалось.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Отчёт отправить не удалось. Проверьте подключение к интернету и попробуйте ещё раз.</TellTheModder_Failed>
   <TellTheModder_Limit>Сегодня сервер больше не принимает отчёты. Попробуйте завтра.</TellTheModder_Limit>
   <TellTheModder_NotCreated>Файл отчёта создать не удалось. Проверьте, есть ли на диске свободное место.</TellTheModder_NotCreated>
@@ -46,7 +50,7 @@
   <TellTheModder_UploadCode>Открылся браузер. Введите код {1} на {0}, он уже скопирован. GitHub даёт доступ ко всем вашим gist, но Tell the Modder только добавляет новый.</TellTheModder_UploadCode>
   <TellTheModder_UploadDone>Готово. Эту страницу можно закрыть и вернуться в игру.</TellTheModder_UploadDone>
   <TellTheModder_UploadFailed>Не удалось загрузить файлы на {0}. Попробуйте ещё раз или отправьте отчёт без загрузки.</TellTheModder_UploadFailed>
-  <TellTheModder_UploadTexts>{0} принимает только тексты: журнал, список модов и подобное. Снимок и сохранение не попадут в отчёт.</TellTheModder_UploadTexts>
+  <TellTheModder_UploadTexts>{0} принимает только тексты: журнал, список модов и подобное. Снимок не попадёт в отчёт.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Открылась страница GitHub, ссылка на файлы уже есть в отчёте.\n\nНажмите на странице «Create».\n\nНужен аккаунт GitHub, и отчёт увидят все.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Открылась страница мода в Steam, текст отчёта скопирован. В нём есть ссылка на файлы.\n\n1. Нажмите «Начать новое обсуждение».\n2. Щёлкните по полю для текста и нажмите Ctrl+V.\n\nОтчёт увидят все.</TellTheModder_DiscussionLinked>
   <TellTheModder_GitHubUnsure>Ссылка на GitHub найдена автоматически. Возможно, страница не принадлежит автору этого мода.</TellTheModder_GitHubUnsure>

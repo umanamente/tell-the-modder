@@ -5,7 +5,12 @@
   <TellTheModder_Contact>電子郵件或 Discord（選填）</TellTheModder_Contact>
   <TellTheModder_Steam>附上我的 Steam 個人檔案（{0}）</TellTheModder_Steam>
   <TellTheModder_Picture>附上螢幕截圖</TellTheModder_Picture>
-  <TellTheModder_Save>附上最近的存檔（{0}）</TellTheModder_Save>
+  <TellTheModder_Save>將最近的存檔（{0}）儲存到我的雲端硬碟</TellTheModder_Save>
+  <TellTheModder_SaveSend>同時傳送給開發者</TellTheModder_SaveSend>
+  <TellTheModder_SaveWarning>存檔包含你輸入的名字和文字，其他模組也可能在其中儲存自己的資料。任何有連結的人都能開啟該檔案。</TellTheModder_SaveWarning>
+  <TellTheModder_SaveKeeping>正在將存檔上傳到 {0}……</TellTheModder_SaveKeeping>
+  <TellTheModder_SaveKept>存檔已儲存到你的 {0}，只有你能開啟。</TellTheModder_SaveKept>
+  <TellTheModder_SaveFailed>無法將存檔上傳到 {0}。回報不受影響。</TellTheModder_SaveFailed>
   <TellTheModder_Content>回報包含遊戲記錄檔、模組清單、本模組的設定以及所選物件的資料。記錄檔中的帳戶名稱和電腦名稱會被移除。在您按下按鈕之前，不會傳送任何內容。</TellTheModder_Content>
   <TellTheModder_Send>傳送回報</TellTheModder_Send>
   <TellTheModder_Working>請稍候……</TellTheModder_Working>
@@ -14,7 +19,6 @@
   <TellTheModder_Sent>謝謝！回報 {0} 已傳送。</TellTheModder_Sent>
   <TellTheModder_SentAlone>謝謝！回報已傳送。</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>描述已送達，但附加檔案未能送達。</TellTheModder_NoFiles>
-  <TellTheModder_SaveTooLarge>存檔過大，無法傳送。</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>回報未能傳送。請檢查網路連線後重試。</TellTheModder_Failed>
   <TellTheModder_Limit>伺服器今天不再接收回報。請明天再試。</TellTheModder_Limit>
   <TellTheModder_NotCreated>無法建立回報檔案。請檢查磁碟是否有可用空間。</TellTheModder_NotCreated>
@@ -46,7 +50,7 @@
   <TellTheModder_UploadCode>瀏覽器已開啟。請在 {0} 上輸入代碼 {1}，代碼已複製。GitHub 會授予對您所有 gist 的存取權限，但 Tell the Modder 只會新增一個。</TellTheModder_UploadCode>
   <TellTheModder_UploadDone>完成。您可以關閉此頁面並返回遊戲。</TellTheModder_UploadDone>
   <TellTheModder_UploadFailed>檔案未能上傳到 {0}。請重試，或不上傳檔案直接傳送回報。</TellTheModder_UploadFailed>
-  <TellTheModder_UploadTexts>{0} 只接受文字，例如記錄檔和模組清單。截圖和存檔不會上傳。</TellTheModder_UploadTexts>
+  <TellTheModder_UploadTexts>{0} 只接受文字，例如記錄檔和模組清單。截圖不會上傳。</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>GitHub 頁面已開啟，回報中已有檔案連結。\n\n請在頁面上點擊「Create」。\n\n這需要 GitHub 帳號，而且所有人都能看到回報。</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>模組的 Steam 頁面已開啟，回報內容已複製，其中有檔案連結。\n\n1. 發起新討論。\n2. 點擊文字欄位並按 Ctrl+V。\n\n所有人都能看到回報。</TellTheModder_DiscussionLinked>
   <TellTheModder_GitHubUnsure>此 GitHub 連結是自動找到的，該頁面可能不屬於此模組的作者。</TellTheModder_GitHubUnsure>

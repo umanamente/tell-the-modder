@@ -27,9 +27,12 @@ public static class Farm
 /// <summary>Runs in a new test colony, writes result.txt with one line for each check, and closes the game.</summary>
 public sealed class Probe : GameComponent
 {
-    private readonly List<string> lines = [];
+    // The second half runs after the game has loaded the cleaned save, in another component.
+    private static readonly List<string> lines = [];
+    private static Func<IEnumerable<int>> second;
     private IEnumerator<int> steps;
     private int delay = 60;
+    private readonly bool after = second != null;
 
     public Probe(Game game) { }
 
@@ -40,11 +43,12 @@ public sealed class Probe : GameComponent
         if (ManyMods.Active || delay < 0 || LongEventHandler.AnyEventNowOrWaiting || Find.CurrentMap == null || delay-- > 0) return;
         try
         {
-            steps ??= Scenario().GetEnumerator();
+            steps ??= (second ?? Scenario)().GetEnumerator();
             if (steps.MoveNext()) { delay = steps.Current; return; }
         }
         catch (Exception e) { lines.Add("FAIL " + e); }
         delay = -1;
+        if (second != null && steps != null && !after) return;
         File.WriteAllLines(Path.Combine(Folder, "result.txt"), lines);
         Application.Quit();
     }
@@ -202,12 +206,51 @@ public sealed class Probe : GameComponent
         File.WriteAllText(Path.Combine(GenFilePaths.ConfigFolderPath, $"Mod_{farm.Content.FolderName}_FarmMod.xml"),
             $"<SettingsBlock><ModSettings><{speed}>7</{speed}><{apiKey}>{key}</{apiKey}><owner>MyCat</owner><!-- MyCat --><{room}>1</{room}></ModSettings></SettingsBlock>");
         Log.Warning("Sent with " + key);
+        // The player keeps the save alone, unless the second box is ticked. Private things are in the name of a colonist.
+        var person = Find.CurrentMap.mapPawns.FreeColonistsSpawned[0];
+        person.Name = new NameTriple("ann.b@example.org", key, "76561198000000001");
+        int people = Find.CurrentMap.mapPawns.FreeColonistsSpawnedCount;
+        GameDataSaveLoader.SaveGame("Probe");
+        string Storages() => ReadShared(Path.Combine(Folder, "server.log"));
+        int Shared() => Storages().Split("/drive/v3/files/file/permissions").Length - 1;
+        int before = Shared();
+        foreach (bool sends in new[] { false, true })
+        {
+            ReportWindow.Open(farm);
+            yield return 20;
+            var own = Open("ReportWindow");
+            var ready = Field<Task<ReportServer.Health>>(own, "server");
+            for (int i = 0; i < 600 && !ready.IsCompleted; i++) yield return 1;
+            bool first = (bool)AccessTools.Field(typeof(ReportWindow), "keepSave").GetValue(null) && !Field<bool>(own, "sendSave");
+            AccessTools.Field(typeof(ReportWindow), "what").SetValue(own, "The machine stopped.");
+            AccessTools.Field(typeof(ReportWindow), "sendSave").SetValue(own, sends);
+            yield return 5;
+            Shot("window-save-" + (sends ? "send" : "keep"));
+            yield return 5;
+            AccessTools.Method(typeof(ReportWindow), "Start").Invoke(own, [null]);
+            for (int i = 0; i < 1200 && Field<object>(own, "state").ToString() == "Working"; i++) yield return 1;
+            var saving = Field<Task>(own, "saving");
+            for (int i = 0; i < 1200 && saving is { IsCompleted: false }; i++) yield return 1;
+            yield return 5;
+            Shot("sent-save-" + (sends ? "send" : "keep"));
+            yield return 5;
+            using (var zip = ZipFile.OpenRead(farm.Archive))
+            {
+                bool link = new StreamReader(zip.GetEntry("report.txt").Open()).ReadToEnd().Contains("Saved game: https://drive.google.com/file/d/file/view");
+                Check("save-" + (sends ? "send" : "keep"), first && Field<object>(own, "state").ToString() == "Sent" && link == sends && zip.GetEntry("save.rws") == null
+                    && (sends ? saving == null : saving?.IsCompletedSuccessfully == true) && Shared() - before == (sends ? 1 : 0) && !File.Exists(farm.SaveArchive), saving?.Exception);
+            }
+            own.Close(false);
+            yield return 5;
+        }
+        Check("save-link", Storages().Contains("### Saved game") && Storages().Contains("https://drive.google.com/file/d/file/view"));
+
         ReportWindow.Open(farm);
         yield return 20;
         var window = Open("ReportWindow");
         var server = Field<Task<ReportServer.Health>>(window, "server");
         for (int i = 0; i < 600 && !server.IsCompleted; i++) yield return 1;
-        Check("server", server.IsCompletedSuccessfully && server.Result is { Accepts: true, ArchiveBytes: 10485760 }, server.Result);
+        Check("server", server.IsCompletedSuccessfully && server.Result is { Accepts: true }, server.Result);
         AccessTools.Field(typeof(ReportWindow), "what").SetValue(window, "The machine stopped.");
         yield return 5;
         Shot("window");
@@ -259,5 +302,34 @@ public sealed class Probe : GameComponent
         Check("reply", window != null, window == null ? "" : Field<string>(window, "text").Replace('\n', ' '));
         Shot("reply");
         yield return 5;
+        window?.Close(false);
+
+        // The game must load what the author gets.
+        string saves = Path.GetDirectoryName(GenFilePaths.FilePathForSavedGame("Probe"));
+        using (var from = File.OpenRead(GenFilePaths.FilePathForSavedGame("Probe")))
+        using (var to = File.Create(Path.Combine(saves, "Clean.rws")))
+            ReportData.FindSecrets(GenFilePaths.ConfigFolderPath).Copy(from, to);
+        string text2 = File.ReadAllText(Path.Combine(saves, "Clean.rws"));
+        Check("clean save", !text2.Contains(key) && !text2.Contains("ann.b") && !text2.Contains("76561198000000001"), text2.Length);
+        int errors = Log.Messages.Count(m => m.type == LogMessageType.Error);
+        second = () => Loaded(people, errors);
+        GameDataSaveLoader.LoadGame("Clean");
+    }
+
+    private IEnumerable<int> Loaded(int people, int errors)
+    {
+        yield return 30;
+        var names = Find.CurrentMap.mapPawns.FreeColonistsSpawned.Select(person => person.Name.ToStringFull).ToList();
+        var news = Log.Messages.Where(m => m.type == LogMessageType.Error).Skip(errors).Select(m => m.text).ToList();
+        Check("loaded", names.Count == people && names.Any(name => name.Contains("hidden")) && news.Count == 0, string.Join(", ", names) + " " + string.Join(" | ", news));
+        Shot("loaded");
+        yield return 5;
+    }
+
+    private static string ReadShared(string path)
+    {
+        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+        using var reader = new StreamReader(stream);
+        return reader.ReadToEnd();
     }
 }
