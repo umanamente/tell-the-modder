@@ -113,6 +113,28 @@ for (const [name, create] of Object.entries(backends)) {
     assert.equal(await reports.keep('b', 'first'), 'first');
   });
 
+  test(`${name}: the list of the author has the mod, the players and who wrote last`, async () => {
+    const { reports } = create(), limits = { perSender: 9, total: 9 };
+    for (const mod of ['test.farm', 'test.farm', 'test.rail']) await reports.add({ day: '2026-12-26', sender: 'a', fingerprint: null, mod, body: '{}', uploadKey: 'k', key: 'secret' }, limits);
+    const [farm, rail, gone] = [await reports.addIssue('2026-12-26', 'Belt', 'a'), await reports.addIssue('2026-12-26', 'Rail', 'b'), await reports.addIssue('2026-12-26', 'Gone', 'c')];
+    await reports.setIssue(1, farm, 'server');
+    await reports.setIssue(2, farm, 'server');
+    await reports.setIssue(3, rail, 'server');
+    await reports.clearIssue(gone);
+    await reports.addComment('2026-12-27', farm, 'Answer from the player of report 1\n\nRed');
+    await reports.addComment('2026-12-27', farm, 'Report 2\n\nText');
+    await reports.setState('2026-12-27', rail, 'fixed', '1.2');
+    const list = async states => (await reports.listIssues(states, 'server', 9)).map(row => ({ ...row }));
+    assert.deepEqual(await list(['received', 'accepted']), [
+      { id: farm, day: '2026-12-27', title: 'Belt', state: 'received', version: null, mod: 'test.farm', reports: 2, answered: true }]);
+    assert.deepEqual((await list(['received', 'fixed'])).map(({ id }) => id), [rail, farm]);
+    assert.deepEqual({ ...await reports.countIssues() }, { received: 1, fixed: 1 });
+    await reports.addComment('2026-12-27', farm, '/reply 1\nThanks');
+    assert.equal((await list(['received']))[0].answered, false);
+    const { created, mod, comments } = await reports.readIssue(farm, 'server');
+    assert.deepEqual([created, mod, comments.length], ['2026-12-26', 'test.farm', 3]);
+  });
+
   test(`${name}: files are returned unchanged`, async () => {
     const { files } = create();
     await files.put(1, new Response(new Uint8Array([1, 2, 3])).body, 90);

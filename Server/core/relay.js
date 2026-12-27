@@ -1,8 +1,9 @@
-import { Desk, issueKey, issueLink, listKey, states } from './desk.js';
+import { Desk, issueKey, issueLink, issueLinkInList, listKey, listLink, states } from './desk.js';
 import { GitHubTracker, isChosen } from './github.js';
 import { random, same, sign } from './keys.js';
 import { notify, retryMessages } from './notify.js';
-import { issuePage, listPage, setupPage } from './pages.js';
+import { setupPage } from './pages.js';
+import { issuePage, listPage } from './issue-pages.js';
 import { answerBody, issueBody, issueTitle, parseReport, shortText } from './report.js';
 import { checkSetup, readSetup } from './setup.js';
 import { statusFile } from './status.js';
@@ -122,7 +123,9 @@ async function deliver(context, id, report, origin) {
 
 async function linkTo(context, origin, issue) {
   const { tracker } = context;
-  if (tracker.pages) return [{ title: 'Open and answer', url: await issueLink(context, origin, issue) }];
+  if (tracker.pages) return [{
+    title: 'Open and answer', url: await issueLink(context, origin, issue), wide: await issueLinkInList(context, origin, issue),
+  }];
   return tracker.link ? [{ title: 'Open the issue', url: tracker.link(issue) }] : [];
 }
 
@@ -198,17 +201,22 @@ async function showIssues(request, context, url, issue) {
   if (!allowed) return json(404, { error: 'not-found' });
   if (issue === undefined) {
     if (request.method !== 'GET') return json(405, { error: 'method' });
-    const issues = await tracker.list();
-    return listPage(await Promise.all(issues.map(async entry => ({ ...entry, link: await issueLink(context, url.origin, entry.id) }))));
+    const names = ['open', 'closed', 'all'], shown = names.find(name => name === url.searchParams.get('show')) ?? 'open';
+    const { issues, counts } = await tracker.list(shown);
+    const links = Object.fromEntries(await Promise.all(names.map(async name => [name, await listLink(context, url.origin, name)])));
+    return listPage({ issues: await Promise.all(issues.map(async entry => ({ ...entry, link: await issueLinkInList(context, url.origin, entry.id) }))), counts }, links, shown);
   }
   const entry = await tracker.read(issue);
   if (!entry) return json(404, { error: 'not-found' });
-  if (request.method === 'GET') return issuePage(entry);
+  if (request.method === 'GET') {
+    const mayList = same(url.searchParams.get('all') ?? '', await listKey(context));
+    return issuePage(entry, mayList && await listLink(context, url.origin));
+  }
   if (request.method !== 'POST') return json(405, { error: 'method' });
   if (Number(request.headers.get('content-length') ?? 0) > maxReportBytes) return json(413, { error: 'too-large' });
   if (!await change(tracker, issue, new URLSearchParams(await request.text()))) return json(400, { error: 'invalid' });
   // The browser then loads the page itself, so a reload sends nothing twice.
-  return new Response(null, { status: 303, headers: { location: url.pathname + url.search } });
+  return new Response(null, { status: 303, headers: { location: `${url.pathname}${url.search}#last` } });
 }
 
 async function change(tracker, issue, form) {

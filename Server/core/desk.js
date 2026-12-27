@@ -12,6 +12,8 @@ export const states = {
   received: 'Received', accepted: 'Accepted', question: 'Waiting for the player', fixed: 'Fixed', declined: 'Declined', duplicate: 'Duplicate',
 };
 
+export const closed = ['fixed', 'declined', 'duplicate'];
+
 export class Desk {
   constructor(reports) { this.reports = reports; }
 
@@ -31,9 +33,13 @@ export class Desk {
 
   comments(since) { return this.reports.comments(since); }
 
-  read(issue) { return this.reports.readIssue(issue); }
+  read(issue) { return this.reports.readIssue(issue, this.place); }
 
-  list() { return this.reports.issues('', maxListed); }
+  /** `shown` is open, closed or all. */
+  async list(shown) {
+    const chosen = Object.keys(states).filter(state => shown === 'all' || closed.includes(state) === (shown === 'closed'));
+    return { issues: await this.reports.listIssues(chosen, this.place, maxListed), counts: await this.reports.countIssues() };
+  }
 
   setState(issue, state, version) { return this.reports.setState(today(), issue, state, state === 'fixed' && version || null); }
 
@@ -46,4 +52,6 @@ export class Desk {
 export const issueKey = (context, issue) => sign(context, `issue:${issue}`);
 export const listKey = context => sign(context, 'issues');
 export const issueLink = async (context, origin, issue) => `${origin}/issues/${issue}?key=${await issueKey(context, issue)}`;
-export const listLink = async (context, origin) => `${origin}/issues?key=${await listKey(context)}`;
+export const listLink = async (context, origin, shown) => `${origin}/issues?${shown ? `show=${shown}&` : ''}key=${await listKey(context)}`;
+/** For who may open the list too: the page of the issue then leads back to it. */
+export const issueLinkInList = async (context, origin, issue) => `${await issueLink(context, origin, issue)}&all=${await listKey(context)}`;

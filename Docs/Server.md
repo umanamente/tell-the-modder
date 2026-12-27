@@ -18,7 +18,7 @@ With a server of your own, players send a report with one button and read your a
 
 Take one or several. GitHub is best for many reports, because you can sort them, discuss them and work on them together. The other channels work beside it or alone.
 
-Without GitHub the server keeps the reports itself. Every message has a button or a link "Open and answer" to a page of your server, where you read the whole report, answer the player and set the state. Who has such a link can do the same, so do not pass it on.
+Without GitHub the server keeps the reports itself. Every message has a button or a link "Open and answer" to a page of your server, where you read the whole report and the talk with the player, answer and set the state. "All reports" leads to a table of all reports, open and closed. It is also in the first message of the server, and a chat that gets only the reports of chosen mods does not have it. Who has such a link can do the same, so do not pass it on.
 
 Then [set up the server](#set-up-the-server). It asks for the values from here.
 

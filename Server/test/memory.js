@@ -92,9 +92,26 @@ export class MemoryReports {
 
   async setState(day, issue, state, version) { Object.assign(this.desk[issue - 1], { day, state, version }); }
 
-  async readIssue(issue) {
-    const row = this.desk[issue - 1];
-    return row ? { ...row, comments: this.written.filter(comment => comment.issue === issue).map(({ id, day, body }) => ({ id, day, body })) } : null;
+  reportsOf(issue, place) { return this.rows.filter(row => row.issue === issue && row.place === place); }
+
+  async readIssue(issue, place = null) {
+    const row = this.desk[issue - 1], [first] = this.reportsOf(issue, place);
+    return row ? { ...row, created: first?.day ?? null, mod: first?.mod ?? null, comments: this.written.filter(comment => comment.issue === issue).map(({ id, day, body }) => ({ id, day, body })) } : null;
+  }
+
+  async listIssues(states, place, limit) {
+    return this.desk.filter(issue => issue.body && states.includes(issue.state)).sort((a, b) => b.day.localeCompare(a.day) || b.id - a.id).slice(0, limit)
+      .map(({ id, day, title, state, version }) => {
+        const reports = this.reportsOf(id, place);
+        const last = this.written.findLast(comment => comment.issue === id && !comment.body.startsWith('Report '));
+        return { id, day, title, state, version, mod: reports[0]?.mod ?? null, reports: reports.length, answered: Boolean(last?.body.startsWith('Answer ')) };
+      });
+  }
+
+  async countIssues() {
+    const counts = {};
+    for (const { body, state } of this.desk) if (body) counts[state] = (counts[state] ?? 0) + 1;
+    return counts;
   }
 
   async issues(since, limit) {

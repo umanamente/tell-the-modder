@@ -17,6 +17,7 @@ export const schema = [
   )`,
   'CREATE INDEX IF NOT EXISTS reports_day ON reports (day, sender)',
   'CREATE INDEX IF NOT EXISTS reports_fingerprint ON reports (fingerprint, issue)',
+  'CREATE INDEX IF NOT EXISTS reports_issue ON reports (issue)',
   'CREATE INDEX IF NOT EXISTS reports_unsent ON reports (issue) WHERE issue IS NULL',
   'CREATE TABLE IF NOT EXISTS texts (name TEXT PRIMARY KEY, text TEXT NOT NULL)',
   // Only for an author without another tracker, see desk.js.
@@ -140,11 +141,32 @@ export class SqlReports {
     await this.db.prepare('UPDATE issues SET day = ?, state = ?, version = ? WHERE id = ?').bind(day, state, version, issue).run();
   }
 
-  async readIssue(issue) {
-    const row = await this.db.prepare('SELECT id, day, title, body, state, version FROM issues WHERE id = ?').bind(issue).first();
+  async readIssue(issue, place = null) {
+    const row = await this.db.prepare(
+      `SELECT id, day, title, body, state, version,
+         (SELECT day FROM reports WHERE issue = issues.id AND place IS ?2 ORDER BY id LIMIT 1) AS created,
+         (SELECT mod FROM reports WHERE issue = issues.id AND place IS ?2 ORDER BY id LIMIT 1) AS mod
+       FROM issues WHERE id = ?1`).bind(issue, place).first();
     if (!row) return null;
     const { results } = await this.db.prepare('SELECT id, day, body FROM comments WHERE issue = ? ORDER BY id').bind(issue).all();
     return { ...row, comments: results };
+  }
+
+  // The page of the author: without the deleted ones, and whether a player had the last word.
+  async listIssues(states, place, limit) {
+    const { results } = await this.db.prepare(
+      `SELECT id, day, title, state, version,
+         (SELECT mod FROM reports WHERE issue = issues.id AND place IS ?1 ORDER BY id LIMIT 1) AS mod,
+         (SELECT COUNT(*) FROM reports WHERE issue = issues.id AND place IS ?1) AS reports,
+         (SELECT body LIKE 'Answer %' FROM comments WHERE issue = issues.id AND body NOT LIKE 'Report %' ORDER BY id DESC LIMIT 1) AS answered
+       FROM issues WHERE body <> '' AND state IN (${states.map((_, index) => `?${index + 3}`).join(', ')})
+       ORDER BY day DESC, id DESC LIMIT ?2`).bind(place, limit, ...states).all();
+    return results.map(row => ({ ...row, answered: Boolean(row.answered) }));
+  }
+
+  async countIssues() {
+    const { results } = await this.db.prepare("SELECT state, COUNT(*) AS count FROM issues WHERE body <> '' GROUP BY state").all();
+    return Object.fromEntries(results.map(({ state, count }) => [state, count]));
   }
 
   async issues(since, limit) {

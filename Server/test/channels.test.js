@@ -4,7 +4,7 @@ import { createServer } from 'node:net';
 import { afterEach, beforeEach, test } from 'node:test';
 import { kinds, openChannels } from '../core/channels/index.js';
 import { hmac } from '../core/keys.js';
-import { render } from '../core/pages.js';
+import { readText } from '../core/issue-pages.js';
 import { createRelay } from '../core/relay.js';
 import { readSettings } from '../core/settings.js';
 import { SqlReports } from '../core/sql.js';
@@ -66,21 +66,28 @@ test('Telegram alone is enough: greeting, report, answer on the page, state', as
   const change = form => ask(address, { method: 'POST', body: new URLSearchParams(form) });
   assert.equal((await change({ action: 'save', text: '3 belts\r\nare fixed', state: 'fixed', version: '2.1' })).status, 303);
   assert.equal((await change({ action: 'save', text: ' ', state: 'fixed', version: '2.1' })).status, 303);
-  assert.equal((await page(address)).match(/Your answer to/g).length, 1, 'a state needs no answer');
-  assert.match(await page(address), /Your answer to all players[^]*3 belts\nare fixed/);
+  assert.equal((await page(address)).match(/You to/g).length, 1, 'a state needs no answer');
+  assert.match(await page(address), /You to the player[^]*3 belts\nare fixed/);
 
   await relay.hourly();
   const file = await (await ask('/v1/statuses')).json();
   assert.deepEqual(file.issues, [{ issue: 1, state: 'fixed', version: '2.1' }]);
   assert.ok(Object.values(file.reports)[0].replies);
 
-  assert.match(await page(buttons(greeting)['All reports']), /href="https:\/\/relay\.test\/issues\/1\?key=\w+">\[1\] The b belt/);
+  const list = buttons(greeting)['All reports'];
+  assert.match(await page(list), /Open 0[^]*Closed 1[^]*There are no open reports/);
+  const closed = await page(`${list}&show=closed`);
+  assert.match(closed, /href="https:\/\/relay\.test\/issues\/1\?key=\w+&amp;all=\w+">\[1\] The b belt[^]*test\.farm[^]*Fixed in 2\.1/);
   assert.equal((await ask('/v1/reports/1/messages', { method: 'POST', body: 'Thanks', headers: { 'x-reply-key': report.key } })).status, 201);
   assert.match(sentTo('sendMessage').at(-1).text, /The player of report 1 answered\n\nThanks/);
-  assert.match(await page(address), /Thanks/);
+  assert.match(await page(address), /Player of report 1 answered[^]*Thanks/);
+  assert.ok(!(await page(`${list}&show=closed`)).includes('The player answered'), 'a closed report waits for nobody');
+  await change({ action: 'save', state: 'accepted' });
+  assert.match(await page(list), /Open 1[^]*Accepted[^]*The player answered/);
 
   assert.equal((await change({ action: 'delete' })).status, 303);
   assert.ok(!(await page(address)).includes('belt'));
+  assert.match(await page(`${list}&show=all`), /There are no reports/);
 });
 
 test('a page opens only with its own key, and refuses what it does not know', async () => {
@@ -282,9 +289,21 @@ test('an issue number of another repository is not mixed up', async () => {
   assert.deepEqual([file.issues.length, Object.keys(file.reports).length], [1, 1]);
 });
 
-test('only our own marks become HTML', () => {
-  assert.equal(render('### A<b>\n\n````text\n### x\n```\n</details>\n````\n\n[Files](https://a.test/b?c=1&d=2). <i>'),
-    '<h3>A&lt;b&gt;</h3>\n<pre>### x\n```\n&lt;/details&gt;</pre>\n<p><a href="https://a.test/b?c=1&amp;d=2">Files</a>. &lt;i&gt;</p>');
+test('a text of a player stays in its own part', () => {
+  assert.deepEqual(readText('Report 1\n\n### A\n\n````text\n### x\n```\n[a](https://bad.test)\n</details>\n````\n\n[Files](https://a.test/b?c=1&d=2). Text'), {
+    parts: [{ title: 'A', text: '### x\n```\n[a](https://bad.test)\n</details>' }], links: [{ title: 'Files', url: 'https://a.test/b?c=1&d=2' }],
+  });
+});
+
+test('with several players the page offers whom to answer, first the one who answered', async () => {
+  start({ ...telegram, PER_SENDER_DAILY: '100' });
+  await accepts();
+  await send({ fingerprint: 'ab' });
+  await send({ fingerprint: 'ab', key: report.key.replace('0f', '1f'), text: 'Me too' });
+  const address = buttons(sentTo('sendMessage')[1])['Open and answer'];
+  assert.match(await page(address), /Report 2, the same error from another player[^]*Me too[^]*<option value="" selected>All players/);
+  await ask('/v1/reports/2/messages', { method: 'POST', body: 'The red one', headers: { 'x-reply-key': report.key.replace('0f', '1f') } });
+  assert.match(await page(address), /<option value="2" selected>Only the player of report 2/);
 });
 
 test('one report goes to GitHub and to every channel at once, and a dead one stops no other', async () => {
@@ -318,6 +337,11 @@ test('several places of one kind share the token, and each hears only of its mod
   assert.deepEqual(await chats({ mod: 'TEST.farm' }), ['42', 'discord']);
   assert.deepEqual(await chats({ mod: 'test.rail' }), ['43', 'discord']);
   assert.deepEqual(await chats({ mod: 'test.other' }), ['discord']);
+  await chats({ mod: 'test.rail' });
+  const narrow = buttons(sentTo('sendMessage')[0])['Open and answer'], wide = sentTo('discord.com')[0].embeds[0].description.match(/\]\((https:[^)]*issues[^)]*)\)/)[1];
+  assert.ok(!narrow.includes('all=') && !(await page(narrow)).includes('All reports'), 'who reads one mod does not get the list');
+  assert.match(await page(wide), /<a href="https:\/\/relay\.test\/issues\?key=\w+">All reports/);
+  assert.ok(!(await page(`${narrow}&all=x`)).includes('All reports'));
 });
 
 test('the answer of a player goes to the readers of the mod', async () => {

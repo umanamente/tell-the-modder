@@ -20,15 +20,20 @@ export async function tell(context, title, text, links = []) {
 
 /** Never throws. What a channel does not take now, the hourly run sends again. A text of the server itself has no mod. */
 export async function notify({ reports, channels }, message, mod) {
-  const body = JSON.stringify(message);
   await Promise.all(channelsFor(channels, mod).map(async channel => {
     try {
-      const id = await reports.addMessage(channel.name, body, Date.now());
-      await channel.send(message);
+      const own = forChannel(message, channel);
+      const id = await reports.addMessage(channel.name, JSON.stringify(own), Date.now());
+      await channel.send(own);
       await reports.removeMessage(id);
     } catch (error) { console.error(`${channel.name}: ${error.message}`); }
   }));
 }
+
+// The page with all reports is not for the readers of one mod, so only the others get a link that leads there.
+const forChannel = (message, { mods }) => ({
+  ...message, links: message.links.map(({ wide, ...link }) => wide && !mods?.length ? { ...link, url: wide } : link),
+});
 
 export async function retryMessages({ reports, channels }) {
   const broken = new Set();

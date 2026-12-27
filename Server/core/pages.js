@@ -1,13 +1,19 @@
 // The pages of the server for people. No scripts, and every text from outside is escaped.
-import { states } from './desk.js';
 
 export const escape = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const style = `:root{color-scheme:light dark}body{font:16px/1.5 system-ui;max-width:46rem;margin:2rem auto;padding:0 1rem}
-pre{padding:.75rem 1rem;border:1px solid #8886;border-radius:6px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
-section{border:1px solid #8886;border-radius:8px;padding:.25rem 1rem 1rem;margin:1rem 0}h1{font-size:1.5rem;overflow-wrap:anywhere}h2{font-size:1.15rem}h3{font-size:1rem;margin-bottom:.25rem}
-textarea,select,input,button{font:inherit;box-sizing:border-box;max-width:100%}textarea{width:100%;min-height:6rem}button{padding:.35rem 1rem}label{display:block;margin:.5rem 0}
-table{border-collapse:collapse;width:100%}td{border-top:1px solid #8886;padding:.4rem .5rem .4rem 0;vertical-align:top}small{opacity:.75}`;
+const style = `:root{color-scheme:light dark;--line:#8885;--soft:#8881;--own:#2f7de12e;--main:#1f6fd6}
+*{box-sizing:border-box}body{font:16px/1.5 system-ui;max-width:56rem;margin:1.5rem auto;padding:0 1rem}a{color:light-dark(#1459b3,#82b7ff)}
+pre{margin:.25rem 0 .75rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:6px;font-size:.85rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+h1{font-size:1.5rem;margin:.5rem 0;overflow-wrap:anywhere}h2{font-size:1.15rem;margin:.25rem 0 .5rem}h3{font-size:.9rem;margin:.75rem 0 0}small{opacity:.75}summary{cursor:pointer}
+textarea,select,input,button{font:inherit;max-width:100%;padding:.4rem .6rem;border:1px solid var(--line);border-radius:6px}textarea{width:100%;min-height:7rem;resize:vertical}
+button{padding:.45rem 1.4rem;cursor:pointer}button.main{background:var(--main);border-color:var(--main);color:#fff;font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}nav a{padding:.3rem .9rem;border:1px solid var(--line);border-radius:99px;text-decoration:none}nav a[aria-current]{background:var(--main);border-color:var(--main);color:#fff}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-size:.85rem;opacity:.75}th,td{border-bottom:1px solid var(--line);padding:.6rem .75rem .6rem 0;vertical-align:top}td:first-child{overflow-wrap:anywhere}td small{display:block}.day{white-space:nowrap}
+.state{display:inline-block;padding:.05rem .6rem;border-radius:99px;font-size:.85rem;white-space:nowrap;background:#8883}.received{background:#e0a02055}.accepted{background:#2f7de144}.question{background:#9a5fe044}.fixed{background:#35a05a55}
+.told{margin:1rem 0;padding:.6rem 1rem;border:1px solid var(--line);border-radius:12px;max-width:88%;overflow-wrap:anywhere}.told>p{margin:.25rem 0;white-space:pre-wrap}.told.own{margin-left:auto;background:var(--own)}
+.answer{border:1px solid var(--line);border-radius:12px;padding:1rem;margin:1.5rem 0;background:var(--soft)}.row{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:end;margin:.75rem 0}.row label{display:grid;font-size:.85rem}
+@media(max-width:40rem){thead{display:none}tr{display:block;border-bottom:1px solid var(--line);padding:.6rem 0}td{display:inline-block;border:0;padding:0 .6rem 0 0}td:first-child{display:block}.told{max-width:96%}}`;
 
 export function page(title, body, status = 200) {
   return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>${escape(title)}</title>
@@ -21,59 +27,6 @@ export function page(title, body, status = 200) {
       'cache-control': 'private, no-store',
     },
   });
-}
-
-/** Our own texts from report.js as HTML. Everything else is shown as it is. */
-export function render(text) {
-  const result = [];
-  let marks = null, block = [];
-  for (const line of text.split('\n')) {
-    if (marks) {
-      if (line !== marks) { block.push(line); continue; }
-      result.push(`<pre>${escape(block.join('\n'))}</pre>`);
-      marks = null;
-      block = [];
-    } else if (/^`{3,}text$/.test(line)) marks = line.slice(0, -4);
-    else if (line.startsWith('### ')) result.push(`<h3>${escape(line.slice(4))}</h3>`);
-    else if (line === '<details><summary>Summary</summary>' || line === '</details>') result.push(line);
-    else if (line.trim()) result.push(`<p>${escape(line).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>')}</p>`);
-  }
-  if (marks) result.push(`<pre>${escape(block.join('\n'))}</pre>`);
-  return result.join('\n');
-}
-
-const answered = body => body.match(/^\/reply\b[ \t]*(\d{1,12})?\s+([^]*)$/);
-
-function renderComment({ day, body }) {
-  const [, number, text] = answered(body) ?? [];
-  if (text === undefined) return `<section><small>${escape(day)}</small>${render(body)}</section>`;
-  return `<section><small>${escape(day)}</small><h3>Your answer to ${number ? `the player of report ${number}` : 'all players with this problem'}</h3><pre>${escape(text)}</pre></section>`;
-}
-
-const options = (list, chosen) => list.map(([value, text]) => `<option value="${escape(value)}"${value === chosen ? ' selected' : ''}>${escape(text)}</option>`).join('');
-
-export function issuePage({ id, title, body, state, version, comments }) {
-  if (!body) return page('Deleted', '<h1>This report is deleted</h1>');
-  const numbers = [body, ...comments.map(comment => comment.body)].map(text => text.match(/^Report (\d+)\n/)?.[1]).filter(Boolean);
-  const receivers = [['', 'All players with this problem'], ...numbers.map(number => [number, `Only the player of report ${number}`])];
-  return page(title, `<h1>${escape(title)}</h1>
-<section>${render(body)}</section>
-${comments.map(renderComment).join('\n')}
-<section><h2>Answer the player</h2><form method="post"><input type="hidden" name="action" value="save">
-<label><textarea name="text" maxlength="4000" placeholder="Can stay empty" aria-label="Answer"></textarea></label>
-${numbers.length > 1 ? `<label>For <select name="report">${options(receivers, '')}</select></label>` : ''}
-<label>State <select name="state">${options(Object.entries(states), state)}</select></label>
-<label>Fixed in version <input name="version" maxlength="40" value="${escape(version ?? '')}"> <small>can stay empty</small></label>
-<button>Send</button> <small>The player sees the answer and the state in the game, at a start one or two hours later.</small></form></section>
-<details><summary>Delete this report</summary><form method="post"><input type="hidden" name="action" value="delete">
-<p>The texts of the players and your answers go away for good. The files of a report go away by themselves.</p><button>Delete</button></form></details>`);
-}
-
-/** `issues` with `link`. */
-export function listPage(issues) {
-  const rows = issues.map(({ day, title, state, version, link }) =>
-    `<tr><td>${title ? `<a href="${escape(link)}">${escape(title)}</a>` : 'Deleted'}</td><td>${escape(states[state] ?? state)}${version ? ` in ${escape(version)}` : ''}</td><td>${escape(day)}</td></tr>`);
-  return page('Reports', `<h1>Reports</h1>${rows.length ? `<table>${rows.join('\n')}</table>` : '<p>There are no reports yet.</p>'}`);
 }
 
 export function setupPage({ problem, channels = {} }, origin) {
