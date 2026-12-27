@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>Raportează pe GitHub</TellTheModder_GitHub>
   <TellTheModder_Files>Arată fișierul raportului</TellTheModder_Files>
   <TellTheModder_Sent>Mulțumim! Raportul {0} a fost trimis.</TellTheModder_Sent>
+  <TellTheModder_SentAlone>Mulțumim! Raportul a fost trimis.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>Descrierea a ajuns, dar fișierele atașate nu.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>Salvarea a fost prea mare pentru a fi trimisă.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Raportul nu a putut fi trimis. Verifică conexiunea la internet și încearcă din nou.</TellTheModder_Failed>

@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>Teata GitHubis</TellTheModder_GitHub>
   <TellTheModder_Files>Näita teate faili</TellTheModder_Files>
   <TellTheModder_Sent>Aitäh! Teade {0} on saadetud.</TellTheModder_Sent>
+  <TellTheModder_SentAlone>Aitäh! Teade on saadetud.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>Kirjeldus jõudis kohale, kuid lisatud failid mitte.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>Salvestatud mäng oli saatmiseks liiga suur.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Teadet ei õnnestunud saata. Kontrolli internetiühendust ja proovi uuesti.</TellTheModder_Failed>

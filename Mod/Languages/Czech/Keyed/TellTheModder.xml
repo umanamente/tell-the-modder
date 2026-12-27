@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>Nahlásit na GitHubu</TellTheModder_GitHub>
   <TellTheModder_Files>Zobrazit soubor s hlášením</TellTheModder_Files>
   <TellTheModder_Sent>Děkujeme! Hlášení {0} bylo odesláno.</TellTheModder_Sent>
+  <TellTheModder_SentAlone>Děkujeme! Hlášení bylo odesláno.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>Popis dorazil, ale přiložené soubory ne.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>Uložená hra byla na odeslání příliš velká.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Hlášení se nepodařilo odeslat. Zkontroluj připojení k internetu a zkus to znovu.</TellTheModder_Failed>

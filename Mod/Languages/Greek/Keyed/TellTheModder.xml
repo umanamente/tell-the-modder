@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>Αναφορά στο GitHub</TellTheModder_GitHub>
   <TellTheModder_Files>Το αρχείο αναφοράς</TellTheModder_Files>
   <TellTheModder_Sent>Ευχαριστούμε! Η αναφορά {0} στάλθηκε.</TellTheModder_Sent>
+  <TellTheModder_SentAlone>Ευχαριστούμε! Η αναφορά στάλθηκε.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>Η περιγραφή έφτασε, αλλά τα συνημμένα αρχεία όχι.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>Η αποθήκευση ήταν πολύ μεγάλη για αποστολή.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Δεν ήταν δυνατή η αποστολή της αναφοράς. Έλεγξε τη σύνδεσή σου στο διαδίκτυο και δοκίμασε ξανά.</TellTheModder_Failed>

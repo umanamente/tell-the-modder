@@ -49,8 +49,8 @@ internal sealed class ReportMod
         Site = Discussions != null && new Uri(Discussions).Host is var host && host != "steamcommunity.com" ? host : null;
         facts = Bind<Func<string>>(config.Facts, mistakes);
         warns = Bind<Func<Thing, bool>>(config.Warns, mistakes);
-        if (config.Server == null && config.Issues == null && Discussions == null)
-            mistakes.Add("Reports have nowhere to go. Add <server>, <github> or <discussions>");
+        if (config.Direct == null && config.Issues == null && Discussions == null)
+            mistakes.Add("Reports have nowhere to go. Add <server>, <webhook>, <github> or <discussions>");
     }
 
     /// <summary>Number of the Workshop page, or an empty text. A local copy of a mod keeps it.</summary>

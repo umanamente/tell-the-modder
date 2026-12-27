@@ -109,9 +109,27 @@ public sealed class Probe : GameComponent
         Check("site", lamp.Site == "forum.example.dev" && quiet.Site == null, lamp.Site);
         ReportWindow.Open(lamp);
         yield return 30;
-        Shot("window-without-server");
+        var hook = Open("ReportWindow");
+        AccessTools.Field(typeof(ReportWindow), "what").SetValue(hook, "The lamp is dark.");
         yield return 5;
-        Open("ReportWindow").Close(false);
+        Shot("window-webhook");
+        yield return 5;
+        // The pretended receiver fails first.
+        foreach (string expected in new[] { "Failed", "Sent" })
+        {
+            AccessTools.Method(typeof(ReportWindow), "Start").Invoke(hook, [null]);
+            for (int i = 0; i < 1200 && Field<object>(hook, "state").ToString() == "Working"; i++) yield return 1;
+            yield return 5;
+            Check("webhook-" + expected, Field<object>(hook, "state").ToString() == expected, Field<string>(hook, "message").Replace('\n', ' '));
+            Shot("webhook-" + expected);
+            yield return 5;
+            if (expected == "Sent") continue;
+            AccessTools.Field(typeof(ReportWindow), "state").SetValue(hook, Enum.ToObject(AccessTools.Inner(typeof(ReportWindow), "State"), 0));
+            yield return 5;
+            Shot("window-webhook-again");
+            yield return 5;
+        }
+        hook.Close(false);
         yield return 5;
 
         // The report of a mod whose author did nothing, with the files on a pretended Google Drive.

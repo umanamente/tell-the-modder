@@ -1,4 +1,5 @@
 <TellTheModder>
+  <webhook>http://127.0.0.1:8799/webhook?key=1</webhook>
   <github>https://github.com/owner/lamp</github>
   <discussions>https://forum.example.dev/lamp</discussions>
 </TellTheModder>

@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>Auf GitHub melden</TellTheModder_GitHub>
   <TellTheModder_Files>Berichtsdatei anzeigen</TellTheModder_Files>
   <TellTheModder_Sent>Danke! Bericht {0} wurde gesendet.</TellTheModder_Sent>
+  <TellTheModder_SentAlone>Danke! Der Bericht wurde gesendet.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>Die Beschreibung ist angekommen, die beigefügten Dateien nicht.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>Der Spielstand war zu groß zum Senden.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Der Bericht konnte nicht gesendet werden. Prüfe deine Internetverbindung und versuche es erneut.</TellTheModder_Failed>

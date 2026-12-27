@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>GitHubで報告</TellTheModder_GitHub>
   <TellTheModder_Files>報告ファイルを表示</TellTheModder_Files>
   <TellTheModder_Sent>ありがとうございます！報告{0}を送信しました。</TellTheModder_Sent>
+  <TellTheModder_SentAlone>ありがとうございます！報告を送信しました。</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>説明文は届きましたが、添付ファイルは届きませんでした。</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>セーブデータが大きすぎて送信できませんでした。</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>報告を送信できませんでした。インターネット接続を確認して、もう一度お試しください。</TellTheModder_Failed>

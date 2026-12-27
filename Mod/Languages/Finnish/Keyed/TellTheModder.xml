@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>Ilmoita GitHubissa</TellTheModder_GitHub>
   <TellTheModder_Files>Näytä ilmoitustiedosto</TellTheModder_Files>
   <TellTheModder_Sent>Kiitos! Ilmoitus {0} on lähetetty.</TellTheModder_Sent>
+  <TellTheModder_SentAlone>Kiitos! Ilmoitus on lähetetty.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>Kuvaus saapui perille, mutta liitetiedostot eivät.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>Tallennus oli liian suuri lähetettäväksi.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Ilmoitusta ei voitu lähettää. Tarkista internetyhteys ja yritä uudelleen.</TellTheModder_Failed>

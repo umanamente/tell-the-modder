@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>Relatar no GitHub</TellTheModder_GitHub>
   <TellTheModder_Files>Mostrar o arquivo do relato</TellTheModder_Files>
   <TellTheModder_Sent>Obrigado! O relato {0} foi enviado.</TellTheModder_Sent>
+  <TellTheModder_SentAlone>Obrigado! O relato foi enviado.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>A descrição chegou, mas os arquivos anexados não.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>O jogo salvo era grande demais para enviar.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Não foi possível enviar o relato. Verifique sua conexão com a internet e tente de novo.</TellTheModder_Failed>

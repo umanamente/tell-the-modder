@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>在 GitHub 上报告</TellTheModder_GitHub>
   <TellTheModder_Files>显示报告文件</TellTheModder_Files>
   <TellTheModder_Sent>谢谢！报告 {0} 已发送。</TellTheModder_Sent>
+  <TellTheModder_SentAlone>谢谢！报告已发送。</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>描述已送达，但附件未能送达。</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>存档过大，无法发送。</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>报告未能发送。请检查网络连接后重试。</TellTheModder_Failed>

@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>Segnala su GitHub</TellTheModder_GitHub>
   <TellTheModder_Files>Mostra il file della segnalazione</TellTheModder_Files>
   <TellTheModder_Sent>Grazie! La segnalazione {0} è stata inviata.</TellTheModder_Sent>
+  <TellTheModder_SentAlone>Grazie! La segnalazione è stata inviata.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>La descrizione è arrivata, ma i file allegati no.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>Il salvataggio era troppo grande per essere inviato.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Impossibile inviare la segnalazione. Controlla la connessione a internet e riprova.</TellTheModder_Failed>

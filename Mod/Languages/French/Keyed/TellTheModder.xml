@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>Signaler sur GitHub</TellTheModder_GitHub>
   <TellTheModder_Files>Afficher le fichier du rapport</TellTheModder_Files>
   <TellTheModder_Sent>Merci ! Le rapport {0} a été envoyé.</TellTheModder_Sent>
+  <TellTheModder_SentAlone>Merci ! Le rapport a été envoyé.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>La description est arrivée, mais pas les fichiers joints.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>La sauvegarde était trop volumineuse pour être envoyée.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Le rapport n’a pas pu être envoyé. Vérifiez votre connexion internet et réessayez.</TellTheModder_Failed>

@@ -40,7 +40,7 @@ internal static class ReportMods
                 var mod = new ReportMod(content, config, mistakes);
                 // Without the file it is not the author's mistake that reports have nowhere to go.
                 if (!connected) mistakes.Clear();
-                if (mod.Config.Server != null || mod.Config.Issues != null || mod.Discussions != null) All.Add(mod);
+                if (mod.Config.Direct != null || mod.Config.Issues != null || mod.Discussions != null) All.Add(mod);
             }
             catch (Exception e) { mistakes.Add(e.ToString()); }
             foreach (string mistake in mistakes) Log.Warning($"{Prefix}{content.Name}, About/{ReportConfig.FileName}: {mistake}");

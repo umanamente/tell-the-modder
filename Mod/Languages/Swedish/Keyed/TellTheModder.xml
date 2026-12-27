@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>Rapportera på GitHub</TellTheModder_GitHub>
   <TellTheModder_Files>Visa rapportfilen</TellTheModder_Files>
   <TellTheModder_Sent>Tack! Rapport {0} har skickats.</TellTheModder_Sent>
+  <TellTheModder_SentAlone>Tack! Rapporten har skickats.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>Beskrivningen kom fram, men inte de bifogade filerna.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>Det sparade spelet var för stort för att skickas.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Rapporten kunde inte skickas. Kontrollera internetanslutningen och försök igen.</TellTheModder_Failed>

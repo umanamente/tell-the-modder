@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>Jelentés a GitHubon</TellTheModder_GitHub>
   <TellTheModder_Files>A jelentés fájlja</TellTheModder_Files>
   <TellTheModder_Sent>Köszönjük! A jelentés elküldve, a száma: {0}.</TellTheModder_Sent>
+  <TellTheModder_SentAlone>Köszönjük! A jelentés elküldve.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>A leírás megérkezett, a csatolt fájlok viszont nem.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>A mentés túl nagy volt a küldéshez.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>A jelentést nem sikerült elküldeni. Ellenőrizd az internetkapcsolatot, és próbáld újra.</TellTheModder_Failed>

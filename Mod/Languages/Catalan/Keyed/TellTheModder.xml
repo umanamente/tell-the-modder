@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>Informa a GitHub</TellTheModder_GitHub>
   <TellTheModder_Files>Mostra el fitxer de l'informe</TellTheModder_Files>
   <TellTheModder_Sent>Gràcies! S'ha enviat l'informe {0}.</TellTheModder_Sent>
+  <TellTheModder_SentAlone>Gràcies! S'ha enviat l'informe.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>La descripció ha arribat, però els fitxers adjunts no.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>La partida desada era massa gran per enviar-la.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>No s'ha pogut enviar l'informe. Comprova la connexió a internet i torna-ho a provar.</TellTheModder_Failed>

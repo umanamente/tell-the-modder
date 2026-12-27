@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>Reportar en GitHub</TellTheModder_GitHub>
   <TellTheModder_Files>Mostrar el archivo del reporte</TellTheModder_Files>
   <TellTheModder_Sent>¡Gracias! Se envió el reporte {0}.</TellTheModder_Sent>
+  <TellTheModder_SentAlone>¡Gracias! Se envió el reporte.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>La descripción llegó, pero los archivos adjuntos no.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>La partida guardada era demasiado grande para enviarla.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>No se pudo enviar el reporte. Revisa tu conexión a internet e inténtalo de nuevo.</TellTheModder_Failed>

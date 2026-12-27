@@ -39,6 +39,7 @@ public sealed class ReportConfigTests
 
     [Theory]
     [InlineData("<server>http://reports.example.dev</server>")]
+    [InlineData("<webhook>http://n8n.example.dev/webhook/1</webhook>")]
     [InlineData("<statuses>file:///c:/x</statuses>")]
     [InlineData("<github>https://github.com/owner</github>")]
     [InlineData("<github>https://github.com.evil.dev/owner/mod</github>")]
@@ -49,7 +50,19 @@ public sealed class ReportConfigTests
     {
         var config = Parse(line, out var mistakes);
         Assert.Single(mistakes);
-        Assert.All(new[] { config.Server, config.Statuses, config.Issues, config.Discussions, config.Facts }, Assert.Null);
+        Assert.All(new[] { config.Server, config.Webhook, config.Statuses, config.Issues, config.Discussions, config.Facts }, Assert.Null);
+    }
+
+    [Fact]
+    public void AWebhookKeepsItsWholeAddressAndAServerGoesFirst()
+    {
+        const string address = "https://n8n.example.dev/webhook/a-b?key=1";
+        var config = Parse($"<webhook>{address}</webhook>", out var mistakes);
+        Assert.Empty(mistakes);
+        Assert.Equal((null, address, address), (config.Server, config.Webhook, config.Direct));
+        config = Parse($"<webhook>{address}</webhook><server>https://reports.example.dev</server>", out mistakes);
+        Assert.Single(mistakes);
+        Assert.Equal((null, "https://reports.example.dev"), (config.Webhook, config.Direct));
     }
 
     [Fact]

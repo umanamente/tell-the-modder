@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>Báo cáo trên GitHub</TellTheModder_GitHub>
   <TellTheModder_Files>Hiện tệp báo cáo</TellTheModder_Files>
   <TellTheModder_Sent>Cảm ơn bạn! Đã gửi báo cáo {0}.</TellTheModder_Sent>
+  <TellTheModder_SentAlone>Cảm ơn bạn! Đã gửi báo cáo.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>Phần mô tả đã đến nơi, nhưng các tệp đính kèm thì chưa.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>Bản lưu quá lớn nên không gửi được.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Không gửi được báo cáo. Hãy kiểm tra kết nối internet rồi thử lại.</TellTheModder_Failed>

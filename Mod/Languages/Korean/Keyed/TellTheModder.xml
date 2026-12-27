@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>GitHub에서 신고</TellTheModder_GitHub>
   <TellTheModder_Files>신고 파일 보기</TellTheModder_Files>
   <TellTheModder_Sent>감사합니다! 신고 {0}을(를) 보냈습니다.</TellTheModder_Sent>
+  <TellTheModder_SentAlone>감사합니다! 신고를 보냈습니다.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>설명은 전달되었지만 첨부 파일은 전달되지 않았습니다.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>저장 파일이 너무 커서 보내지 못했습니다.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>신고를 보내지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.</TellTheModder_Failed>

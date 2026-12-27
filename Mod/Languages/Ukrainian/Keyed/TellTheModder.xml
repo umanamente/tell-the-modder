@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>Повідомити на GitHub</TellTheModder_GitHub>
   <TellTheModder_Files>Показати файл звіту</TellTheModder_Files>
   <TellTheModder_Sent>Дякуємо! Звіт {0} надіслано.</TellTheModder_Sent>
+  <TellTheModder_SentAlone>Дякуємо! Звіт надіслано.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>Опис надійшов, але додані файли надіслати не вдалося.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>Збереження завелике, його надіслати не вдалося.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Звіт не вдалося надіслати. Перевірте підключення до інтернету й спробуйте ще раз.</TellTheModder_Failed>

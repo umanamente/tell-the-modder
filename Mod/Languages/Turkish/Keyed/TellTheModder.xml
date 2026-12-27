@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>GitHub'da bildir</TellTheModder_GitHub>
   <TellTheModder_Files>Rapor dosyasını göster</TellTheModder_Files>
   <TellTheModder_Sent>Teşekkürler! {0} numaralı rapor gönderildi.</TellTheModder_Sent>
+  <TellTheModder_SentAlone>Teşekkürler! Rapor gönderildi.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>Açıklama ulaştı, ancak ekli dosyalar ulaşmadı.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>Kayıtlı oyun gönderilemeyecek kadar büyüktü.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Rapor gönderilemedi. İnternet bağlantını kontrol edip tekrar dene.</TellTheModder_Failed>

@@ -71,9 +71,7 @@ internal static class ReportText
     /// <summary>Address of a new GitHub issue with the text already filled in.</summary>
     internal static string IssueAddress(string issues, string archive, string what, string facts, string error, string link = null)
     {
-        string title = what.Split('\n')[0].Trim();
-        if (title.Length > 80) title = title[..80];
-        string start = $"{issues}?title={Uri.EscapeDataString(title)}&body=";
+        string start = $"{issues}?title={Uri.EscapeDataString(Title(what))}&body=";
         var body = new StringBuilder("### What happened\n\n").Append(what).Append("\n\n### Game\n\n").Append(facts);
         if (error.Length > 0) body.Append("\n\n### First error\n\n```\n").Append(error).Append("\n```");
         string files = $"\n\n### Files\n\n{link ?? $"Drag the file {archive} here."}\n";
@@ -96,6 +94,16 @@ internal static class ReportText
 
     /// <summary>Address of the server without a slash at the end, or null if reports would not be encrypted.</summary>
     internal static string ServerAddress(string address) =>
-        Uri.TryCreate(address, UriKind.Absolute, out var uri) && (uri.Scheme == Uri.UriSchemeHttps || uri.IsLoopback && uri.Scheme == Uri.UriSchemeHttp)
-            ? uri.GetLeftPart(UriPartial.Path).TrimEnd('/') : null;
+        IsSafe(address, out var uri) ? uri.GetLeftPart(UriPartial.Path).TrimEnd('/') : null;
+
+    /// <summary>Whether a report would be encrypted on its way. A test on this computer needs no encryption.</summary>
+    internal static bool IsSafe(string address, out Uri uri) =>
+        Uri.TryCreate(address, UriKind.Absolute, out uri) && (uri.Scheme == Uri.UriSchemeHttps || uri.IsLoopback && uri.Scheme == Uri.UriSchemeHttp);
+
+    /// <summary>The first line of the report.</summary>
+    internal static string Title(string text)
+    {
+        string title = text.Split('\n')[0].Trim();
+        return title.Length > 80 ? title[..80] : title;
+    }
 }

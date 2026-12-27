@@ -19,6 +19,10 @@ internal sealed class ReportConfig
     internal bool Off { get; private set; }
     /// <summary>Address of the report server, or null. Then the player sends the report on GitHub or Steam.</summary>
     internal string Server { get; private set; }
+    /// <summary>Address that takes a report as one request, or null. It gives no answers, so a server goes first.</summary>
+    internal string Webhook { get; private set; }
+    /// <summary>Where the button "Send report" sends to, or null.</summary>
+    internal string Direct => Server ?? Webhook;
     /// <summary>Public copy of the file with the states of all reports, or null.</summary>
     internal string Statuses { get; private set; }
     /// <summary>Address of a new issue on GitHub, or null.</summary>
@@ -63,6 +67,7 @@ internal sealed class ReportConfig
             switch (name)
             {
                 case "server": config.Server = Take(ReportText.ServerAddress(value), "must be an https address"); break;
+                case "webhook": config.Webhook = Take(ReportText.IsSafe(value, out var uri) ? uri.AbsoluteUri : null, "must be an https address"); break;
                 case "statuses": config.Statuses = Take(Https(value), "must be an https address"); break;
                 case "github": config.Issues = Take(NewIssue(value), "must look like https://github.com/owner/repository"); break;
                 case "discussions": config.Discussions = Take(Https(value), "must be an https address"); break;
@@ -72,6 +77,11 @@ internal sealed class ReportConfig
                 case "namespaces": config.Namespaces = [.. line.Elements("li").Select(li => li.Value.Trim()).Where(li => li.Length > 0)]; break;
                 default: mistakes.Add($"<{name}> is unknown"); break;
             }
+        }
+        if (config.Server != null && config.Webhook != null)
+        {
+            mistakes.Add("<webhook> is not used beside <server>. The server can pass reports on to it");
+            config.Webhook = null;
         }
         return config;
     }

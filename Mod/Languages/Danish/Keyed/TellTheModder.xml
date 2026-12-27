@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>Rapportér på GitHub</TellTheModder_GitHub>
   <TellTheModder_Files>Vis rapportfilen</TellTheModder_Files>
   <TellTheModder_Sent>Tak! Rapport {0} er sendt.</TellTheModder_Sent>
+  <TellTheModder_SentAlone>Tak! Rapporten er sendt.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>Beskrivelsen nåede frem, men de vedhæftede filer gjorde ikke.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>Det gemte spil var for stort til at blive sendt.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Rapporten kunne ikke sendes. Tjek din internetforbindelse, og prøv igen.</TellTheModder_Failed>

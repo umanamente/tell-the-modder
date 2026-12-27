@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>Informar en GitHub</TellTheModder_GitHub>
   <TellTheModder_Files>Mostrar el archivo del informe</TellTheModder_Files>
   <TellTheModder_Sent>¡Gracias! Se ha enviado el informe {0}.</TellTheModder_Sent>
+  <TellTheModder_SentAlone>¡Gracias! Se ha enviado el informe.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>La descripción ha llegado, pero los archivos adjuntos no.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>La partida guardada era demasiado grande para enviarla.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>No se ha podido enviar el informe. Comprueba tu conexión a internet e inténtalo de nuevo.</TellTheModder_Failed>

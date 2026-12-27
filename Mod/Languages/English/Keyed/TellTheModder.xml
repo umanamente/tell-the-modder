@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>Report on GitHub</TellTheModder_GitHub>
   <TellTheModder_Files>Show the report file</TellTheModder_Files>
   <TellTheModder_Sent>Thank you! Report {0} was sent.</TellTheModder_Sent>
+  <TellTheModder_SentAlone>Thank you! The report was sent.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>The description arrived, but the attached files did not.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>The saved game was too large to send.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>The report could not be sent. Check your internet connection and try again.</TellTheModder_Failed>

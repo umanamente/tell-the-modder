@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>Сообщить на GitHub</TellTheModder_GitHub>
   <TellTheModder_Files>Показать файл отчёта</TellTheModder_Files>
   <TellTheModder_Sent>Спасибо! Отчёт {0} отправлен.</TellTheModder_Sent>
+  <TellTheModder_SentAlone>Спасибо! Отчёт отправлен.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>Описание дошло, но приложенные файлы отправить не удалось.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>Сохранение слишком большое, его отправить не удалось.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Отчёт отправить не удалось. Проверьте подключение к интернету и попробуйте ещё раз.</TellTheModder_Failed>

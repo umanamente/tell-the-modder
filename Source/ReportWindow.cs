@@ -42,6 +42,8 @@ internal sealed class ReportWindow : Window
     private volatile SignInPage page;
     private SignInPage shown;
     private Task<Action> work;
+    // After a failure the player can also take another way.
+    private bool failed;
 
     private sealed class UploadException(Exception inner) : Exception(inner.Message, inner) { }
 
@@ -124,8 +126,8 @@ internal sealed class ReportWindow : Window
         float y = r.y;
         Label(new Rect(r.x, y, r.width, 24), Tr("What"), Paper);
         y += 26;
-        // Only a server passes the address and the profile on. The other ways are public.
-        bool direct = mod.Config.Server != null, other = server.IsCompleted && !(server is { IsCompletedSuccessfully: true, Result.Accepts: true });
+        // The address and the profile only go to the author. The other ways are public.
+        bool direct = mod.Config.Direct != null, other = failed || server.IsCompleted && !(server is { IsCompletedSuccessfully: true, Result.Accepts: true });
         bool upload = other && storage != null && (mod.Config.Issues != null || mod.Discussions != null);
         var known = repository is { IsCompletedSuccessfully: true } ? repository.Result : null;
         string doubt = Doubt(known);
@@ -162,7 +164,7 @@ internal sealed class ReportWindow : Window
         y = r.yMax - buttons - (direct ? buttons + 8 : 0);
         bool accepts = server is { IsCompletedSuccessfully: true, Result.Accepts: true };
         string label = busy ? "Working" : !server.IsCompleted ? "Checking" : accepts ? "Send" : "Unavailable";
-        // A mod without a server has only the other ways, so it shows no button that never works.
+        // A mod without a server or a webhook has only the other ways, so it shows no button that never works.
         if (direct)
         {
             if (Button(new Rect(r.x, y, r.width, buttons), Tr(label), ready && accepts, ready && accepts)) Start(null);
@@ -203,7 +205,7 @@ internal sealed class ReportWindow : Window
     private static string Wait(SignInPage page) => page?.Code == null ? Tr("UploadWait", storage.Name) : Tr("UploadCode", storage.Name, page.Code);
 
     // The player must know who receives the log before pressing the button.
-    private string Content() => (mod.Config.Server == null ? "" : Tr("SentTo", mod.Name, new Uri(mod.Config.Server).Host) + " ") + Tr("Content");
+    private string Content() => (mod.Config.Direct == null ? "" : Tr("SentTo", mod.Name, new Uri(mod.Config.Direct).Host) + " ") + Tr("Content");
 
     private static void Option(Rect r, string label, ref bool value, bool busy)
     {
@@ -248,20 +250,28 @@ internal sealed class ReportWindow : Window
                 finally { page = null; }
             }
             if (next != null) return () => next(data);
+            if (mod.Config.Server == null)
+            {
+                bool wanted = data.SavePath != null;
+                var (files, saved) = await ReportServer.SendToWebhook(data, wanted && complete, token).ConfigureAwait(false);
+                return (Action)(() => Finish(State.Sent, Tr("SentAlone") + Missing(files, saved || !wanted)));
+            }
             var receipt = await ReportServer.Send(data, token).ConfigureAwait(false);
             return (Action)(() =>
             {
                 ReportInbox.Add(mod, receipt.Id, receipt.Key);
-                Finish(State.Sent, Tr("Sent", receipt.Id) + "\n\n" + Tr("SentHint") +
-                    (!receipt.Files ? "\n\n" + Tr("NoFiles") : complete ? "" : "\n\n" + Tr("SaveTooLarge")));
+                Finish(State.Sent, Tr("Sent", receipt.Id) + "\n\n" + Tr("SentHint") + Missing(receipt.Files, complete));
             });
         }, token);
     }
+
+    private static string Missing(bool files, bool complete) => !files ? "\n\n" + Tr("NoFiles") : complete ? "" : "\n\n" + Tr("SaveTooLarge");
 
     private void Finish(State result, string text) => (state, message) = (result, text);
 
     private void Fail(Exception e)
     {
+        failed = true;
         Finish(State.Failed, Tr(e switch
         {
             ReportServer.LimitException => "Limit",

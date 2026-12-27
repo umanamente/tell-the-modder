@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>在 GitHub 上回報</TellTheModder_GitHub>
   <TellTheModder_Files>顯示回報檔案</TellTheModder_Files>
   <TellTheModder_Sent>謝謝！回報 {0} 已傳送。</TellTheModder_Sent>
+  <TellTheModder_SentAlone>謝謝！回報已傳送。</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>描述已送達，但附加檔案未能送達。</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>存檔過大，無法傳送。</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>回報未能傳送。請檢查網路連線後重試。</TellTheModder_Failed>

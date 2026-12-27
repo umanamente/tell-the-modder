@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>Melden op GitHub</TellTheModder_GitHub>
   <TellTheModder_Files>Meldingsbestand tonen</TellTheModder_Files>
   <TellTheModder_Sent>Bedankt! Melding {0} is verstuurd.</TellTheModder_Sent>
+  <TellTheModder_SentAlone>Bedankt! De melding is verstuurd.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>De beschrijving is aangekomen, maar de bijgevoegde bestanden niet.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>Het opgeslagen spel was te groot om te versturen.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>De melding kon niet worden verstuurd. Controleer je internetverbinding en probeer het opnieuw.</TellTheModder_Failed>

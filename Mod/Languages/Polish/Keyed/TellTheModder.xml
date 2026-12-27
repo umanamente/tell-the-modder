@@ -12,6 +12,7 @@
   <TellTheModder_GitHub>Zgłoś na GitHubie</TellTheModder_GitHub>
   <TellTheModder_Files>Pokaż plik zgłoszenia</TellTheModder_Files>
   <TellTheModder_Sent>Dziękujemy! Zgłoszenie {0} zostało wysłane.</TellTheModder_Sent>
+  <TellTheModder_SentAlone>Dziękujemy! Zgłoszenie zostało wysłane.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>Opis dotarł, ale załączone pliki nie.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>Zapis gry był zbyt duży, aby go wysłać.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Nie udało się wysłać zgłoszenia. Sprawdź połączenie z internetem i spróbuj ponownie.</TellTheModder_Failed>
