@@ -9,9 +9,9 @@ using Steamworks;
 using UnityEngine;
 using Verse;
 using Verse.Steam;
-using static RimBugReports.ReportUi;
+using static TellTheModder.ReportUi;
 
-namespace RimBugReports;
+namespace TellTheModder;
 
 internal sealed class ReportWindow : Window
 {

@@ -12,7 +12,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace RimBugReports;
+namespace TellTheModder;
 
 /// <summary>
 /// Puts the files of a report into the Google Drive of the player and returns a link that everyone can open.
@@ -20,7 +20,7 @@ namespace RimBugReports;
 /// </summary>
 internal sealed class GoogleDrive(string clientId, string clientSecret, string signIn, string token, string api)
 {
-    private const string FolderName = "Rim Bug Reports", FolderType = "application/vnd.google-apps.folder";
+    private const string FolderName = "Tell the Modder", FolderType = "application/vnd.google-apps.folder";
     private static readonly HttpClient Client = new() { Timeout = TimeSpan.FromMinutes(5) };
 
     /// <summary>The drive for this build of the mod, or null if it was built without the number of a Google app.</summary>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TellTheModder_Title>Повідомити про проблему</TellTheModder_Title>
+  <TellTheModder_What>Що пішло не так?</TellTheModder_What>
+  <TellTheModder_Contact>Пошта або Discord (необов’язково)</TellTheModder_Contact>
+  <TellTheModder_Steam>Додати мій профіль Steam ({0})</TellTheModder_Steam>
+  <TellTheModder_Picture>Додати знімок екрана</TellTheModder_Picture>
+  <TellTheModder_Save>Додати останнє збереження ({0})</TellTheModder_Save>
+  <TellTheModder_Content>Звіт містить журнал гри, список модів, налаштування цього мода й дані вибраних об’єктів. Імена вашого облікового запису та комп’ютера вилучаються з журналу. Нічого не надсилається, доки ви не натиснете кнопку.</TellTheModder_Content>
+  <TellTheModder_Send>Надіслати звіт</TellTheModder_Send>
+  <TellTheModder_Working>Зачекайте...</TellTheModder_Working>
+  <TellTheModder_GitHub>Повідомити на GitHub</TellTheModder_GitHub>
+  <TellTheModder_Files>Показати файл звіту</TellTheModder_Files>
+  <TellTheModder_Sent>Дякуємо! Звіт {0} надіслано.</TellTheModder_Sent>
+  <TellTheModder_NoFiles>Опис надійшов, але додані файли надіслати не вдалося.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>Збереження завелике, його надіслати не вдалося.</TellTheModder_SaveTooLarge>
+  <TellTheModder_Failed>Звіт не вдалося надіслати. Перевірте підключення до інтернету й спробуйте ще раз.</TellTheModder_Failed>
+  <TellTheModder_Limit>Сьогодні сервер більше не приймає звіти. Спробуйте завтра.</TellTheModder_Limit>
+  <TellTheModder_NotCreated>Файл звіту створити не вдалося. Перевірте, чи є на диску вільне місце.</TellTheModder_NotCreated>
+  <TellTheModder_Again>Спробувати ще раз</TellTheModder_Again>
+  <TellTheModder_GitHubSteps>Відкрилися сторінка GitHub і папка.\n\n1. Перетягніть файл {0} з папки на сторінку.\n2. Натисніть на сторінці «Create».\n\nДля цього потрібен обліковий запис GitHub, і звіт побачать усі.</TellTheModder_GitHubSteps>
+  <TellTheModder_FileSaved>Файл звіту лежить тут:\n{0}</TellTheModder_FileSaved>
+  <TellTheModder_SentHint>Якщо розробник відповість, ви побачите відповідь у головному меню гри.</TellTheModder_SentHint>
+  <TellTheModder_Checking>Перевірка зв’язку...</TellTheModder_Checking>
+  <TellTheModder_Unavailable>Пряме надсилання зараз не працює</TellTheModder_Unavailable>
+  <TellTheModder_Discussions>Повідомити в Steam</TellTheModder_Discussions>
+  <TellTheModder_DiscussionSteps>Відкрилася сторінка мода в Steam, текст звіту скопійовано.\n\n1. Почніть нове обговорення.\n2. Клацніть поле для тексту й натисніть Ctrl+V.\n\nЗвіт побачать усі. Файлів Steam не приймає.</TellTheModder_DiscussionSteps>
+  <TellTheModder_Reply>Ваш звіт {0}</TellTheModder_Reply>
+  <TellTheModder_State_accepted>Проблему підтверджено.</TellTheModder_State_accepted>
+  <TellTheModder_State_question>Розробнику потрібна ваша відповідь.</TellTheModder_State_question>
+  <TellTheModder_State_fixed>Проблему виправлено.</TellTheModder_State_fixed>
+  <TellTheModder_State_fixedIn>Проблему виправлено у версії мода {0}.</TellTheModder_State_fixedIn>
+  <TellTheModder_State_declined>Розробник вирішив нічого тут не змінювати.</TellTheModder_State_declined>
+  <TellTheModder_State_duplicate>Про цю проблему вже повідомляли.</TellTheModder_State_duplicate>
+  <TellTheModder_Answer>Ваша відповідь (необов’язково)</TellTheModder_Answer>
+  <TellTheModder_SendAnswer>Надіслати відповідь</TellTheModder_SendAnswer>
+  <TellTheModder_AnswerSent>Дякуємо! Вашу відповідь надіслано.</TellTheModder_AnswerSent>
+  <TellTheModder_AnswerFailed>Відповідь надіслати не вдалося. Спробуйте пізніше.</TellTheModder_AnswerFailed>
+  <TellTheModder_SentTo>Звіт отримає сервер {1}, який вибрав розробник мода {0}.</TellTheModder_SentTo>
+  <TellTheModder_Choose>З яким модом проблема?</TellTheModder_Choose>
+  <TellTheModder_Errors>Помилок у журналі: {0}</TellTheModder_Errors>
+  <TellTheModder_NoMods>Жоден із ваших модів не приймає звіти в такий спосіб.</TellTheModder_NoMods>
+  <TellTheModder_Drive>Завантажити файли на мій Google Drive. Їх відкриє кожен, хто має посилання</TellTheModder_Drive>
+  <TellTheModder_DriveWait>Відкрився браузер. Дозвольте в ньому доступ до Google Drive. Tell the Modder бачить лише ті файли, які створює сам.</TellTheModder_DriveWait>
+  <TellTheModder_DriveDone>Готово. Цю сторінку можна закрити й повернутися до гри.</TellTheModder_DriveDone>
+  <TellTheModder_DriveFailed>Не вдалося завантажити файли на Google Drive. Спробуйте ще раз або надішліть звіт без Google Drive.</TellTheModder_DriveFailed>
+  <TellTheModder_GitHubLinked>Відкрилася сторінка GitHub, посилання на файли вже є у звіті.\n\nНатисніть на сторінці «Create».\n\nПотрібен обліковий запис GitHub, і звіт побачать усі.</TellTheModder_GitHubLinked>
+  <TellTheModder_DiscussionLinked>Відкрилася сторінка мода у Steam, текст звіту скопійовано. У ньому є посилання на файли.\n\n1. Почніть нове обговорення.\n2. Клацніть поле для тексту й натисніть Ctrl+V.\n\nЗвіт побачать усі.</TellTheModder_DiscussionLinked>
+</LanguageData>

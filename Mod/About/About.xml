@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>Rim Bug Reports</name>
+  <name>Tell the Modder</name>
   <author>Umanamente</author>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <packageId>umanamente.rimbugreports</packageId>
+  <packageId>umanamente.tellthemodder</packageId>
   <modVersion>0.1.0</modVersion>
   <description>Report a problem to the author of a mod without leaving the game.
 

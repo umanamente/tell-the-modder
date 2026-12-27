@@ -7,14 +7,14 @@ You need a GitHub account and a Cloudflare account. One server can serve all you
 ## Set it up
 
 1. Create a **private** GitHub repository for the reports, for example `my-mod-reports`.
-2. [Create a GitHub token](https://github.com/settings/personal-access-tokens/new?name=Rim+Bug+Reports&expires_in=366&issues=write). Under "Repository access" choose "Only select repositories" and pick that repository. The permission "Issues: read and write" is already filled in.
+2. [Create a GitHub token](https://github.com/settings/personal-access-tokens/new?name=Tell+the+Modder&expires_in=366&issues=write). Under "Repository access" choose "Only select repositories" and pick that repository. The permission "Issues: read and write" is already filled in.
 3. Deploy the server:
 
-   [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/umanamente/rim-bug-reports/tree/main/Server)
+   [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/umanamente/tell-the-modder/tree/main/Server)
 
    Enter the repository as `REPOSITORY`, for example `owner/my-mod-reports`, and the token as `GITHUB_TOKEN`.
 4. Open the address of the server. The page says that it is ready, or which step is missing.
-5. Copy the line from that page into `About/RimBugReports.xml` of your mod. See [Connect your mod](Connect.md).
+5. Copy the line from that page into `About/TellTheModder.xml` of your mod. See [Connect your mod](Connect.md).
 
 ### Without the button
 

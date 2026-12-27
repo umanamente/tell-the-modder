@@ -10,7 +10,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Xunit;
 
-namespace RimBugReports.Tests;
+namespace TellTheModder.Tests;
 
 /// <summary>A pretended Google on this computer.</summary>
 public sealed class GoogleDriveTests : IDisposable

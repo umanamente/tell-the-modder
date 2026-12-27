@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TellTheModder_Title>Ilmoita ongelmasta</TellTheModder_Title>
+  <TellTheModder_What>Mikä meni vikaan?</TellTheModder_What>
+  <TellTheModder_Contact>Sähköposti tai Discord (vapaaehtoinen)</TellTheModder_Contact>
+  <TellTheModder_Steam>Liitä Steam-profiilini ({0})</TellTheModder_Steam>
+  <TellTheModder_Picture>Liitä kuvakaappaus</TellTheModder_Picture>
+  <TellTheModder_Save>Liitä viimeisin tallennus ({0})</TellTheModder_Save>
+  <TellTheModder_Content>Ilmoitus sisältää pelin lokin, modiluettelon, tämän modin asetukset ja valittujen kohteiden tiedot. Käyttäjätilin ja tietokoneen nimet poistetaan lokista. Mitään ei lähetetä ennen kuin painat painiketta.</TellTheModder_Content>
+  <TellTheModder_Send>Lähetä ilmoitus</TellTheModder_Send>
+  <TellTheModder_Working>Odota hetki...</TellTheModder_Working>
+  <TellTheModder_GitHub>Ilmoita GitHubissa</TellTheModder_GitHub>
+  <TellTheModder_Files>Näytä ilmoitustiedosto</TellTheModder_Files>
+  <TellTheModder_Sent>Kiitos! Ilmoitus {0} on lähetetty.</TellTheModder_Sent>
+  <TellTheModder_NoFiles>Kuvaus saapui perille, mutta liitetiedostot eivät.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>Tallennus oli liian suuri lähetettäväksi.</TellTheModder_SaveTooLarge>
+  <TellTheModder_Failed>Ilmoitusta ei voitu lähettää. Tarkista internetyhteys ja yritä uudelleen.</TellTheModder_Failed>
+  <TellTheModder_Limit>Palvelin ei ota tänään vastaan enempää ilmoituksia. Yritä huomenna uudelleen.</TellTheModder_Limit>
+  <TellTheModder_NotCreated>Ilmoitustiedostoa ei voitu luoda. Tarkista, että levyllä on vapaata tilaa.</TellTheModder_NotCreated>
+  <TellTheModder_Again>Yritä uudelleen</TellTheModder_Again>
+  <TellTheModder_GitHubSteps>GitHub-sivu ja kansio on avattu.\n\n1. Vedä tiedosto {0} kansiosta sivulle.\n2. Paina sivulla ”Create”.\n\nTähän tarvitaan GitHub-tili, ja kaikki voivat nähdä ilmoituksen.</TellTheModder_GitHubSteps>
+  <TellTheModder_FileSaved>Ilmoitustiedosto on täällä:\n{0}</TellTheModder_FileSaved>
+  <TellTheModder_SentHint>Jos kehittäjä vastaa, näet vastauksen pelin päävalikossa.</TellTheModder_SentHint>
+  <TellTheModder_Checking>Tarkistetaan yhteyttä...</TellTheModder_Checking>
+  <TellTheModder_Unavailable>Suora lähetys ei toimi juuri nyt</TellTheModder_Unavailable>
+  <TellTheModder_Discussions>Ilmoita Steamissa</TellTheModder_Discussions>
+  <TellTheModder_DiscussionSteps>Modin Steam-sivu on avattu, ja ilmoituksen teksti on kopioitu.\n\n1. Aloita uusi keskustelu.\n2. Napsauta tekstikenttää ja paina Ctrl+V.\n\nKaikki voivat nähdä ilmoituksen. Steam ei ota vastaan tiedostoja.</TellTheModder_DiscussionSteps>
+  <TellTheModder_Reply>Ilmoituksesi {0}</TellTheModder_Reply>
+  <TellTheModder_State_accepted>Ongelma on vahvistettu.</TellTheModder_State_accepted>
+  <TellTheModder_State_question>Kehittäjä tarvitsee vastauksesi.</TellTheModder_State_question>
+  <TellTheModder_State_fixed>Ongelma on korjattu.</TellTheModder_State_fixed>
+  <TellTheModder_State_fixedIn>Ongelma on korjattu modin versiossa {0}.</TellTheModder_State_fixedIn>
+  <TellTheModder_State_declined>Kehittäjä päätti, ettei tähän tehdä muutosta.</TellTheModder_State_declined>
+  <TellTheModder_State_duplicate>Tästä ongelmasta on jo ilmoitettu.</TellTheModder_State_duplicate>
+  <TellTheModder_Answer>Vastauksesi (vapaaehtoinen)</TellTheModder_Answer>
+  <TellTheModder_SendAnswer>Lähetä vastaus</TellTheModder_SendAnswer>
+  <TellTheModder_AnswerSent>Kiitos! Vastauksesi on lähetetty.</TellTheModder_AnswerSent>
+  <TellTheModder_AnswerFailed>Vastausta ei voitu lähettää. Yritä myöhemmin uudelleen.</TellTheModder_AnswerFailed>
+  <TellTheModder_SentTo>Ilmoitus lähetetään palvelimelle {1}, jonka on valinnut modin {0} kehittäjä.</TellTheModder_SentTo>
+  <TellTheModder_Choose>Missä modissa ongelma on?</TellTheModder_Choose>
+  <TellTheModder_Errors>Virheitä lokissa: {0}</TellTheModder_Errors>
+  <TellTheModder_NoMods>Mikään modeistasi ei ota ilmoituksia vastaan tällä tavalla.</TellTheModder_NoMods>
+  <TellTheModder_Drive>Lähetä tiedostot Google Driveeni. Kaikki, joilla on linkki, voivat avata ne</TellTheModder_Drive>
+  <TellTheModder_DriveWait>Selain avautui. Salli siellä pääsy Google Driveen. Tell the Modder näkee vain itse luomansa tiedostot.</TellTheModder_DriveWait>
+  <TellTheModder_DriveDone>Valmis. Voit sulkea tämän sivun ja palata peliin.</TellTheModder_DriveDone>
+  <TellTheModder_DriveFailed>Tiedostoja ei voitu lähettää Google Driveen. Yritä uudelleen tai lähetä ilmoitus ilman Google Drivea.</TellTheModder_DriveFailed>
+  <TellTheModder_GitHubLinked>GitHub-sivu avautui, ja ilmoituksessasi on jo linkki tiedostoihin.\n\nPaina sivulla ”Create”.\n\nTarvitset GitHub-tilin, ja kaikki voivat nähdä ilmoituksen.</TellTheModder_GitHubLinked>
+  <TellTheModder_DiscussionLinked>Modin Steam-sivu avautui, ja ilmoituksesi teksti kopioitiin. Siinä on linkki tiedostoihin.\n\n1. Aloita uusi keskustelu.\n2. Napsauta tekstikenttää ja paina Ctrl+V.\n\nKaikki voivat nähdä ilmoituksen.</TellTheModder_DiscussionLinked>
+</LanguageData>

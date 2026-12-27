@@ -2,13 +2,13 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <AssemblyName>RimBugReports</AssemblyName>
+    <AssemblyName>TellTheModder</AssemblyName>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <DebugType>embedded</DebugType>
     <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/..'))=/_/</PathMap>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateDependencyFile>false</GenerateDependencyFile>
-    <PackageFolder>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/../artifacts/RimBugReports'))</PackageFolder>
+    <PackageFolder>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/../artifacts/TellTheModder'))</PackageFolder>
     <!-- The version is written once, in About.xml. -->
     <Version>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/../Mod/About/About.xml')), '(?&lt;=&lt;modVersion&gt;)[\d.]+').Value)</Version>
   </PropertyGroup>
@@ -23,10 +23,10 @@
     <!-- Reference assemblies of the game and of Unity. -->
     <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5028" />
     <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.11" PrivateAssets="All" ExcludeAssets="runtime" />
-    <InternalsVisibleTo Include="RimBugReports.Probe" />
+    <InternalsVisibleTo Include="TellTheModder.Probe" />
   </ItemGroup>
 
-  <!-- artifacts/RimBugReports is the folder that goes into the Mods folder of the game. -->
+  <!-- artifacts/TellTheModder is the folder that goes into the Mods folder of the game. -->
   <Target Name="Package" AfterTargets="Build">
     <RemoveDir Directories="$(PackageFolder)" />
     <ItemGroup>

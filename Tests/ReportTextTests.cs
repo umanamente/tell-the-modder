@@ -2,7 +2,7 @@ using System;
 using System.Text.Json;
 using Xunit;
 
-namespace RimBugReports.Tests;
+namespace TellTheModder.Tests;
 
 public sealed class ReportTextTests
 {

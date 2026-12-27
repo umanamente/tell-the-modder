@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TellTheModder_Title>报告问题</TellTheModder_Title>
+  <TellTheModder_What>出了什么问题？</TellTheModder_What>
+  <TellTheModder_Contact>邮箱或 Discord（可选）</TellTheModder_Contact>
+  <TellTheModder_Steam>附上我的 Steam 个人资料（{0}）</TellTheModder_Steam>
+  <TellTheModder_Picture>附上截图</TellTheModder_Picture>
+  <TellTheModder_Save>附上最近的存档（{0}）</TellTheModder_Save>
+  <TellTheModder_Content>报告包含游戏日志、模组列表、本模组的设置以及所选物体的数据。日志中的账户名和计算机名会被移除。在您按下按钮之前，不会发送任何内容。</TellTheModder_Content>
+  <TellTheModder_Send>发送报告</TellTheModder_Send>
+  <TellTheModder_Working>请稍候……</TellTheModder_Working>
+  <TellTheModder_GitHub>在 GitHub 上报告</TellTheModder_GitHub>
+  <TellTheModder_Files>显示报告文件</TellTheModder_Files>
+  <TellTheModder_Sent>谢谢！报告 {0} 已发送。</TellTheModder_Sent>
+  <TellTheModder_NoFiles>描述已送达，但附件未能送达。</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>存档过大，无法发送。</TellTheModder_SaveTooLarge>
+  <TellTheModder_Failed>报告未能发送。请检查网络连接后重试。</TellTheModder_Failed>
+  <TellTheModder_Limit>服务器今天不再接收报告。请明天再试。</TellTheModder_Limit>
+  <TellTheModder_NotCreated>无法创建报告文件。请检查磁盘是否有可用空间。</TellTheModder_NotCreated>
+  <TellTheModder_Again>重试</TellTheModder_Again>
+  <TellTheModder_GitHubSteps>已打开 GitHub 页面和一个文件夹。\n\n1. 将文件夹中的 {0} 拖到页面上。\n2. 在页面上按“Create”。\n\n此方式需要 GitHub 账户，且所有人都能看到报告。</TellTheModder_GitHubSteps>
+  <TellTheModder_FileSaved>报告文件位于：\n{0}</TellTheModder_FileSaved>
+  <TellTheModder_SentHint>如果开发者回复，您会在游戏主菜单中看到。</TellTheModder_SentHint>
+  <TellTheModder_Checking>正在检查连接……</TellTheModder_Checking>
+  <TellTheModder_Unavailable>目前无法直接发送</TellTheModder_Unavailable>
+  <TellTheModder_Discussions>在 Steam 上报告</TellTheModder_Discussions>
+  <TellTheModder_DiscussionSteps>已打开模组的 Steam 页面，报告文本已复制。\n\n1. 按“发起新讨论”。\n2. 点击文本框并按 Ctrl+V。\n\n所有人都能看到报告。Steam 不接收文件。</TellTheModder_DiscussionSteps>
+  <TellTheModder_Reply>您的报告 {0}</TellTheModder_Reply>
+  <TellTheModder_State_accepted>问题已确认。</TellTheModder_State_accepted>
+  <TellTheModder_State_question>开发者需要您的回复。</TellTheModder_State_question>
+  <TellTheModder_State_fixed>问题已修复。</TellTheModder_State_fixed>
+  <TellTheModder_State_fixedIn>问题已在模组 {0} 版本中修复。</TellTheModder_State_fixedIn>
+  <TellTheModder_State_declined>开发者决定不对此作出更改。</TellTheModder_State_declined>
+  <TellTheModder_State_duplicate>此问题之前已有人报告。</TellTheModder_State_duplicate>
+  <TellTheModder_Answer>您的回复（可选）</TellTheModder_Answer>
+  <TellTheModder_SendAnswer>发送回复</TellTheModder_SendAnswer>
+  <TellTheModder_AnswerSent>谢谢！您的回复已发送。</TellTheModder_AnswerSent>
+  <TellTheModder_AnswerFailed>回复未能发送。请稍后再试。</TellTheModder_AnswerFailed>
+  <TellTheModder_SentTo>报告将发送到服务器 {1}，该服务器由 {0} 的开发者选择。</TellTheModder_SentTo>
+  <TellTheModder_Choose>哪个模组有问题？</TellTheModder_Choose>
+  <TellTheModder_Errors>日志中的错误：{0}</TellTheModder_Errors>
+  <TellTheModder_NoMods>您的模组都不支持以这种方式接收报告。</TellTheModder_NoMods>
+  <TellTheModder_Drive>将文件上传到我的 Google Drive。任何有链接的人都能打开</TellTheModder_Drive>
+  <TellTheModder_DriveWait>浏览器已打开。请在其中允许访问 Google Drive。Tell the Modder 只能看到它自己创建的文件。</TellTheModder_DriveWait>
+  <TellTheModder_DriveDone>完成。您可以关闭此页面并返回游戏。</TellTheModder_DriveDone>
+  <TellTheModder_DriveFailed>文件未能上传到 Google Drive。请重试，或不使用 Google Drive 发送报告。</TellTheModder_DriveFailed>
+  <TellTheModder_GitHubLinked>GitHub 页面已打开，报告中已有文件链接。\n\n请在页面上点击“Create”。\n\n这需要 GitHub 账号，并且所有人都能看到报告。</TellTheModder_GitHubLinked>
+  <TellTheModder_DiscussionLinked>模组的 Steam 页面已打开，报告内容已复制，其中有文件链接。\n\n1. 发起新讨论。\n2. 点击文本框并按 Ctrl+V。\n\n所有人都能看到报告。</TellTheModder_DiscussionLinked>
+</LanguageData>

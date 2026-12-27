@@ -5,7 +5,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 
-namespace RimBugReports;
+namespace TellTheModder;
 
 /// <summary>
 /// Reads the public file with the states of all reports. The names in it are hashes, and the answers are encrypted.

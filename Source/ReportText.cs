@@ -5,7 +5,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace RimBugReports;
+namespace TellTheModder;
 
 /// <summary>Text of a problem report. It needs no game, so the unit tests can run it.</summary>
 internal static class ReportText

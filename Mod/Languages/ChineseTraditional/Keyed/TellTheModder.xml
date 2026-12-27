@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TellTheModder_Title>回報問題</TellTheModder_Title>
+  <TellTheModder_What>發生了什麼問題？</TellTheModder_What>
+  <TellTheModder_Contact>電子郵件或 Discord（選填）</TellTheModder_Contact>
+  <TellTheModder_Steam>附上我的 Steam 個人檔案（{0}）</TellTheModder_Steam>
+  <TellTheModder_Picture>附上螢幕截圖</TellTheModder_Picture>
+  <TellTheModder_Save>附上最近的存檔（{0}）</TellTheModder_Save>
+  <TellTheModder_Content>回報包含遊戲記錄檔、模組清單、本模組的設定以及所選物件的資料。記錄檔中的帳戶名稱和電腦名稱會被移除。在您按下按鈕之前，不會傳送任何內容。</TellTheModder_Content>
+  <TellTheModder_Send>傳送回報</TellTheModder_Send>
+  <TellTheModder_Working>請稍候……</TellTheModder_Working>
+  <TellTheModder_GitHub>在 GitHub 上回報</TellTheModder_GitHub>
+  <TellTheModder_Files>顯示回報檔案</TellTheModder_Files>
+  <TellTheModder_Sent>謝謝！回報 {0} 已傳送。</TellTheModder_Sent>
+  <TellTheModder_NoFiles>描述已送達，但附加檔案未能送達。</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>存檔過大，無法傳送。</TellTheModder_SaveTooLarge>
+  <TellTheModder_Failed>回報未能傳送。請檢查網路連線後重試。</TellTheModder_Failed>
+  <TellTheModder_Limit>伺服器今天不再接收回報。請明天再試。</TellTheModder_Limit>
+  <TellTheModder_NotCreated>無法建立回報檔案。請檢查磁碟是否有可用空間。</TellTheModder_NotCreated>
+  <TellTheModder_Again>再試一次</TellTheModder_Again>
+  <TellTheModder_GitHubSteps>已開啟 GitHub 頁面和一個資料夾。\n\n1. 將資料夾中的 {0} 拖到頁面上。\n2. 在頁面上按「Create」。\n\n此方式需要 GitHub 帳戶，且所有人都能看到回報。</TellTheModder_GitHubSteps>
+  <TellTheModder_FileSaved>回報檔案位於：\n{0}</TellTheModder_FileSaved>
+  <TellTheModder_SentHint>如果開發者回覆，您會在遊戲主選單中看到。</TellTheModder_SentHint>
+  <TellTheModder_Checking>正在檢查連線……</TellTheModder_Checking>
+  <TellTheModder_Unavailable>目前無法直接傳送</TellTheModder_Unavailable>
+  <TellTheModder_Discussions>在 Steam 上回報</TellTheModder_Discussions>
+  <TellTheModder_DiscussionSteps>已開啟模組的 Steam 頁面，回報文字已複製。\n\n1. 按「發起新討論」。\n2. 點選文字欄位並按 Ctrl+V。\n\n所有人都能看到回報。Steam 不接收檔案。</TellTheModder_DiscussionSteps>
+  <TellTheModder_Reply>您的回報 {0}</TellTheModder_Reply>
+  <TellTheModder_State_accepted>問題已確認。</TellTheModder_State_accepted>
+  <TellTheModder_State_question>開發者需要您的回覆。</TellTheModder_State_question>
+  <TellTheModder_State_fixed>問題已修正。</TellTheModder_State_fixed>
+  <TellTheModder_State_fixedIn>問題已在模組 {0} 版中修正。</TellTheModder_State_fixedIn>
+  <TellTheModder_State_declined>開發者決定不對此作出變更。</TellTheModder_State_declined>
+  <TellTheModder_State_duplicate>此問題先前已有人回報。</TellTheModder_State_duplicate>
+  <TellTheModder_Answer>您的回覆（選填）</TellTheModder_Answer>
+  <TellTheModder_SendAnswer>傳送回覆</TellTheModder_SendAnswer>
+  <TellTheModder_AnswerSent>謝謝！您的回覆已傳送。</TellTheModder_AnswerSent>
+  <TellTheModder_AnswerFailed>回覆未能傳送。請稍後再試。</TellTheModder_AnswerFailed>
+  <TellTheModder_SentTo>回報將傳送到伺服器 {1}，該伺服器由 {0} 的開發者選擇。</TellTheModder_SentTo>
+  <TellTheModder_Choose>哪個模組有問題？</TellTheModder_Choose>
+  <TellTheModder_Errors>記錄檔中的錯誤：{0}</TellTheModder_Errors>
+  <TellTheModder_NoMods>您的模組都不支援以這種方式接收回報。</TellTheModder_NoMods>
+  <TellTheModder_Drive>將檔案上傳到我的 Google Drive。任何有連結的人都能開啟</TellTheModder_Drive>
+  <TellTheModder_DriveWait>瀏覽器已開啟。請在其中允許存取 Google Drive。Tell the Modder 只能看到它自己建立的檔案。</TellTheModder_DriveWait>
+  <TellTheModder_DriveDone>完成。您可以關閉此頁面並返回遊戲。</TellTheModder_DriveDone>
+  <TellTheModder_DriveFailed>檔案未能上傳到 Google Drive。請重試，或不使用 Google Drive 傳送回報。</TellTheModder_DriveFailed>
+  <TellTheModder_GitHubLinked>GitHub 頁面已開啟，回報中已有檔案連結。\n\n請在頁面上點擊「Create」。\n\n這需要 GitHub 帳號，而且所有人都能看到回報。</TellTheModder_GitHubLinked>
+  <TellTheModder_DiscussionLinked>模組的 Steam 頁面已開啟，回報內容已複製，其中有檔案連結。\n\n1. 發起新討論。\n2. 點擊文字欄位並按 Ctrl+V。\n\n所有人都能看到回報。</TellTheModder_DiscussionLinked>
+</LanguageData>

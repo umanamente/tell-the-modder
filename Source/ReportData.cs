@@ -10,7 +10,7 @@ using Steamworks;
 using UnityEngine;
 using Verse;
 
-namespace RimBugReports;
+namespace TellTheModder;
 
 /// <summary>
 /// Everything a report contains. <see cref="Collect"/> reads the game on the main thread.

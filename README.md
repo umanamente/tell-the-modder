@@ -1,4 +1,4 @@
-# Rim Bug Reports
+# Tell the Modder
 
 A RimWorld 1.7 mod that lets players report a problem with any mod from inside the game.
 
@@ -11,7 +11,7 @@ A RimWorld 1.7 mod that lets players report a problem with any mod from inside t
 You need .NET SDK 10.
 
 ```powershell
-dotnet build Source -c Release   # writes the mod to artifacts/RimBugReports
+dotnet build Source -c Release   # writes the mod to artifacts/TellTheModder
 dotnet test Tests
 cd Server; node --test            # the report server
 ```

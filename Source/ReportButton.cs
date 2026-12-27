@@ -3,7 +3,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace RimBugReports;
+namespace TellTheModder;
 
 /// <summary>A small button next to the information button of everything on the map that belongs to a mod with reports.</summary>
 [StaticConstructorOnStartup]
@@ -11,7 +11,7 @@ namespace RimBugReports;
 internal static class ReportButton
 {
     private const float Size = 24;
-    private static readonly Texture2D Bug = ContentFinder<Texture2D>.Get("RimBugReports/Report");
+    private static readonly Texture2D Bug = ContentFinder<Texture2D>.Get("TellTheModder/Report");
     // The information button next to it has the same grey.
     private static readonly Color Idle = new(.89f, .89f, .89f), Warning = new(.94f, .8f, .51f);
 

@@ -6,15 +6,15 @@ using HarmonyLib;
 using UnityEngine;
 using Verse;
 
-namespace RimBugReports;
+namespace TellTheModder;
 
 /// <summary>All running mods that a player can report a problem of.</summary>
 [StaticConstructorOnStartup]
 internal static class ReportMods
 {
-    internal const string Prefix = "[Rim Bug Reports] ";
+    internal const string Prefix = "[Tell the Modder] ";
     internal static List<ReportMod> All { get; } = [];
-    internal static string Folder => Path.Combine(GenFilePaths.SaveDataFolderPath, "RimBugReports");
+    internal static string Folder => Path.Combine(GenFilePaths.SaveDataFolderPath, "TellTheModder");
 
     // The assemblies of all mods are loaded by now.
     static ReportMods()
@@ -51,7 +51,7 @@ internal static class ReportMods
     private static ModDatabase ReadDatabase()
     {
         var database = new ModDatabase();
-        string folder = Path.Combine(LoadedModManager.GetMod<RimBugReportsMod>().Content.RootDir, "Database");
+        string folder = Path.Combine(LoadedModManager.GetMod<TellTheModderMod>().Content.RootDir, "Database");
         foreach (string name in new[] { "Corrections.xml", "Found.xml" })
         {
             try { database.Add(File.ReadAllText(Path.Combine(folder, name))); }
@@ -64,9 +64,9 @@ internal static class ReportMods
 }
 
 /// <summary>Starts the mod. Its settings page is one of the places where a player finds the reports.</summary>
-public sealed class RimBugReportsMod : Mod
+public sealed class TellTheModderMod : Mod
 {
-    public RimBugReportsMod(ModContentPack content) : base(content) => new Harmony("umanamente.rimbugreports").PatchAll(typeof(RimBugReportsMod).Assembly);
+    public TellTheModderMod(ModContentPack content) : base(content) => new Harmony("umanamente.tellthemodder").PatchAll(typeof(TellTheModderMod).Assembly);
 
     public override string SettingsCategory() => Content.Name;
 

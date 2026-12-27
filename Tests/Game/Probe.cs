@@ -9,9 +9,9 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace RimBugReports.Probe;
+namespace TellTheModder.Probe;
 
-/// <summary>What the author of a connected mod writes. These methods use nothing from Rim Bug Reports.</summary>
+/// <summary>What the author of a connected mod writes. These methods use nothing from Tell the Modder.</summary>
 public static class Farm
 {
     internal static bool Problem;
@@ -71,7 +71,7 @@ public sealed class Probe : GameComponent
         var (farm, lamp, quiet) = (Named("Test Farm"), Named("Test Lamp"), Named("Test Quiet"));
         Check("links", quiet.Config.Issues == "https://github.com/test-owner/quiet-mod/issues/new" && quiet.Discussions.EndsWith("/discussions/1234567890"), quiet.Config.Issues + " " + quiet.Discussions);
         Check("harmony", Named("Harmony").Config.Issues != null, Named("Harmony").Config.Issues);
-        Check("namespaces", farm.Namespaces.SequenceEqual(["RimBugReports.Probe"]) && lamp.Namespaces.Length == 0, string.Join(", ", farm.Namespaces));
+        Check("namespaces", farm.Namespaces.SequenceEqual(["TellTheModder.Probe"]) && lamp.Namespaces.Length == 0, string.Join(", ", farm.Namespaces));
         Check("version", farm.Version == "2.3.4", farm.Version);
         Farm.Fail();
         Check("errors", farm.Errors().Count() == 1 && !lamp.Errors().Any());

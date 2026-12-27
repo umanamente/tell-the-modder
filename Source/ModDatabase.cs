@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 
-namespace RimBugReports;
+namespace TellTheModder;
 
 /// <summary>
 /// Repositories of mods whose authors did not connect their mod. It needs no game, so the unit tests can run it.

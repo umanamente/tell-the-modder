@@ -6,14 +6,14 @@ using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Xunit;
 
-namespace RimBugReports.Tests;
+namespace TellTheModder.Tests;
 
 public sealed class ReportConfigTests
 {
     private static ReportConfig Parse(string lines, out List<string> mistakes)
     {
         mistakes = [];
-        return ReportConfig.Parse($"<RimBugReports>{lines}</RimBugReports>", mistakes);
+        return ReportConfig.Parse($"<TellTheModder>{lines}</TellTheModder>", mistakes);
     }
 
     [Fact]
@@ -56,7 +56,7 @@ public sealed class ReportConfigTests
     public void ABrokenFileIsAMistakeAndNotAnError()
     {
         var mistakes = new List<string>();
-        ReportConfig.Parse("<RimBugReports><server>", mistakes);
+        ReportConfig.Parse("<TellTheModder><server>", mistakes);
         Assert.Single(mistakes);
     }
 
@@ -66,7 +66,7 @@ public sealed class ReportConfigTests
     public void TheExampleOfTheGuideWorks()
     {
         string guide = File.ReadAllText(Path.Combine(Root(), "Docs/Connect.md"));
-        var examples = Regex.Matches(guide, "```xml\n(<RimBugReports>.*?)```", RegexOptions.Singleline);
+        var examples = Regex.Matches(guide, "```xml\n(<TellTheModder>.*?)```", RegexOptions.Singleline);
         Assert.NotEmpty(examples);
         foreach (Match example in examples)
         {
@@ -79,7 +79,7 @@ public sealed class ReportConfigTests
     [Fact]
     public void EveryLanguageHasAllTextsAndPlaceholders()
     {
-        static Dictionary<string, string> Read(string folder) => XDocument.Load(Path.Combine(folder, "Keyed/RimBugReports.xml")).Root.Elements()
+        static Dictionary<string, string> Read(string folder) => XDocument.Load(Path.Combine(folder, "Keyed/TellTheModder.xml")).Root.Elements()
             .ToDictionary(e => e.Name.LocalName, e => string.Concat(Regex.Matches(e.Value, @"\{\d\}").Select(m => m.Value).Order()));
         var languages = Directory.GetDirectories(Path.Combine(Root(), "Mod/Languages"));
         var english = Read(languages.Single(l => l.EndsWith("English")));
@@ -88,7 +88,7 @@ public sealed class ReportConfigTests
 
         // Keys that the code asks for. "State_" is completed with the state from the server.
         var used = Directory.GetFiles(Path.Combine(Root(), "Source"), "*.cs").SelectMany(file => Regex.Matches(File.ReadAllText(file), "\\bTr\\(\"(\\w+)\"[,)]"))
-            .Select(match => "RimBugReports_" + match.Groups[1].Value).Distinct();
+            .Select(match => "TellTheModder_" + match.Groups[1].Value).Distinct();
         Assert.All(used, key => Assert.Contains(key, english.Keys));
     }
 }

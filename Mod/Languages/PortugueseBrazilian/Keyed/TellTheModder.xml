@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TellTheModder_Title>Relatar um problema</TellTheModder_Title>
+  <TellTheModder_What>O que deu errado?</TellTheModder_What>
+  <TellTheModder_Contact>E-mail ou Discord (opcional)</TellTheModder_Contact>
+  <TellTheModder_Steam>Anexar meu perfil Steam ({0})</TellTheModder_Steam>
+  <TellTheModder_Picture>Anexar uma captura de tela</TellTheModder_Picture>
+  <TellTheModder_Save>Anexar o último jogo salvo ({0})</TellTheModder_Save>
+  <TellTheModder_Content>O relato inclui o registro do jogo, a lista de mods, as configurações deste mod e os dados dos objetos selecionados. O nome da sua conta e o do seu computador são removidos do registro. Nada é enviado até você apertar um botão.</TellTheModder_Content>
+  <TellTheModder_Send>Enviar relato</TellTheModder_Send>
+  <TellTheModder_Working>Aguarde...</TellTheModder_Working>
+  <TellTheModder_GitHub>Relatar no GitHub</TellTheModder_GitHub>
+  <TellTheModder_Files>Mostrar o arquivo do relato</TellTheModder_Files>
+  <TellTheModder_Sent>Obrigado! O relato {0} foi enviado.</TellTheModder_Sent>
+  <TellTheModder_NoFiles>A descrição chegou, mas os arquivos anexados não.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>O jogo salvo era grande demais para enviar.</TellTheModder_SaveTooLarge>
+  <TellTheModder_Failed>Não foi possível enviar o relato. Verifique sua conexão com a internet e tente de novo.</TellTheModder_Failed>
+  <TellTheModder_Limit>O servidor não aceita mais relatos hoje. Tente amanhã.</TellTheModder_Limit>
+  <TellTheModder_NotCreated>Não foi possível criar o arquivo do relato. Verifique se há espaço livre no disco.</TellTheModder_NotCreated>
+  <TellTheModder_Again>Tentar de novo</TellTheModder_Again>
+  <TellTheModder_GitHubSteps>Uma página do GitHub e uma pasta foram abertas.\n\n1. Arraste o arquivo {0} da pasta para a página.\n2. Aperte "Create" na página.\n\nÉ preciso ter uma conta no GitHub, e todos podem ver o relato.</TellTheModder_GitHubSteps>
+  <TellTheModder_FileSaved>O arquivo do relato está aqui:\n{0}</TellTheModder_FileSaved>
+  <TellTheModder_SentHint>Se o desenvolvedor responder, você verá a resposta no menu principal do jogo.</TellTheModder_SentHint>
+  <TellTheModder_Checking>Verificando a conexão...</TellTheModder_Checking>
+  <TellTheModder_Unavailable>O envio direto não está funcionando agora</TellTheModder_Unavailable>
+  <TellTheModder_Discussions>Relatar na Steam</TellTheModder_Discussions>
+  <TellTheModder_DiscussionSteps>A página do mod na Steam foi aberta e o texto do seu relato foi copiado.\n\n1. Inicie uma nova discussão.\n2. Clique no campo de texto e aperte Ctrl+V.\n\nTodos podem ver o relato. A Steam não aceita arquivos.</TellTheModder_DiscussionSteps>
+  <TellTheModder_Reply>Seu relato {0}</TellTheModder_Reply>
+  <TellTheModder_State_accepted>O problema foi confirmado.</TellTheModder_State_accepted>
+  <TellTheModder_State_question>O desenvolvedor precisa da sua resposta.</TellTheModder_State_question>
+  <TellTheModder_State_fixed>O problema foi corrigido.</TellTheModder_State_fixed>
+  <TellTheModder_State_fixedIn>O problema foi corrigido na versão {0} do mod.</TellTheModder_State_fixedIn>
+  <TellTheModder_State_declined>O desenvolvedor decidiu não mudar nada aqui.</TellTheModder_State_declined>
+  <TellTheModder_State_duplicate>Este problema já tinha sido relatado.</TellTheModder_State_duplicate>
+  <TellTheModder_Answer>Sua resposta (opcional)</TellTheModder_Answer>
+  <TellTheModder_SendAnswer>Enviar resposta</TellTheModder_SendAnswer>
+  <TellTheModder_AnswerSent>Obrigado! Sua resposta foi enviada.</TellTheModder_AnswerSent>
+  <TellTheModder_AnswerFailed>Não foi possível enviar a resposta. Tente de novo mais tarde.</TellTheModder_AnswerFailed>
+  <TellTheModder_SentTo>O relato vai para o servidor {1}, escolhido pelo desenvolvedor de {0}.</TellTheModder_SentTo>
+  <TellTheModder_Choose>Qual mod está com o problema?</TellTheModder_Choose>
+  <TellTheModder_Errors>Erros no registro: {0}</TellTheModder_Errors>
+  <TellTheModder_NoMods>Nenhum dos seus mods recebe relatos desta forma.</TellTheModder_NoMods>
+  <TellTheModder_Drive>Enviar os arquivos para o meu Google Drive. Qualquer pessoa com o link pode abri-los</TellTheModder_Drive>
+  <TellTheModder_DriveWait>Seu navegador foi aberto. Permita nele o acesso ao Google Drive. O Tell the Modder só vê os arquivos que ele mesmo cria.</TellTheModder_DriveWait>
+  <TellTheModder_DriveDone>Pronto. Você pode fechar esta página e voltar ao jogo.</TellTheModder_DriveDone>
+  <TellTheModder_DriveFailed>Não foi possível enviar os arquivos para o Google Drive. Tente de novo ou envie o relato sem o Google Drive.</TellTheModder_DriveFailed>
+  <TellTheModder_GitHubLinked>Uma página do GitHub foi aberta, e o seu relato já tem um link para os arquivos.\n\nClique em "Create" na página.\n\nÉ preciso ter uma conta do GitHub, e todos podem ver o relato.</TellTheModder_GitHubLinked>
+  <TellTheModder_DiscussionLinked>A página do mod no Steam foi aberta, e o texto do seu relato foi copiado. Ele tem um link para os arquivos.\n\n1. Inicie uma nova discussão.\n2. Clique no campo de texto e pressione Ctrl+V.\n\nTodos podem ver o relato.</TellTheModder_DiscussionLinked>
+</LanguageData>

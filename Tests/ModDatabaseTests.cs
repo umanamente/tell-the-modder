@@ -3,7 +3,7 @@ using System.Linq;
 using System.Xml.Linq;
 using Xunit;
 
-namespace RimBugReports.Tests;
+namespace TellTheModder.Tests;
 
 public sealed class ModDatabaseTests
 {

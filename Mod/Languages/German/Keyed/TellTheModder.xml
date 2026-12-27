@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TellTheModder_Title>Problem melden</TellTheModder_Title>
+  <TellTheModder_What>Was ist schiefgelaufen?</TellTheModder_What>
+  <TellTheModder_Contact>E-Mail oder Discord (freiwillig)</TellTheModder_Contact>
+  <TellTheModder_Steam>Mein Steam-Profil beifügen ({0})</TellTheModder_Steam>
+  <TellTheModder_Picture>Bildschirmfoto beifügen</TellTheModder_Picture>
+  <TellTheModder_Save>Letzten Spielstand beifügen ({0})</TellTheModder_Save>
+  <TellTheModder_Content>Der Bericht enthält das Spielprotokoll, die Modliste, die Einstellungen dieser Mod und Daten der ausgewählten Objekte. Die Namen deines Kontos und deines Computers werden aus dem Protokoll entfernt. Nichts wird gesendet, bevor du eine Schaltfläche drückst.</TellTheModder_Content>
+  <TellTheModder_Send>Bericht senden</TellTheModder_Send>
+  <TellTheModder_Working>Bitte warten ...</TellTheModder_Working>
+  <TellTheModder_GitHub>Auf GitHub melden</TellTheModder_GitHub>
+  <TellTheModder_Files>Berichtsdatei anzeigen</TellTheModder_Files>
+  <TellTheModder_Sent>Danke! Bericht {0} wurde gesendet.</TellTheModder_Sent>
+  <TellTheModder_NoFiles>Die Beschreibung ist angekommen, die beigefügten Dateien nicht.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>Der Spielstand war zu groß zum Senden.</TellTheModder_SaveTooLarge>
+  <TellTheModder_Failed>Der Bericht konnte nicht gesendet werden. Prüfe deine Internetverbindung und versuche es erneut.</TellTheModder_Failed>
+  <TellTheModder_Limit>Der Server nimmt heute keine weiteren Berichte an. Versuche es morgen erneut.</TellTheModder_Limit>
+  <TellTheModder_NotCreated>Die Berichtsdatei konnte nicht erstellt werden. Prüfe, ob auf dem Datenträger noch Platz ist.</TellTheModder_NotCreated>
+  <TellTheModder_Again>Erneut versuchen</TellTheModder_Again>
+  <TellTheModder_GitHubSteps>Eine GitHub-Seite und ein Ordner wurden geöffnet.\n\n1. Ziehe die Datei {0} aus dem Ordner auf die Seite.\n2. Drücke auf der Seite „Create“.\n\nDafür brauchst du ein GitHub-Konto, und jeder kann den Bericht sehen.</TellTheModder_GitHubSteps>
+  <TellTheModder_FileSaved>Die Berichtsdatei liegt hier:\n{0}</TellTheModder_FileSaved>
+  <TellTheModder_SentHint>Wenn der Entwickler antwortet, siehst du es im Hauptmenü des Spiels.</TellTheModder_SentHint>
+  <TellTheModder_Checking>Verbindung wird geprüft ...</TellTheModder_Checking>
+  <TellTheModder_Unavailable>Direktes Senden geht gerade nicht</TellTheModder_Unavailable>
+  <TellTheModder_Discussions>Auf Steam melden</TellTheModder_Discussions>
+  <TellTheModder_DiscussionSteps>Die Steam-Seite der Mod wurde geöffnet, und der Text deines Berichts wurde kopiert.\n\n1. Starte eine neue Diskussion.\n2. Klicke in das Textfeld und drücke Strg+V.\n\nJeder kann den Bericht sehen. Steam nimmt keine Dateien an.</TellTheModder_DiscussionSteps>
+  <TellTheModder_Reply>Dein Bericht {0}</TellTheModder_Reply>
+  <TellTheModder_State_accepted>Das Problem ist bestätigt.</TellTheModder_State_accepted>
+  <TellTheModder_State_question>Der Entwickler braucht deine Antwort.</TellTheModder_State_question>
+  <TellTheModder_State_fixed>Das Problem ist behoben.</TellTheModder_State_fixed>
+  <TellTheModder_State_fixedIn>Das Problem ist in Version {0} der Mod behoben.</TellTheModder_State_fixedIn>
+  <TellTheModder_State_declined>Der Entwickler hat entschieden, hier nichts zu ändern.</TellTheModder_State_declined>
+  <TellTheModder_State_duplicate>Dieses Problem wurde bereits gemeldet.</TellTheModder_State_duplicate>
+  <TellTheModder_Answer>Deine Antwort (freiwillig)</TellTheModder_Answer>
+  <TellTheModder_SendAnswer>Antwort senden</TellTheModder_SendAnswer>
+  <TellTheModder_AnswerSent>Danke! Deine Antwort wurde gesendet.</TellTheModder_AnswerSent>
+  <TellTheModder_AnswerFailed>Die Antwort konnte nicht gesendet werden. Bitte versuche es später erneut.</TellTheModder_AnswerFailed>
+  <TellTheModder_SentTo>Der Bericht geht an den Server {1}, den der Entwickler von {0} gewählt hat.</TellTheModder_SentTo>
+  <TellTheModder_Choose>Welche Mod hat das Problem?</TellTheModder_Choose>
+  <TellTheModder_Errors>Fehler im Protokoll: {0}</TellTheModder_Errors>
+  <TellTheModder_NoMods>Keine deiner Mods nimmt auf diesem Weg Berichte an.</TellTheModder_NoMods>
+  <TellTheModder_Drive>Dateien auf mein Google Drive hochladen. Jeder mit dem Link kann sie öffnen</TellTheModder_Drive>
+  <TellTheModder_DriveWait>Dein Browser wurde geöffnet. Erlaube dort den Zugriff auf Google Drive. Tell the Modder sieht nur die Dateien, die es selbst erstellt.</TellTheModder_DriveWait>
+  <TellTheModder_DriveDone>Fertig. Du kannst diese Seite schließen und zum Spiel zurückkehren.</TellTheModder_DriveDone>
+  <TellTheModder_DriveFailed>Die Dateien konnten nicht auf Google Drive hochgeladen werden. Versuche es erneut oder sende den Bericht ohne Google Drive.</TellTheModder_DriveFailed>
+  <TellTheModder_GitHubLinked>Eine GitHub-Seite wurde geöffnet, und dein Bericht enthält schon einen Link zu den Dateien.\n\nKlicke auf der Seite auf „Create“.\n\nDafür brauchst du ein GitHub-Konto, und jeder kann den Bericht sehen.</TellTheModder_GitHubLinked>
+  <TellTheModder_DiscussionLinked>Die Steam-Seite der Mod wurde geöffnet und der Text deines Berichts kopiert. Er enthält einen Link zu den Dateien.\n\n1. Starte eine neue Diskussion.\n2. Klicke in das Textfeld und drücke Strg+V.\n\nJeder kann den Bericht sehen.</TellTheModder_DiscussionLinked>
+</LanguageData>

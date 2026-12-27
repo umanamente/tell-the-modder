@@ -55,7 +55,7 @@ const escape = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace
 export function setupPage({ problem }, origin) {
   const text = problem
     ? `<h1>One step is missing</h1><p>${escape(problem)}</p><p>Change it in the settings of the Worker and reload this page after a minute.</p>`
-    : `<h1>The server is ready</h1><p>Add this line to <code>About/RimBugReports.xml</code> of your mod:</p><pre>${escape(`<server>${origin}</server>`)}</pre>`;
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Rim Bug Reports server</title>
+    : `<h1>The server is ready</h1><p>Add this line to <code>About/TellTheModder.xml</code> of your mod:</p><pre>${escape(`<server>${origin}</server>`)}</pre>`;
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Tell the Modder server</title>
 <style>:root{color-scheme:light dark}body{font:16px/1.5 system-ui;max-width:40rem;margin:3rem auto;padding:0 1rem}pre{padding:1rem;border:1px solid #8886;overflow:auto}</style>${text}</html>`;
 }

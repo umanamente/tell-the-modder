@@ -5,15 +5,15 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
-namespace RimBugReports;
+namespace TellTheModder;
 
 /// <summary>
-/// The file About/RimBugReports.xml of a mod that takes reports. It needs no game, so the unit tests can run it.
+/// The file About/TellTheModder.xml of a mod that takes reports. It needs no game, so the unit tests can run it.
 /// A mod without this file is never touched. Docs/Connect.md describes the file for authors.
 /// </summary>
 internal sealed class ReportConfig
 {
-    internal const string FileName = "RimBugReports.xml";
+    internal const string FileName = "TellTheModder.xml";
 
     /// <summary>Whether the author wants no reports from this mod.</summary>
     internal bool Off { get; private set; }

@@ -5,9 +5,9 @@ using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
-using static RimBugReports.ReportUi;
+using static TellTheModder.ReportUi;
 
-namespace RimBugReports;
+namespace TellTheModder;
 
 /// <summary>Asks which mod the report is about. Mods with errors in the log come first.</summary>
 internal sealed class ReportPicker : Window

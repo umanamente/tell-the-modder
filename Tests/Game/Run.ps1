@@ -22,13 +22,13 @@ if (-not (Test-Path "$copy/RimWorld.exe")) {
 foreach ($old in "$copy/Mods", $profile) { if (Test-Path $old) { Remove-Item $old -Recurse -Force } }
 New-Item -ItemType Directory -Force "$copy/Mods", "$profile/Config" | Out-Null
 Copy-Item $harmony "$copy/Mods/Harmony" -Recurse
-Copy-Item "$root/artifacts/RimBugReports" "$copy/Mods/RimBugReports" -Recurse
+Copy-Item "$root/artifacts/TellTheModder" "$copy/Mods/TellTheModder" -Recurse
 foreach ($mod in 'Farm', 'Plain', 'Broken', 'Quiet') { Copy-Item "$PSScriptRoot/$mod" "$copy/Mods/Test$mod" -Recurse }
 New-Item -ItemType Directory -Force "$copy/Mods/TestFarm/Assemblies" | Out-Null
-Copy-Item "$root/artifacts/probe/RimBugReports.Probe.dll" "$copy/Mods/TestFarm/Assemblies"
+Copy-Item "$root/artifacts/probe/TellTheModder.Probe.dll" "$copy/Mods/TestFarm/Assemblies"
 
 $version = (Get-Content "$Game/Version.txt" -Raw).Trim()
-$mods = 'brrainz.harmony', 'ludeon.rimworld', 'umanamente.rimbugreports', 'test.farm', 'test.lamp', 'test.broken', 'test.quiet'
+$mods = 'brrainz.harmony', 'ludeon.rimworld', 'umanamente.tellthemodder', 'test.farm', 'test.lamp', 'test.broken', 'test.quiet'
 "<ModsConfigData><version>$version</version><activeMods>$(-join ($mods | ForEach-Object { "<li>$_</li>" }))</activeMods><knownExpansions /></ModsConfigData>" |
   Set-Content "$profile/Config/ModsConfig.xml" -Encoding UTF8
 $folder = if ($Language -eq 'English') { $Language } else { (Get-ChildItem "$copy/Data/Core/Languages" -Filter "$Language (*").BaseName }

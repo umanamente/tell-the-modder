@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using Verse;
 
-namespace RimBugReports;
+namespace TellTheModder;
 
 /// <summary>The few controls of the report windows.</summary>
 internal static class ReportUi
@@ -14,7 +14,7 @@ internal static class ReportUi
     /// <summary>Opens a page or a folder outside the game. The check inside the game replaces it.</summary>
     internal static Action<string> Browse { get; set; } = Application.OpenURL;
 
-    internal static string Tr(string key, params NamedArgument[] args) => ("RimBugReports_" + key).Translate(args);
+    internal static string Tr(string key, params NamedArgument[] args) => ("TellTheModder_" + key).Translate(args);
 
     internal static void Box(Rect rect, Color fill) => Widgets.DrawBoxSolidWithOutline(rect, fill, Border);
 

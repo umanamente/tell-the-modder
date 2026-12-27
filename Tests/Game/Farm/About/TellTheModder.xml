@@ -1,0 +1,6 @@
+<TellTheModder>
+  <server>http://127.0.0.1:8799</server>
+  <github>https://github.com/owner/farm</github>
+  <facts>TellTheModder.Probe.Farm:Facts</facts>
+  <warns>TellTheModder.Probe.Farm:HasProblem</warns>
+</TellTheModder>

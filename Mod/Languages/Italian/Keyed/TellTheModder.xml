@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TellTheModder_Title>Segnala un problema</TellTheModder_Title>
+  <TellTheModder_What>Che cosa non ha funzionato?</TellTheModder_What>
+  <TellTheModder_Contact>E-mail o Discord (facoltativo)</TellTheModder_Contact>
+  <TellTheModder_Steam>Allega il mio profilo Steam ({0})</TellTheModder_Steam>
+  <TellTheModder_Picture>Allega uno screenshot</TellTheModder_Picture>
+  <TellTheModder_Save>Allega l’ultimo salvataggio ({0})</TellTheModder_Save>
+  <TellTheModder_Content>La segnalazione contiene il registro di gioco, l’elenco delle mod, le impostazioni di questa mod e i dati degli oggetti selezionati. I nomi del tuo account e del tuo computer vengono rimossi dal registro. Non viene inviato nulla finché non premi un pulsante.</TellTheModder_Content>
+  <TellTheModder_Send>Invia la segnalazione</TellTheModder_Send>
+  <TellTheModder_Working>Attendi...</TellTheModder_Working>
+  <TellTheModder_GitHub>Segnala su GitHub</TellTheModder_GitHub>
+  <TellTheModder_Files>Mostra il file della segnalazione</TellTheModder_Files>
+  <TellTheModder_Sent>Grazie! La segnalazione {0} è stata inviata.</TellTheModder_Sent>
+  <TellTheModder_NoFiles>La descrizione è arrivata, ma i file allegati no.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>Il salvataggio era troppo grande per essere inviato.</TellTheModder_SaveTooLarge>
+  <TellTheModder_Failed>Impossibile inviare la segnalazione. Controlla la connessione a internet e riprova.</TellTheModder_Failed>
+  <TellTheModder_Limit>Oggi il server non accetta altre segnalazioni. Riprova domani.</TellTheModder_Limit>
+  <TellTheModder_NotCreated>Impossibile creare il file della segnalazione. Controlla che ci sia spazio libero sul disco.</TellTheModder_NotCreated>
+  <TellTheModder_Again>Riprova</TellTheModder_Again>
+  <TellTheModder_GitHubSteps>Si sono aperte una pagina GitHub e una cartella.\n\n1. Trascina il file {0} dalla cartella alla pagina.\n2. Premi "Create" sulla pagina.\n\nServe un account GitHub e tutti possono vedere la segnalazione.</TellTheModder_GitHubSteps>
+  <TellTheModder_FileSaved>Il file della segnalazione si trova qui:\n{0}</TellTheModder_FileSaved>
+  <TellTheModder_SentHint>Se lo sviluppatore risponde, lo vedrai nel menu principale del gioco.</TellTheModder_SentHint>
+  <TellTheModder_Checking>Controllo della connessione...</TellTheModder_Checking>
+  <TellTheModder_Unavailable>L’invio diretto al momento non funziona</TellTheModder_Unavailable>
+  <TellTheModder_Discussions>Segnala su Steam</TellTheModder_Discussions>
+  <TellTheModder_DiscussionSteps>Si è aperta la pagina Steam della mod e il testo della segnalazione è stato copiato.\n\n1. Avvia una nuova discussione.\n2. Fai clic sul campo di testo e premi Ctrl+V.\n\nTutti possono vedere la segnalazione. Steam non accetta file.</TellTheModder_DiscussionSteps>
+  <TellTheModder_Reply>La tua segnalazione {0}</TellTheModder_Reply>
+  <TellTheModder_State_accepted>Il problema è confermato.</TellTheModder_State_accepted>
+  <TellTheModder_State_question>Lo sviluppatore ha bisogno della tua risposta.</TellTheModder_State_question>
+  <TellTheModder_State_fixed>Il problema è risolto.</TellTheModder_State_fixed>
+  <TellTheModder_State_fixedIn>Il problema è risolto nella versione {0} della mod.</TellTheModder_State_fixedIn>
+  <TellTheModder_State_declined>Lo sviluppatore ha deciso di non cambiare nulla.</TellTheModder_State_declined>
+  <TellTheModder_State_duplicate>Questo problema era già stato segnalato.</TellTheModder_State_duplicate>
+  <TellTheModder_Answer>La tua risposta (facoltativa)</TellTheModder_Answer>
+  <TellTheModder_SendAnswer>Invia la risposta</TellTheModder_SendAnswer>
+  <TellTheModder_AnswerSent>Grazie! La tua risposta è stata inviata.</TellTheModder_AnswerSent>
+  <TellTheModder_AnswerFailed>Impossibile inviare la risposta. Riprova più tardi.</TellTheModder_AnswerFailed>
+  <TellTheModder_SentTo>La segnalazione va al server {1}, scelto dallo sviluppatore di {0}.</TellTheModder_SentTo>
+  <TellTheModder_Choose>Quale mod ha il problema?</TellTheModder_Choose>
+  <TellTheModder_Errors>Errori nel registro: {0}</TellTheModder_Errors>
+  <TellTheModder_NoMods>Nessuna delle tue mod riceve segnalazioni in questo modo.</TellTheModder_NoMods>
+  <TellTheModder_Drive>Carica i file sul mio Google Drive. Chiunque abbia il link può aprirli</TellTheModder_Drive>
+  <TellTheModder_DriveWait>Si è aperto il browser. Consenti lì l’accesso a Google Drive. Tell the Modder vede solo i file che crea da sé.</TellTheModder_DriveWait>
+  <TellTheModder_DriveDone>Fatto. Puoi chiudere questa pagina e tornare al gioco.</TellTheModder_DriveDone>
+  <TellTheModder_DriveFailed>Impossibile caricare i file su Google Drive. Riprova o invia la segnalazione senza Google Drive.</TellTheModder_DriveFailed>
+  <TellTheModder_GitHubLinked>Si è aperta una pagina di GitHub e la segnalazione contiene già un link ai file.\n\nPremi "Create" nella pagina.\n\nServe un account GitHub e tutti possono vedere la segnalazione.</TellTheModder_GitHubLinked>
+  <TellTheModder_DiscussionLinked>Si è aperta la pagina Steam della mod e il testo della segnalazione è stato copiato. Contiene un link ai file.\n\n1. Avvia una nuova discussione.\n2. Fai clic nel campo di testo e premi Ctrl+V.\n\nTutti possono vedere la segnalazione.</TellTheModder_DiscussionLinked>
+</LanguageData>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TellTheModder_Title>Report a problem</TellTheModder_Title>
+  <TellTheModder_What>What went wrong?</TellTheModder_What>
+  <TellTheModder_Contact>E-mail or Discord (optional)</TellTheModder_Contact>
+  <TellTheModder_Steam>Attach my Steam profile ({0})</TellTheModder_Steam>
+  <TellTheModder_Picture>Attach a screenshot</TellTheModder_Picture>
+  <TellTheModder_Save>Attach the latest saved game ({0})</TellTheModder_Save>
+  <TellTheModder_Content>The report includes the game log, the mod list, the settings of this mod and data about the selected objects. Your account name and computer name are removed from the log. Nothing is sent until you press a button.</TellTheModder_Content>
+  <TellTheModder_Send>Send report</TellTheModder_Send>
+  <TellTheModder_Working>Please wait...</TellTheModder_Working>
+  <TellTheModder_GitHub>Report on GitHub</TellTheModder_GitHub>
+  <TellTheModder_Files>Show the report file</TellTheModder_Files>
+  <TellTheModder_Sent>Thank you! Report {0} was sent.</TellTheModder_Sent>
+  <TellTheModder_NoFiles>The description arrived, but the attached files did not.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>The saved game was too large to send.</TellTheModder_SaveTooLarge>
+  <TellTheModder_Failed>The report could not be sent. Check your internet connection and try again.</TellTheModder_Failed>
+  <TellTheModder_Limit>The server accepts no more reports today. Try again tomorrow.</TellTheModder_Limit>
+  <TellTheModder_NotCreated>The report file could not be created. Check that the disk has free space.</TellTheModder_NotCreated>
+  <TellTheModder_Again>Try again</TellTheModder_Again>
+  <TellTheModder_GitHubSteps>A GitHub page and a folder have opened.\n\n1. Drag the file {0} from the folder onto the page.\n2. Press "Create" on the page.\n\nThis needs a GitHub account, and everyone can see the report.</TellTheModder_GitHubSteps>
+  <TellTheModder_FileSaved>The report file is here:\n{0}</TellTheModder_FileSaved>
+  <TellTheModder_SentHint>If the developer answers, you will see it in the main menu of the game.</TellTheModder_SentHint>
+  <TellTheModder_Checking>Checking the connection...</TellTheModder_Checking>
+  <TellTheModder_Unavailable>Direct sending does not work now</TellTheModder_Unavailable>
+  <TellTheModder_Discussions>Report on Steam</TellTheModder_Discussions>
+  <TellTheModder_DiscussionSteps>The Steam page of the mod has opened, and the text of your report was copied.\n\n1. Press "Start a New Discussion".\n2. Click the text field and press Ctrl+V.\n\nEveryone can see the report. Steam takes no files.</TellTheModder_DiscussionSteps>
+  <TellTheModder_Reply>Your report {0}</TellTheModder_Reply>
+  <TellTheModder_State_accepted>The problem is confirmed.</TellTheModder_State_accepted>
+  <TellTheModder_State_question>The developer needs your answer.</TellTheModder_State_question>
+  <TellTheModder_State_fixed>The problem is fixed.</TellTheModder_State_fixed>
+  <TellTheModder_State_fixedIn>The problem is fixed in version {0} of the mod.</TellTheModder_State_fixedIn>
+  <TellTheModder_State_declined>The developer decided to change nothing here.</TellTheModder_State_declined>
+  <TellTheModder_State_duplicate>This problem was already reported.</TellTheModder_State_duplicate>
+  <TellTheModder_Answer>Your answer (optional)</TellTheModder_Answer>
+  <TellTheModder_SendAnswer>Send answer</TellTheModder_SendAnswer>
+  <TellTheModder_AnswerSent>Thank you! Your answer was sent.</TellTheModder_AnswerSent>
+  <TellTheModder_AnswerFailed>The answer could not be sent. Please try again later.</TellTheModder_AnswerFailed>
+  <TellTheModder_SentTo>The report goes to the server {1}, chosen by the developer of {0}.</TellTheModder_SentTo>
+  <TellTheModder_Choose>Which mod has the problem?</TellTheModder_Choose>
+  <TellTheModder_Errors>Errors in the log: {0}</TellTheModder_Errors>
+  <TellTheModder_NoMods>None of your mods takes reports this way.</TellTheModder_NoMods>
+  <TellTheModder_Drive>Upload the files to my Google Drive. Everyone with the link can open them</TellTheModder_Drive>
+  <TellTheModder_DriveWait>Your browser has opened. Allow access to Google Drive there. Tell the Modder sees only the files that it creates itself.</TellTheModder_DriveWait>
+  <TellTheModder_DriveDone>Done. You can close this page and return to the game.</TellTheModder_DriveDone>
+  <TellTheModder_DriveFailed>The files could not be uploaded to Google Drive. Try again, or send the report without Google Drive.</TellTheModder_DriveFailed>
+  <TellTheModder_GitHubLinked>A GitHub page has opened, and your report already has a link to the files.\n\nPress "Create" on the page.\n\nThis needs a GitHub account, and everyone can see the report.</TellTheModder_GitHubLinked>
+  <TellTheModder_DiscussionLinked>The Steam page of the mod has opened, and the text of your report was copied. It has a link to the files.\n\n1. Press "Start a New Discussion".\n2. Click the text field and press Ctrl+V.\n\nEveryone can see the report.</TellTheModder_DiscussionLinked>
+</LanguageData>

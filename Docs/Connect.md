@@ -1,6 +1,6 @@
 # Connect your mod
 
-Players who have Rim Bug Reports can then report a problem with your mod from inside the game. Players without it notice nothing: your mod needs no dependency, no code and no reference to this mod.
+Players who have Tell the Modder can then report a problem with your mod from inside the game. Players without it notice nothing: your mod needs no dependency, no code and no reference to this mod.
 
 ## Without the file
 
@@ -10,12 +10,12 @@ If the repository is wrong or missing, add a line to [Corrections.xml](../Mod/Da
 
 ## Add one file
 
-Create `About/RimBugReports.xml` in your mod:
+Create `About/TellTheModder.xml` in your mod:
 
 ```xml
-<RimBugReports>
+<TellTheModder>
   <github>https://github.com/owner/repository</github>
-</RimBugReports>
+</TellTheModder>
 ```
 
 That is enough. Start the game, select a building of your mod and click the bug next to the information button.
@@ -33,17 +33,17 @@ Every line is optional, but a report needs at least one place to go:
 | `facts` | Your static method that returns more text for the report |
 | `warns` | Your static method that tells whether a thing has a problem now. The bug turns amber |
 
-If a line is wrong, the game log names it in a warning that starts with `[Rim Bug Reports]`.
+If a line is wrong, the game log names it in a warning that starts with `[Tell the Modder]`.
 
 ## Add facts from your code
 
 ```xml
-<RimBugReports>
+<TellTheModder>
   <server>https://reports.example.dev</server>
   <github>https://github.com/owner/repository</github>
   <facts>MyMod.Reports:Facts</facts>
   <warns>MyMod.Reports:HasProblem</warns>
-</RimBugReports>
+</TellTheModder>
 ```
 
 ```csharp

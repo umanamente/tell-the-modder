@@ -6,7 +6,7 @@ using System.Reflection;
 using Steamworks;
 using Verse;
 
-namespace RimBugReports;
+namespace TellTheModder;
 
 /// <summary>
 /// A mod that a player can report a problem of. Everything the author did not write in the file comes from the mod itself.
