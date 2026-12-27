@@ -6,11 +6,17 @@ const maxPages = 15;
 
 export const isRepository = text => /^[\w-]+\/[\w.-]+$/.test(text ?? '');
 
+// wrangler.toml holds this example until the author writes the own repository.
+export const isChosen = text => Boolean(text) && text !== 'owner/repository';
+
 export class GitHubTracker {
   constructor({ repository, githubToken }) { Object.assign(this, { repository, githubToken }); }
 
   /** A new place gets the welcome text once. */
   get place() { return this.repository; }
+
+  /** The page where the author reads the issue. */
+  link(issue) { return `https://github.com/${this.repository}/issues/${issue}`; }
 
   welcome = `Reports of players arrive here as issues. Keep this repository private: reports hold data of players.
 

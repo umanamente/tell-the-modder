@@ -1,6 +1,10 @@
-import { GitHubTracker } from './github.js';
-import { answerBody, issueBody, issueTitle, parseReport } from './report.js';
-import { checkSetup, readSetup, setupPage } from './setup.js';
+import { Desk, issueKey, issueLink, listKey, states } from './desk.js';
+import { GitHubTracker, isChosen } from './github.js';
+import { random, same, sign } from './keys.js';
+import { notify, retryMessages } from './notify.js';
+import { issuePage, listPage, setupPage } from './pages.js';
+import { answerBody, issueBody, issueTitle, parseReport, shortText } from './report.js';
+import { checkSetup, readSetup } from './setup.js';
 import { statusFile } from './status.js';
 import { checkUpdate } from './update.js';
 import { version } from './version.js';
@@ -8,6 +12,8 @@ import { version } from './version.js';
 const maxReportBytes = 128 * 1024;
 // A popular error would otherwise fill its issue with hundreds of equal comments.
 const maxCommentsPerIssue = 25;
+// The channels hear of an error that comes back only at these numbers of reports.
+const toldCounts = [2, 5, 10, 25, 100, 1000];
 const maxAnswersPerReport = 20;
 const maxAnswerLength = 4000;
 // The game forgets its reports after the same time.
@@ -15,15 +21,16 @@ const statusDays = 120;
 
 /**
  * The service without any hosting. A backend supplies the storage; cloudflare/storage.js is one.
- * The tracker is the place where the author reads the reports.
+ * The tracker is the place where the reports are kept, the channels tell the author about them.
  * Requests and responses are the standard Fetch API objects.
  */
-export function createRelay({ reports, files, settings, tracker = new GitHubTracker(settings) }) {
-  const context = { reports, files, settings, tracker };
+export function createRelay({ reports, files, settings, channels = settings.channels ?? [], tracker = chooseTracker(settings, reports, channels) }) {
+  const context = { reports, files, settings, channels, tracker };
   return {
-    async handle(request, address) {
+    /** `later` takes work that the answer need not wait for. */
+    async handle(request, address, later) {
       try {
-        return await route(request, address, context);
+        return await route(request, address, { ...context, later });
       } catch (error) {
         console.error(error.stack ?? String(error));
         return json(500, { error: 'internal' });
@@ -32,6 +39,8 @@ export function createRelay({ reports, files, settings, tracker = new GitHubTrac
     async hourly() {
       await reports.forgetSenders(today(-1));
       await retryUnsent(context);
+      await retryMessages(context);
+      await tracker.forget?.();
       // Publishing needs the tracker, so the author first learns why it refuses.
       await checkSetup(context);
       await checkUpdate(context);
@@ -40,10 +49,15 @@ export function createRelay({ reports, files, settings, tracker = new GitHubTrac
   };
 }
 
+// Without a repository the server keeps the reports itself, if a channel can bring them to the author.
+function chooseTracker(settings, reports, channels) {
+  return isChosen(settings.repository) || !channels.length ? new GitHubTracker(settings) : new Desk(reports);
+}
+
 async function route(request, address, context) {
   const url = new URL(request.url);
-  if (request.method === 'GET' && url.pathname === '/') return html(setupPage(await readSetup(context, 60), url.origin));
-  if (request.method === 'GET' && url.pathname === '/v1/health') return health(address, context);
+  if (request.method === 'GET' && url.pathname === '/') return setupPage(await readSetup(context, url.origin, 60), url.origin);
+  if (request.method === 'GET' && url.pathname === '/v1/health') return health(address, context, url.origin);
   if (request.method === 'POST' && url.pathname === '/v1/reports') return createReport(request, address, context, url.origin);
   if (request.method === 'GET' && url.pathname === '/v1/statuses') return getStatuses(context);
   const archive = url.pathname.match(/^\/v1\/reports\/(\d{1,12})\/archive$/);
@@ -51,13 +65,15 @@ async function route(request, address, context) {
   if (archive && request.method === 'GET') return getArchive(context, Number(archive[1]), url.searchParams.get('key') ?? '');
   const messages = url.pathname.match(/^\/v1\/reports\/(\d{1,12})\/messages$/);
   if (messages && request.method === 'POST') return postAnswer(request, context, Number(messages[1]));
+  const issue = url.pathname.match(/^\/issues(?:\/(\d{1,12}))?$/);
+  if (issue && context.tracker.pages) return showIssues(request, context, url, issue[1] && Number(issue[1]));
   return json(404, { error: 'not-found' });
 }
 
 // The game asks this before the player writes, so nobody writes a report that is refused.
-async function health(address, context) {
+async function health(address, context, origin) {
   const { reports, settings } = context, day = today();
-  const accepts = !(await readSetup(context)).problem
+  const accepts = !(await readSetup(context, origin)).problem
     && await reports.accepts(day, await senderHash(context, day, address), limits(settings));
   return json(200, { ok: true, accepts, archiveBytes: settings.archiveBytes, version });
 }
@@ -74,7 +90,7 @@ async function createReport(request, address, context, origin) {
   const day = today();
   const sender = await senderHash(context, day, address);
   const { key, ...text } = report;
-  const uploadKey = hex(crypto.getRandomValues(new Uint8Array(16)));
+  const uploadKey = random(16);
   const id = await reports.add(
     { day, sender, fingerprint: report.fingerprint || null, body: JSON.stringify({ report: text, origin }), uploadKey, key },
     limits(settings));
@@ -88,13 +104,32 @@ async function createReport(request, address, context, origin) {
 async function deliver(context, id, report, origin) {
   const { reports, tracker } = context;
   const archiveUrl = `${origin}/v1/reports/${id}/archive?key=${await sign(context, `archive:${id}`)}`;
-  const body = issueBody(id, report, archiveUrl);
-  const known = report.fingerprint ? await reports.findIssue(report.fingerprint) : null;
-  if (known) {
-    if (known.reports < maxCommentsPerIssue) await tracker.comment(known.issue, body);
-    return reports.setIssue(id, known.issue);
-  }
-  return reports.setIssue(id, await tracker.open(issueTitle(id, report), body));
+  const body = issueBody(id, report, archiveUrl), title = issueTitle(id, report);
+  const known = report.fingerprint ? await reports.findIssue(report.fingerprint, tracker.place) : null;
+  const issue = known?.issue ?? await tracker.open(title, body);
+  if (known && known.reports < maxCommentsPerIssue) await tracker.comment(issue, body);
+  await reports.setIssue(id, issue, tracker.place);
+
+  const count = (known?.reports ?? 0) + 1;
+  if (known && !toldCounts.includes(count)) return;
+  await send(context, {
+    kind: known ? 'repeat' : 'report', title,
+    text: [known && `${count} reports about the same error.`, shortText(report)].filter(Boolean).join('\n\n'),
+    links: [...await linkTo(context, origin, issue), { title: 'Files', url: archiveUrl }],
+    issue, report: { id, ...report },
+  });
+}
+
+async function linkTo(context, origin, issue) {
+  const { tracker } = context;
+  if (tracker.pages) return [{ title: 'Open and answer', url: await issueLink(context, origin, issue) }];
+  return tracker.link ? [{ title: 'Open the issue', url: tracker.link(issue) }] : [];
+}
+
+// A slow channel must not keep the player waiting.
+async function send(context, message) {
+  const work = notify(context, message);
+  if (context.later) context.later(work); else await work;
 }
 
 async function putArchive(request, { reports, files, settings }, id) {
@@ -135,7 +170,7 @@ async function getStatuses({ reports }) {
 
 async function publish({ reports, tracker }) {
   const since = today(-statusDays);
-  const [recent, issues, comments] = [await reports.recent(since), await tracker.issues(since), await tracker.comments(since)];
+  const [recent, issues, comments] = [await reports.recent(since, tracker.place), await tracker.issues(since), await tracker.comments(since)];
   await reports.save('statuses', JSON.stringify(await statusFile(recent, issues, comments)));
 }
 
@@ -146,10 +181,55 @@ async function postAnswer(request, context, id) {
   if (raw.byteLength > maxAnswerLength * 4) return json(413, { error: 'too-large' });
   const text = new TextDecoder().decode(raw).slice(0, maxAnswerLength).trim();
   if (!text) return json(400, { error: 'invalid' });
-  if (report.issue === null) return json(409, { error: 'no-issue' });
+  if (report.issue === null || report.place !== context.tracker.place) return json(409, { error: 'no-issue' });
   if (!await context.reports.countAnswer(id, maxAnswersPerReport)) return json(429, { error: 'too-many' });
   await context.tracker.comment(report.issue, answerBody(id, text));
+  await send(context, {
+    kind: 'answer', title: `The player of report ${id} answered`, text,
+    links: await linkTo(context, new URL(request.url).origin, report.issue), issue: report.issue, report: { id },
+  });
   return json(201, { id });
+}
+
+// The pages of the author, for a tracker that has none of its own. The key in the address is the permission.
+async function showIssues(request, context, url, issue) {
+  const { tracker } = context;
+  const allowed = same(url.searchParams.get('key') ?? '', await (issue === undefined ? listKey(context) : issueKey(context, issue)));
+  if (!allowed) return json(404, { error: 'not-found' });
+  if (issue === undefined) {
+    if (request.method !== 'GET') return json(405, { error: 'method' });
+    const issues = await tracker.list();
+    return listPage(await Promise.all(issues.map(async entry => ({ ...entry, link: await issueLink(context, url.origin, entry.id) }))));
+  }
+  const entry = await tracker.read(issue);
+  if (!entry) return json(404, { error: 'not-found' });
+  if (request.method === 'GET') return issuePage(entry);
+  if (request.method !== 'POST') return json(405, { error: 'method' });
+  if (Number(request.headers.get('content-length') ?? 0) > maxReportBytes) return json(413, { error: 'too-large' });
+  if (!await change(tracker, issue, new URLSearchParams(await request.text()))) return json(400, { error: 'invalid' });
+  // The browser then loads the page itself, so a reload sends nothing twice.
+  return new Response(null, { status: 303, headers: { location: url.pathname + url.search } });
+}
+
+async function change(tracker, issue, form) {
+  const text = name => (form.get(name) ?? '').replace(/\r\n?/g, '\n').trim();
+  switch (form.get('action')) {
+    case 'reply': {
+      const answer = text('text').slice(0, maxAnswerLength), report = text('report');
+      if (!answer || !/^\d{0,12}$/.test(report)) return false;
+      // The line feed keeps a number at the start of the answer from being read as the number of a report.
+      await tracker.comment(issue, `/reply${report && ` ${report}`}\n${answer}`);
+      return true;
+    }
+    case 'state':
+      if (!Object.hasOwn(states, form.get('state') ?? '')) return false;
+      await tracker.setState(issue, form.get('state'), text('version').slice(0, 40));
+      return true;
+    case 'delete':
+      await tracker.clear(issue);
+      return true;
+    default: return false;
+  }
 }
 
 async function retryUnsent(context) {
@@ -166,24 +246,6 @@ async function retryUnsent(context) {
 const senderHash = (context, day, address) => sign(context, `sender:${day}:${address}`);
 const limits = settings => ({ perSender: settings.perSenderDaily, total: settings.totalDaily });
 const today = (shift = 0) => new Date(Date.now() + shift * 86400000).toISOString().slice(0, 10);
-const hex = bytes => [...new Uint8Array(bytes)].map(value => value.toString(16).padStart(2, '0')).join('');
-
-// The server makes its own key on first use, so the author has one secret less to set up.
-async function sign(context, text) {
-  context.key ??= context.reports.keep('signing-key', hex(crypto.getRandomValues(new Uint8Array(32))));
-  const encoder = new TextEncoder();
-  const key = await crypto.subtle.importKey('raw', encoder.encode(await context.key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  return hex(await crypto.subtle.sign('HMAC', key, encoder.encode(text)));
-}
-
-function same(left, right) {
-  if (left.length !== right.length) return false;
-  let difference = 0;
-  for (let index = 0; index < left.length; index++) difference |= left.charCodeAt(index) ^ right.charCodeAt(index);
-  return difference === 0;
-}
-
-const html = text => new Response(text, { headers: { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'" } });
 
 function json(status, data) {
   return new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json' } });

@@ -43,6 +43,12 @@ export function issueTitle(id, report) {
   return `[${id}] ${line.length > 80 ? line.slice(0, 79) + '…' : line || 'Report'}`;
 }
 
+/** What a message of a channel shows. The rest is one click away. */
+export function shortText(report) {
+  const mod = `${report.mod} ${report.modVersion}`.trim();
+  return [mod && `Mod: ${mod}`, report.text.slice(0, 1500), report.firstError && `First error:\n${report.firstError.slice(0, 700)}`].filter(Boolean).join('\n\n');
+}
+
 export function issueBody(id, report, archiveUrl) {
   const facts = [
     ['Mod', `${report.mod} ${report.modVersion}`.trim()], ['Game', report.gameVersion], ['System', report.system],

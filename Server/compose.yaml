@@ -1,7 +1,9 @@
 # docker compose up -d           the server and Caddy, which gets the https certificate for DOMAIN itself
 # docker compose up -d server    only the server on 127.0.0.1:8787, for a web server that you already have
+# This file and .env are enough. With the whole folder "--build" uses the source beside it instead of the image.
 services:
   server:
+    image: ghcr.io/umanamente/tell-the-modder-server
     build: .
     restart: unless-stopped
     env_file: .env

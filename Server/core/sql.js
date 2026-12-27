@@ -9,6 +9,7 @@ export const schema = [
     fingerprint TEXT,
     body TEXT,
     issue INTEGER,
+    place TEXT,
     upload_key TEXT,
     key TEXT,
     answers INTEGER NOT NULL DEFAULT 0
@@ -17,6 +18,21 @@ export const schema = [
   'CREATE INDEX IF NOT EXISTS reports_fingerprint ON reports (fingerprint, issue)',
   'CREATE INDEX IF NOT EXISTS reports_unsent ON reports (issue) WHERE issue IS NULL',
   'CREATE TABLE IF NOT EXISTS texts (name TEXT PRIMARY KEY, text TEXT NOT NULL)',
+  // Only for an author without another tracker, see desk.js.
+  `CREATE TABLE IF NOT EXISTS issues (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    day TEXT NOT NULL,
+    title TEXT NOT NULL,
+    body TEXT NOT NULL,
+    state TEXT NOT NULL DEFAULT 'received',
+    version TEXT
+  )`,
+  'CREATE INDEX IF NOT EXISTS issues_day ON issues (day)',
+  'CREATE TABLE IF NOT EXISTS comments (id INTEGER PRIMARY KEY AUTOINCREMENT, issue INTEGER NOT NULL, day TEXT NOT NULL, body TEXT NOT NULL)',
+  'CREATE INDEX IF NOT EXISTS comments_issue ON comments (issue)',
+  'CREATE INDEX IF NOT EXISTS comments_day ON comments (day)',
+  // Messages for the channels that are not delivered yet.
+  'CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY AUTOINCREMENT, time INTEGER NOT NULL, channel TEXT NOT NULL, body TEXT NOT NULL)',
 ];
 
 export class SqlReports {
@@ -40,21 +56,22 @@ export class SqlReports {
     return count.own < perSender && count.total < total;
   }
 
-  find(id) { return this.db.prepare('SELECT issue, key FROM reports WHERE id = ?').bind(id).first(); }
+  find(id) { return this.db.prepare('SELECT issue, place, key FROM reports WHERE id = ?').bind(id).first(); }
 
   async countAnswer(id, limit) {
     return await this.db.prepare('UPDATE reports SET answers = answers + 1 WHERE id = ? AND answers < ? RETURNING id')
       .bind(id, limit).first() !== null;
   }
 
-  findIssue(fingerprint) {
+  // Two trackers can have the same number, so an issue belongs to a place.
+  findIssue(fingerprint, place = null) {
     return this.db.prepare(
-      `SELECT issue, COUNT(*) AS reports FROM reports WHERE fingerprint = ? AND issue IS NOT NULL
-       GROUP BY issue ORDER BY issue DESC LIMIT 1`).bind(fingerprint).first();
+      `SELECT issue, COUNT(*) AS reports FROM reports WHERE fingerprint = ? AND issue IS NOT NULL AND place IS ?
+       GROUP BY issue ORDER BY issue DESC LIMIT 1`).bind(fingerprint, place).first();
   }
 
-  async setIssue(id, issue) {
-    await this.db.prepare('UPDATE reports SET issue = ?, body = NULL WHERE id = ?').bind(issue, id).run();
+  async setIssue(id, issue, place = null) {
+    await this.db.prepare('UPDATE reports SET issue = ?, place = ?, body = NULL WHERE id = ?').bind(issue, place, id).run();
   }
 
   async unsent(limit) {
@@ -74,9 +91,9 @@ export class SqlReports {
     await this.db.prepare('UPDATE reports SET upload_key = ? WHERE id = ?').bind(key, id).run();
   }
 
-  async recent(since) {
+  async recent(since, place = null) {
     const { results } = await this.db.prepare(
-      'SELECT id, issue, key FROM reports WHERE day >= ? AND issue IS NOT NULL ORDER BY id').bind(since).all();
+      'SELECT id, issue, key FROM reports WHERE day >= ? AND issue IS NOT NULL AND place IS ? ORDER BY id').bind(since, place).all();
     return results;
   }
 
@@ -96,5 +113,57 @@ export class SqlReports {
 
   async forgetSenders(before) {
     await this.db.prepare('UPDATE reports SET sender = NULL WHERE sender IS NOT NULL AND day < ?').bind(before).run();
+  }
+
+  async addMessage(channel, body, time) {
+    return (await this.db.prepare('INSERT INTO messages (time, channel, body) VALUES (?, ?, ?) RETURNING id').bind(time, channel, body).first()).id;
+  }
+
+  async messages(before, limit) {
+    const { results } = await this.db.prepare('SELECT id, time, channel, body FROM messages WHERE time < ? ORDER BY id LIMIT ?').bind(before, limit).all();
+    return results;
+  }
+
+  async removeMessage(id) { await this.db.prepare('DELETE FROM messages WHERE id = ?').bind(id).run(); }
+
+  async addIssue(day, title, body) {
+    return (await this.db.prepare('INSERT INTO issues (day, title, body) VALUES (?, ?, ?) RETURNING id').bind(day, title, body).first()).id;
+  }
+
+  async addComment(day, issue, body) {
+    await this.db.prepare('INSERT INTO comments (issue, day, body) VALUES (?, ?, ?)').bind(issue, day, body).run();
+    await this.db.prepare('UPDATE issues SET day = ? WHERE id = ?').bind(day, issue).run();
+  }
+
+  async setState(day, issue, state, version) {
+    await this.db.prepare('UPDATE issues SET day = ?, state = ?, version = ? WHERE id = ?').bind(day, state, version, issue).run();
+  }
+
+  async readIssue(issue) {
+    const row = await this.db.prepare('SELECT id, day, title, body, state, version FROM issues WHERE id = ?').bind(issue).first();
+    if (!row) return null;
+    const { results } = await this.db.prepare('SELECT id, day, body FROM comments WHERE issue = ? ORDER BY id').bind(issue).all();
+    return { ...row, comments: results };
+  }
+
+  async issues(since, limit) {
+    const { results } = await this.db.prepare('SELECT id, day, title, state, version FROM issues WHERE day >= ? ORDER BY id DESC LIMIT ?').bind(since, limit).all();
+    return results;
+  }
+
+  async comments(since) {
+    const { results } = await this.db.prepare('SELECT id, issue, body FROM comments WHERE day >= ? ORDER BY id').bind(since).all();
+    return results;
+  }
+
+  // The number and the state stay, because players ask for them.
+  async clearIssue(issue) {
+    await this.db.prepare('DELETE FROM comments WHERE issue = ?').bind(issue).run();
+    await this.db.prepare("UPDATE issues SET title = '', body = '' WHERE id = ?").bind(issue).run();
+  }
+
+  async clearIssues(before) {
+    await this.db.prepare('DELETE FROM comments WHERE issue IN (SELECT id FROM issues WHERE day < ?)').bind(before).run();
+    await this.db.prepare("UPDATE issues SET title = '', body = '' WHERE day < ? AND body <> ''").bind(before).run();
   }
 }

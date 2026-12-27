@@ -47,7 +47,7 @@ async function answer(incoming) {
     headers: Object.entries(incoming.headers).map(([name, value]) => [name, String(value)]),
     ...hasBody && { body: Readable.toWeb(incoming), duplex: 'half' },
   });
-  return relay.handle(request, addressOf(incoming));
+  return relay.handle(request, addressOf(incoming), () => {});
 }
 
 // Behind a web server every connection comes from the same address, and all players would share one daily limit.
@@ -64,6 +64,8 @@ async function hourly() {
 }
 
 server.listen(port, () => console.log(`The report server listens on port ${port}.`));
+// The name in a request can be made up by the sender, and the links in messages would lead there.
+if (!env.DOMAIN) console.warn('DOMAIN is missing in .env. Without it only use this server for a test.');
 hourly();
 setInterval(hourly, 3600000);
 

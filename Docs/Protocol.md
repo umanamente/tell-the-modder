@@ -82,7 +82,8 @@ Answer of the player as plain text, up to 4000 characters, with the report's key
 |---|---|---|
 | `reports` | `core/sql.js`, for SQLite and Cloudflare D1 | See `test/memory.js`, the smallest complete example |
 | `files` | `cloudflare/storage.js`, `node/storage.js` | `put(id, stream, days)`, `get(id)` |
-| `tracker` | `core/github.js`, issues of GitHub | See below |
+| `tracker` | `core/github.js`, issues of GitHub, and `core/desk.js`, pages of the server | See below |
+| `channels` | `core/channels`, a list | See [Add a channel](#add-a-channel) |
 
 A tracker is the place where you read reports, for example GitLab or a forum:
 
@@ -94,5 +95,48 @@ A tracker is the place where you read reports, for example GitLab or a forum:
 | `comment(issue, body)` | Adds a comment |
 | `issues(since)` | List of `{ issue, state, version }` that changed since a day |
 | `comments(since)` | List of `{ id, issue, body }` since a day |
+| `link(issue)` | Optional. Address of the issue for the messages of the channels |
 
 Add a new storage to the list in `test/storage.test.js`. The test "another tracker needs no GitHub" shows a complete tracker.
+
+### Add a channel
+
+A channel only brings messages to the author. The tracker keeps the reports. A new channel is one file in `core/channels` and one line in the list of `core/channels/index.js`. The settings, the check, the greeting, `node setup.mjs` and the repetition after a failure then work by themselves. `core/channels/webhook.js` is the shortest example.
+
+```js
+export const matrix = {
+  name: 'Matrix',
+  about: 'a message in a private room',
+  settings: [
+    // The channel is on when the first setting is filled in. "hidden" keeps a secret off the screen.
+    { name: 'MATRIX_TOKEN', hidden: true, question: 'Access token', help: 'Where the author finds it.' },
+    { name: 'MATRIX_ROOM', question: 'Number of the room' },
+  ],
+  open: env => new Matrix(env.MATRIX_TOKEN, env.MATRIX_ROOM),
+};
+```
+
+`open` returns an object with these members:
+
+| Member | Meaning |
+|---|---|
+| `place` | Where the messages go. A new place gets the greeting |
+| `check()` | A text for the author about what is wrong, or `null`. The text is public, so it holds no value of a setting. An error means that the service does not answer now |
+| `send(message)` | Delivers a message or throws. A refusal is an error with `status` |
+
+`title`, `text` and `links` of a message are enough for a channel. Players write the text, so it must not become links, mentions or other commands of the service.
+
+### Webhook
+
+`WEBHOOK_URL` gets a `POST` with JSON. Every status from 200 to 299 means that the message has arrived. New fields can be added.
+
+| Field | Meaning |
+|---|---|
+| `schema` | Always `1` |
+| `kind` | `report`, `repeat` for an error that is already known, `answer` of a player, or `notice` of the server |
+| `title`, `text` | Short text for people |
+| `links` | List of `{ title, url }`: the issue and the files |
+| `issue` | Number of the issue. Not in a `notice` |
+| `report` | The fields of [the report](#post-v1reports) and its `id`, without `key`. An `answer` has only `id` |
+
+With `WEBHOOK_SECRET` the header `x-signature` is `sha256=` and the HMAC-SHA-256 of the body with this secret, in lower case hexadecimal digits.

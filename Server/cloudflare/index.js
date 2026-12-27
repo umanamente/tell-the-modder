@@ -20,6 +20,6 @@ async function relay(env) {
 }
 
 export default {
-  fetch: async (request, env) => (await relay(env)).handle(request, request.headers.get('cf-connecting-ip') ?? ''),
+  fetch: async (request, env, run) => (await relay(env)).handle(request, request.headers.get('cf-connecting-ip') ?? '', work => run.waitUntil(work)),
   scheduled: async (_event, env) => (await relay(env)).hourly(),
 };
