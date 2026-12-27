@@ -195,6 +195,13 @@ public sealed class Probe : GameComponent
 
         Find.Selector.ClearSelection();
         Find.Selector.Select(machine);
+        // A mod that saves its key as plain text, and another one that writes this key into the log.
+        const string key = "AbC9dEfGh1JkLmN0pQrStUv3";
+        // The report shows only names that stand in the code of the mod. The room has a name that the player chose.
+        string speed = "speed", apiKey = "apiKey", room = "Kitchen" + farm.Version.Length;
+        File.WriteAllText(Path.Combine(GenFilePaths.ConfigFolderPath, $"Mod_{farm.Content.FolderName}_FarmMod.xml"),
+            $"<SettingsBlock><ModSettings><{speed}>7</{speed}><{apiKey}>{key}</{apiKey}><owner>MyCat</owner><!-- MyCat --><{room}>1</{room}></ModSettings></SettingsBlock>");
+        Log.Warning("Sent with " + key);
         ReportWindow.Open(farm);
         yield return 20;
         var window = Open("ReportWindow");
@@ -217,6 +224,9 @@ public sealed class Probe : GameComponent
             string text = Read("report.txt");
             Check("facts", text.Contains("Fields: 7") && text.Contains("Test Farm 2.3.4") && text.Contains("TestFarm_Machine"));
             Check("sections", !text.Contains("Could not read"), string.Join(", ", zip.Entries.Select(entry => $"{entry.FullName} {entry.Length}")));
+            string settings = Read($"settings/Mod_{farm.Content.FolderName}_FarmMod.xml");
+            Check("secrets", settings.Contains("<speed>7<") && !settings.Contains("MyCat") && !settings.Contains("Kitchen") && settings.Contains("<apiKey>") && Read("Player.log").Contains("Sent with <hidden>")
+                && zip.Entries.Where(entry => entry.Name.EndsWith(".txt") || entry.Name.EndsWith(".xml") || entry.Name.EndsWith(".log")).All(entry => !Read(entry.FullName).Contains(key)), settings.Replace('\n', ' ').Replace("\r", ""));
             Check("names", !Read("Player.log").Contains(@"\Users\" + Environment.UserName, StringComparison.OrdinalIgnoreCase));
         }
         window.Close(false);

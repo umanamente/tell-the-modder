@@ -13,14 +13,15 @@ internal static class ReportText
     // Windows refuses to open much longer addresses.
     internal const int MaxAddress = 1900;
 
-    /// <summary>Removes the names of the player's account and computer.</summary>
-    internal static string Clean(string text, string user, string machine)
+    /// <summary>Removes the names of the player's accounts and computer.</summary>
+    internal static string Clean(string text, string user, string machine, string steam = null)
     {
         if (string.IsNullOrEmpty(text)) return "";
         // The folder of the account also covers a name that is too short or too common to replace everywhere.
         text = Regex.Replace(text, @"((?:[A-Za-z]:|/mnt/[a-z])?[\\/]+(?:Users|home)[\\/]+)[^\\/\r\n:""'<>|]+", "$1<user>",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         text = Replace(text, user, "<user>");
+        text = Replace(text, steam, "<user>");
         return Replace(text, machine, "<computer>");
     }
 

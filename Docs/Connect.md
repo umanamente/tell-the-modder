@@ -142,4 +142,4 @@ public static class Reports
 - other mods that change the same methods as yours
 - a zip file with the log, the mod list, the settings of your mod, a screenshot and, if the player agrees, the latest save
 
-The names of the player's account and computer are removed from all texts. A save and a screenshot can still show names that the player chose. Do not publish the files.
+The names of the player's account and computer are removed from all texts. In the settings of your mod only switches and numbers stay readable. Any other text is replaced with `[hidden, 24 characters]`, because it can be a key or a password. If you need such a value, return it from `Facts`, but never a secret. Keys found in the settings are also removed from the logs and the save. A save and a screenshot can still show names that the player chose. Do not publish the files.

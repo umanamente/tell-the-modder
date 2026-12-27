@@ -36,6 +36,7 @@ internal sealed class ReportWindow : Window
     // The next report starts with the same storage.
     private static Storage storage;
     private readonly Task<ReportServer.Health> server;
+    private readonly Task<Secrets> secrets;
     /// <summary>What GitHub says about a page that the author did not name, or null.</summary>
     private readonly Task<RepositoryState> repository;
     /// <summary>The page that waits for a permission in the browser, or null.</summary>
@@ -55,6 +56,9 @@ internal sealed class ReportWindow : Window
         var token = cancel.Token;
         storage ??= Storage.All.Count > 0 ? Storage.All[0] : null;
         server = Task.Run(() => ReportServer.Ask(mod, token));
+        // Hundreds of files. They are ready long before the player has written the report.
+        string settings = GenFilePaths.ConfigFolderPath;
+        secrets = Task.Run(() => ReportData.FindSecrets(settings));
         repository = mod.Config.Guessed is { } guessed ? RepositoryState.Of(guessed) : null;
         withPicture = inColony;
         frame = inColony ? 0 : FirstFrame;
@@ -230,7 +234,7 @@ internal sealed class ReportWindow : Window
     /// <summary>Collects the report now and packs it in the background. Then runs the next step here, or sends the report if there is none.</summary>
     private void Start(Action<ReportData> next)
     {
-        var data = ReportData.Collect(mod, what, contact, withSteam, withPicture ? Picture() : null, withSave);
+        var data = ReportData.Collect(mod, what, contact, withSteam, withPicture ? Picture() : null, withSave, secrets.GetAwaiter().GetResult());
         state = State.Working;
         var token = cancel.Token;
         var target = withUpload && (next == OpenGitHub || next == OpenDiscussions) ? storage : null;

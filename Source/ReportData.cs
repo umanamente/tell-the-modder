@@ -9,6 +9,7 @@ using RimWorld;
 using Steamworks;
 using UnityEngine;
 using Verse;
+using Verse.Steam;
 
 namespace TellTheModder;
 
@@ -46,12 +47,38 @@ internal sealed class ReportData
 
     internal string Facts => $"{About.Name} {Mod}, RimWorld {Game}, {System}, {LoadedModManager.RunningModsListForReading.Count} mods";
 
-    private static string Clean(string text) => ReportText.Clean(text, Environment.UserName, Environment.MachineName);
+    private Secrets secrets;
 
-    internal static ReportData Collect(ReportMod mod, string what, string contact, bool withSteam, byte[] picture, bool withSave)
+    // Steam can be asked only on the main thread.
+    private string steamName;
+
+    private string Clean(string text) => Clean(text, secrets, steamName);
+    private static string Clean(string text, Secrets secrets, string steamName) =>
+        secrets.Clean(ReportText.Clean(text, Environment.UserName, Environment.MachineName, steamName));
+
+    // A name of a setting stands as a text in the assembly of the mod. .NET stores it as UTF-16
+    // after its length, so a part of a longer text does not count. Longer names than this are not used.
+    private byte[][] code;
+    private bool InCode(string name)
     {
+        code ??= [.. About.Content.ModMetaData.RootDir.GetFiles("*.dll", SearchOption.AllDirectories).Select(file => File.ReadAllBytes(file.FullName))];
+        if (name.Length > 63) return false;
+        byte[] wanted = [(byte)(name.Length * 2 + 1), .. Encoding.Unicode.GetBytes(name)];
+        return code.Any(bytes => bytes.AsSpan().IndexOf(wanted) >= 0);
+    }
+
+    /// <summary>Finds the keys in the settings of all mods. HugsLib keeps the settings of its mods in a file of its own.</summary>
+    internal static Secrets FindSecrets(string settings)
+    {
+        string hugs = Path.Combine(settings, "..", "HugsLib", "ModSettings.xml");
+        return Secrets.Read([.. Directory.Exists(settings) ? Directory.GetFiles(settings, "*.xml") : [], .. File.Exists(hugs) ? [hugs] : Array.Empty<string>()]);
+    }
+
+    internal static ReportData Collect(ReportMod mod, string what, string contact, bool withSteam, byte[] picture, bool withSave, Secrets secrets)
+    {
+        string steamName = SteamManager.Initialized ? SteamFriends.GetPersonaName() : null;
         var error = mod.Errors().FirstOrDefault();
-        string errorText = error == null ? "" : Clean(error.text + "\n" + error.StackTrace);
+        string errorText = error == null ? "" : Clean(error.text + "\n" + error.StackTrace, secrets, steamName);
         var selected = Current.ProgramState == ProgramState.Playing
             ? Find.Selector.SelectedObjects.OfType<Thing>().Where(b => b.Spawned).Take(3).ToList() : [];
         var data = new ReportData
@@ -69,6 +96,8 @@ internal sealed class ReportData
             Fingerprint = ReportText.Fingerprint(errorText, mod.Namespaces),
             SavePath = withSave ? LastSave?.FullName : null,
             picture = picture,
+            secrets = secrets,
+            steamName = steamName,
             log = Application.consoleLogPath,
             crashes = Path.Combine(Application.persistentDataPath, "Crashes"),
             settings = GenFilePaths.ConfigFolderPath
@@ -159,7 +188,7 @@ internal sealed class ReportData
         Directory.CreateDirectory(About.Folder);
         AddLog();
         foreach (var file in Directory.Exists(settings) ? Directory.GetFiles(settings, $"Mod_{About.Content.FolderName}_*.xml") : [])
-            texts["settings/" + Path.GetFileName(file)] = Clean(ReadShared(file, 500000, 0));
+            texts["settings/" + Path.GetFileName(file)] = Clean(Secrets.Settings(ReadShared(file, 5_000_000, 0), InCode));
         AddCrash();
         Write(SavePath);
         if (SavePath == null || new FileInfo(About.Archive).Length <= most) return true;
@@ -216,7 +245,7 @@ internal sealed class ReportData
         if (save == null) return;
         using var source = new FileStream(save, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
         using var target = zip.CreateEntry("save.rws").Open();
-        source.CopyTo(target);
+        secrets.Copy(source, target);
     }
 
     // The game keeps its log open, and a log of a broken game can take gigabytes.
