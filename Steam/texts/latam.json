@@ -2,6 +2,9 @@
   "texts": {
     "tagline": "¿Algo falló? Haz clic en el bicho.",
     "intro": "Reporta un problema de cualquier mod a su autor, sin salir del juego.",
+    "picture.select": "Haz clic en el bicho",
+    "picture.write": "Escribe qué salió mal",
+    "picture.answer": "Recibe una respuesta",
     "how.title": "Cómo funciona",
     "how.select": "Selecciona un edificio o un objeto de un mod y haz clic en el bicho que está junto al botón de información. O presiona [b]{report}[/b] en el menú y elige el mod. Los mods con errores en el registro aparecen primero.",
     "how.write": "Escribe qué salió mal. El juego agrega el registro, la lista de mods y una captura de pantalla.",
@@ -28,6 +31,9 @@
   "from": {
     "tagline": "5c8b0aab",
     "intro": "bd2269be",
+    "picture.select": "33799ae7",
+    "picture.write": "9b2ac7a0",
+    "picture.answer": "e173a5bf",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

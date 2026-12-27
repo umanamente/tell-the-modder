@@ -2,6 +2,9 @@
   "texts": {
     "tagline": "Gikk noe galt? Klikk på billen.",
     "intro": "Meld fra om et problem med en hvilken som helst mod til skaperen, uten å forlate spillet.",
+    "picture.select": "Klikk på billen",
+    "picture.write": "Skriv hva som gikk galt",
+    "picture.answer": "Få et svar",
     "how.title": "Slik virker det",
     "how.select": "Velg en bygning eller en gjenstand fra en mod, og klikk på billen ved siden av infoknappen. Eller klikk på [b]{report}[/b] i menyen og velg moden. Moder med feil i loggen står øverst.",
     "how.write": "Skriv hva som gikk galt. Spillet legger til loggen, modlisten og et skjermbilde.",
@@ -28,6 +31,9 @@
   "from": {
     "tagline": "5c8b0aab",
     "intro": "bd2269be",
+    "picture.select": "33799ae7",
+    "picture.write": "9b2ac7a0",
+    "picture.answer": "e173a5bf",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

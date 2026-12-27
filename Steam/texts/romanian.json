@@ -2,6 +2,9 @@
   "texts": {
     "tagline": "S-a stricat ceva? Apasă pe gândac.",
     "intro": "Raportează autorului o problemă cu orice mod, fără să ieși din joc.",
+    "picture.select": "Apasă pe gândac",
+    "picture.write": "Scrie ce n-a mers bine",
+    "picture.answer": "Primește un răspuns",
     "how.title": "Cum funcționează",
     "how.select": "Selectează o clădire sau un obiect dintr-un mod și apasă pe gândacul de lângă butonul de informații. Sau apasă pe [b]{report}[/b] în meniu și alege modul. Modurile cu erori în jurnal apar primele.",
     "how.write": "Scrie ce n-a mers bine. Jocul adaugă jurnalul, lista de moduri și o captură de ecran.",
@@ -28,6 +31,9 @@
   "from": {
     "tagline": "5c8b0aab",
     "intro": "bd2269be",
+    "picture.select": "33799ae7",
+    "picture.write": "9b2ac7a0",
+    "picture.answer": "e173a5bf",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

@@ -2,6 +2,9 @@
   "texts": {
     "tagline": "Coś się zepsuło? Kliknij robaka.",
     "intro": "Zgłoś problem z dowolnym modem jego autorowi, bez wychodzenia z gry.",
+    "picture.select": "Kliknij robaka",
+    "picture.write": "Napisz, co poszło nie tak",
+    "picture.answer": "Otrzymaj odpowiedź",
     "how.title": "Jak to działa",
     "how.select": "Zaznacz budynek lub przedmiot z moda i kliknij robaka obok przycisku informacji. Albo wybierz w menu [b]{report}[/b] i wskaż moda. Mody z błędami w logu są na początku listy.",
     "how.write": "Napisz, co poszło nie tak. Gra doda log, listę modów i zrzut ekranu.",
@@ -28,6 +31,9 @@
   "from": {
     "tagline": "5c8b0aab",
     "intro": "bd2269be",
+    "picture.select": "33799ae7",
+    "picture.write": "9b2ac7a0",
+    "picture.answer": "e173a5bf",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

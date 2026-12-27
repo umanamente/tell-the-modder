@@ -6,7 +6,7 @@
 | `texts/<language>.json` | The translations. Languages use Steam's own names |
 | `template.bbcode` | Order, headings and lists, the same for all languages |
 | `languages.json` | Languages of Steam, their numbers there, and the folder of the mod's translation, if it has one |
-| `1-click.jpg` … `4-anymod.jpg` | The pictures of the page |
+| `1-overview.jpg` … `5-anymod.jpg` | The pictures at the top of the page, in this order. They have no words of their own, because Steam shows the same ones in all languages |
 
 ## Change the text
 
@@ -19,8 +19,17 @@ In `from`, each translation keeps a mark of the English text it was made from. T
 
 `{report}` is the name of the button in the game, taken from the mod's own translation. The program fills in the other names in braces too.
 
+## The picture in the description
+
+`Tools/pictures/draw.mjs` draws it in every language. The captions are the texts `picture.…`, the words in the drawn windows come from the mod's own translation. Steam shows pictures at most 630 pixels wide, so it is drawn for that width.
+
+```
+npm ci --prefix Tools/pictures
+node Tools/pictures/draw.mjs
+```
+
+The program stops if a caption does not fit or a font lacks a letter. The home page publishes the pictures at `/steam/<language>.svg`, and the texts link to them there. Merge into `main` before you paste new texts, or Steam shows an empty place.
+
 ## Copy to Steam
 
 `node Tools/steam.mjs` checks the texts and writes `Site/steam/index.html`. Open it, or the same page at `/steam/` of the home page. It copies each text and opens the right form on Steam. You paste and save, because Steam does not allow programs to fill in this form.
-
-After the first upload, write the number of the Workshop item into `item` in `Tools/steam.mjs`.

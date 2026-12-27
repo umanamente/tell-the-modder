@@ -2,6 +2,9 @@
   "texts": {
     "tagline": "Ada yang rosak? Klik ikon kumbang.",
     "intro": "Laporkan masalah pada mana-mana mod kepada pembuatnya, tanpa keluar dari permainan.",
+    "picture.select": "Klik kumbang itu",
+    "picture.write": "Tulis apa yang tidak kena",
+    "picture.answer": "Dapatkan jawapan",
     "how.title": "Cara ia berfungsi",
     "how.select": "Pilih bangunan atau barang daripada sesuatu mod dan klik kumbang di sebelah butang maklumat. Atau tekan [b]{report}[/b] dalam menu dan pilih mod itu. Mod yang mempunyai ralat dalam log disenaraikan dahulu.",
     "how.write": "Tulis apa yang tidak kena. Permainan menambah log, senarai mod dan tangkapan skrin.",
@@ -28,6 +31,9 @@
   "from": {
     "tagline": "5c8b0aab",
     "intro": "bd2269be",
+    "picture.select": "33799ae7",
+    "picture.write": "9b2ac7a0",
+    "picture.answer": "e173a5bf",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

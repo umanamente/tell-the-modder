@@ -2,6 +2,9 @@
   "texts": {
     "tagline": "뭔가 고장 났나요? 벌레를 클릭하세요.",
     "intro": "어떤 모드든 문제가 생기면 게임을 나가지 않고 제작자에게 신고하세요.",
+    "picture.select": "벌레를 클릭하세요",
+    "picture.write": "무엇이 잘못됐는지 쓰세요",
+    "picture.answer": "답변을 받으세요",
     "how.title": "사용 방법",
     "how.select": "모드의 건물이나 아이템을 선택하고 정보 버튼 옆의 벌레를 클릭하세요. 또는 메뉴에서 [b]{report}[/b] 버튼을 누르고 모드를 고르세요. 로그에 오류가 있는 모드가 맨 위에 나옵니다.",
     "how.write": "무엇이 잘못되었는지 적으세요. 로그, 모드 목록, 스크린샷은 게임이 추가합니다.",
@@ -28,6 +31,9 @@
   "from": {
     "tagline": "5c8b0aab",
     "intro": "bd2269be",
+    "picture.select": "33799ae7",
+    "picture.write": "9b2ac7a0",
+    "picture.answer": "e173a5bf",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

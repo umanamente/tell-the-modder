@@ -2,6 +2,9 @@
   "texts": {
     "tagline": "Har något gått sönder? Klicka på skalbaggen.",
     "intro": "Rapportera ett problem med vilken modd som helst till dess skapare, utan att lämna spelet.",
+    "picture.select": "Klicka på skalbaggen",
+    "picture.write": "Skriv vad som gick fel",
+    "picture.answer": "Få ett svar",
     "how.title": "Så fungerar det",
     "how.select": "Markera en byggnad eller ett föremål från en modd och klicka på skalbaggen bredvid infoknappen. Eller klicka på [b]{report}[/b] i menyn och välj modden. Moddar med fel i loggen visas först.",
     "how.write": "Skriv vad som gick fel. Spelet lägger till loggen, moddlistan och en skärmbild.",
@@ -28,6 +31,9 @@
   "from": {
     "tagline": "5c8b0aab",
     "intro": "bd2269be",
+    "picture.select": "33799ae7",
+    "picture.write": "9b2ac7a0",
+    "picture.answer": "e173a5bf",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

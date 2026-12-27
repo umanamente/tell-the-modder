@@ -2,6 +2,9 @@
   "texts": {
     "tagline": "Elromlott valami? Kattints a bogárra.",
     "intro": "Jelentsd bármelyik mod hibáját a készítőjének anélkül, hogy kilépnél a játékból.",
+    "picture.select": "Kattints a bogárra",
+    "picture.write": "Írd le, mi romlott el",
+    "picture.answer": "Kapj választ",
     "how.title": "Így működik",
     "how.select": "Jelölj ki egy modból származó épületet vagy tárgyat, és kattints az információs gomb melletti bogárra. Vagy kattints a menüben erre: [b]{report}[/b], és válaszd ki a modot. A naplóban hibával szereplő modok vannak legelöl.",
     "how.write": "Írd le, mi romlott el. A játék hozzáadja a naplót, a modlistát és egy képernyőképet.",
@@ -28,6 +31,9 @@
   "from": {
     "tagline": "5c8b0aab",
     "intro": "bd2269be",
+    "picture.select": "33799ae7",
+    "picture.write": "9b2ac7a0",
+    "picture.answer": "e173a5bf",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

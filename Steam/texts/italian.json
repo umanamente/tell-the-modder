@@ -2,6 +2,9 @@
   "texts": {
     "tagline": "Qualcosa non va? Clicca sull’insetto.",
     "intro": "Segnala un problema di qualsiasi mod al suo autore, senza uscire dal gioco.",
+    "picture.select": "Clicca sull’insetto",
+    "picture.write": "Scrivi cosa non va",
+    "picture.answer": "Ricevi una risposta",
     "how.title": "Come funziona",
     "how.select": "Seleziona un edificio o un oggetto di una mod e clicca sull’insetto accanto al pulsante delle informazioni. Oppure premi [b]{report}[/b] nel menu e scegli la mod. Le mod con errori nel registro sono in cima.",
     "how.write": "Scrivi che cosa è andato storto. Il gioco aggiunge il registro, l’elenco delle mod e uno screenshot.",
@@ -28,6 +31,9 @@
   "from": {
     "tagline": "5c8b0aab",
     "intro": "bd2269be",
+    "picture.select": "33799ae7",
+    "picture.write": "9b2ac7a0",
+    "picture.answer": "e173a5bf",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

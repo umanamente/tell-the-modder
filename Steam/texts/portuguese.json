@@ -2,6 +2,9 @@
   "texts": {
     "tagline": "Algo correu mal? Clica no inseto.",
     "intro": "Comunica um problema de qualquer mod ao seu autor, sem saíres do jogo.",
+    "picture.select": "Clica no inseto",
+    "picture.write": "Escreve o que correu mal",
+    "picture.answer": "Recebe uma resposta",
     "how.title": "Como funciona",
     "how.select": "Seleciona um edifício ou um objeto de um mod e clica no inseto ao lado do botão de informação. Ou carrega em [b]{report}[/b] no menu e escolhe o mod. Os mods com erros no registo aparecem primeiro.",
     "how.write": "Escreve o que correu mal. O jogo junta o registo, a lista de mods e uma captura de ecrã.",
@@ -28,6 +31,9 @@
   "from": {
     "tagline": "5c8b0aab",
     "intro": "bd2269be",
+    "picture.select": "33799ae7",
+    "picture.write": "9b2ac7a0",
+    "picture.answer": "e173a5bf",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

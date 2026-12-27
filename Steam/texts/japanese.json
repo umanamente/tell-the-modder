@@ -2,6 +2,9 @@
   "texts": {
     "tagline": "不具合ですか？虫のアイコンをクリック。",
     "intro": "どの MOD の問題でも、ゲームを離れずに作者へ報告できます。",
+    "picture.select": "虫をクリック",
+    "picture.write": "何が起きたかを書く",
+    "picture.answer": "返事を受け取る",
     "how.title": "使い方",
     "how.select": "MOD の建物やアイテムを選び、情報ボタンの隣にある虫をクリックします。または、メニューの[b]{report}[/b]を押して MOD を選びます。ログにエラーがある MOD が先頭に並びます。",
     "how.write": "何が起きたかを書きます。ログ、MOD リスト、スクリーンショットはゲームが追加します。",
@@ -28,6 +31,9 @@
   "from": {
     "tagline": "5c8b0aab",
     "intro": "bd2269be",
+    "picture.select": "33799ae7",
+    "picture.write": "9b2ac7a0",
+    "picture.answer": "e173a5bf",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

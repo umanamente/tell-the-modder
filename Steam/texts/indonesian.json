@@ -2,6 +2,9 @@
   "texts": {
     "tagline": "Ada yang rusak? Klik ikon kumbangnya.",
     "intro": "Laporkan masalah pada mod apa pun ke pembuatnya, tanpa keluar dari game.",
+    "picture.select": "Klik kumbangnya",
+    "picture.write": "Tulis apa yang salah",
+    "picture.answer": "Dapatkan jawaban",
     "how.title": "Cara kerjanya",
     "how.select": "Pilih bangunan atau barang dari sebuah mod, lalu klik kumbang di sebelah tombol informasi. Atau tekan [b]{report}[/b] di menu dan pilih modnya. Mod yang punya error di log muncul paling atas.",
     "how.write": "Tulis apa yang salah. Game menambahkan log, daftar mod, dan tangkapan layar.",
@@ -28,6 +31,9 @@
   "from": {
     "tagline": "5c8b0aab",
     "intro": "bd2269be",
+    "picture.select": "33799ae7",
+    "picture.write": "9b2ac7a0",
+    "picture.answer": "e173a5bf",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

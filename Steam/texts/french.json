@@ -2,6 +2,9 @@
   "texts": {
     "tagline": "Un souci ? Cliquez sur l’insecte.",
     "intro": "Signalez un problème avec n’importe quel mod à son auteur, sans quitter le jeu.",
+    "picture.select": "Cliquez sur l’insecte",
+    "picture.write": "Décrivez le problème",
+    "picture.answer": "Recevez une réponse",
     "how.title": "Comment ça marche",
     "how.select": "Sélectionnez un bâtiment ou un objet d’un mod et cliquez sur l’insecte à côté du bouton d’information. Ou cliquez sur [b]{report}[/b] dans le menu et choisissez le mod. Les mods qui ont des erreurs dans le journal sont en tête de liste.",
     "how.write": "Écrivez ce qui s’est mal passé. Le jeu ajoute le journal, la liste des mods et une capture d’écran.",
@@ -28,6 +31,9 @@
   "from": {
     "tagline": "5c8b0aab",
     "intro": "bd2269be",
+    "picture.select": "33799ae7",
+    "picture.write": "9b2ac7a0",
+    "picture.answer": "e173a5bf",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

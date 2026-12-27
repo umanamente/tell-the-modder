@@ -3,7 +3,7 @@ name: Home page
 on:
   push:
     branches: [main]
-    paths: [Site/**, Steam/**, Tools/steam.mjs, Mod/Languages/**, .github/workflows/site.yml]
+    paths: [Site/**, Steam/**, Tools/steam.mjs, Tools/pictures/**, Mod/Languages/**, .github/workflows/site.yml]
   workflow_dispatch:
 
 permissions:
@@ -22,6 +22,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: node Tools/steam.mjs  # Site/steam/, the texts of the Workshop page to copy
+      - run: npm ci --prefix Tools/pictures --no-audit --no-fund
+      - run: node Tools/pictures/draw.mjs  # Site/steam/<language>.svg, the picture in these texts
       - uses: actions/upload-pages-artifact@v5
         with:
           path: Site

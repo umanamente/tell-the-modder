@@ -2,6 +2,9 @@
   "texts": {
     "tagline": "Bir şey mi bozuldu? Böceğe tıkla.",
     "intro": "Herhangi bir moddaki sorunu oyundan çıkmadan yapımcısına bildir.",
+    "picture.select": "Böceğe tıkla",
+    "picture.write": "Neyin ters gittiğini yaz",
+    "picture.answer": "Yanıt al",
     "how.title": "Nasıl çalışır",
     "how.select": "Moddan gelen bir yapıyı veya eşyayı seç ve bilgi düğmesinin yanındaki böceğe tıkla. Ya da menüde [b]{report}[/b] düğmesine bas ve modu seç. Günlükte hatası olan modlar en üsttedir.",
     "how.write": "Neyin ters gittiğini yaz. Oyun günlüğü, mod listesini ve bir ekran görüntüsünü ekler.",
@@ -28,6 +31,9 @@
   "from": {
     "tagline": "5c8b0aab",
     "intro": "bd2269be",
+    "picture.select": "33799ae7",
+    "picture.write": "9b2ac7a0",
+    "picture.answer": "e173a5bf",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",
