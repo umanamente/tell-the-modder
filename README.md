@@ -22,3 +22,7 @@ cd Server; node --test            # the report server
 | `Tests/` | Unit tests. `Tests/Game` holds the check inside the game |
 | `Server/` | Report server that an author runs on Cloudflare |
 | `Docs/` | Guides for authors of other mods |
+
+## License
+
+[MIT](LICENSE)

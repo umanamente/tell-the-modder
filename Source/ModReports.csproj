@@ -25,6 +25,7 @@
     <RemoveDir Directories="$(PackageFolder)" />
     <ItemGroup>
       <PackageFile Include="../Mod/**" />
+      <PackageFile Include="../LICENSE" />
     </ItemGroup>
     <Copy SourceFiles="@(PackageFile)" DestinationFiles="@(PackageFile->'$(PackageFolder)/%(RecursiveDir)%(Filename)%(Extension)')" />
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(PackageFolder)/Assemblies" />
