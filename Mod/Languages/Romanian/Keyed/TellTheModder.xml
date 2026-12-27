@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TellTheModder_Title>Raportează o problemă</TellTheModder_Title>
+  <TellTheModder_What>Ce nu a mers bine?</TellTheModder_What>
+  <TellTheModder_Contact>E-mail sau Discord (opțional)</TellTheModder_Contact>
+  <TellTheModder_Steam>Atașează profilul meu Steam ({0})</TellTheModder_Steam>
+  <TellTheModder_Picture>Atașează o captură de ecran</TellTheModder_Picture>
+  <TellTheModder_Save>Atașează ultima salvare ({0})</TellTheModder_Save>
+  <TellTheModder_Content>Raportul conține jurnalul jocului, lista de moduri, setările acestui mod și date despre obiectele selectate. Numele contului și al calculatorului tău sunt eliminate din jurnal. Nu se trimite nimic până nu apeși un buton.</TellTheModder_Content>
+  <TellTheModder_Send>Trimite raportul</TellTheModder_Send>
+  <TellTheModder_Working>Așteaptă...</TellTheModder_Working>
+  <TellTheModder_GitHub>Raportează pe GitHub</TellTheModder_GitHub>
+  <TellTheModder_Files>Arată fișierul raportului</TellTheModder_Files>
+  <TellTheModder_Sent>Mulțumim! Raportul {0} a fost trimis.</TellTheModder_Sent>
+  <TellTheModder_NoFiles>Descrierea a ajuns, dar fișierele atașate nu.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>Salvarea a fost prea mare pentru a fi trimisă.</TellTheModder_SaveTooLarge>
+  <TellTheModder_Failed>Raportul nu a putut fi trimis. Verifică conexiunea la internet și încearcă din nou.</TellTheModder_Failed>
+  <TellTheModder_Limit>Serverul nu mai acceptă rapoarte astăzi. Încearcă din nou mâine.</TellTheModder_Limit>
+  <TellTheModder_NotCreated>Fișierul raportului nu a putut fi creat. Verifică dacă există spațiu liber pe disc.</TellTheModder_NotCreated>
+  <TellTheModder_Again>Încearcă din nou</TellTheModder_Again>
+  <TellTheModder_GitHubSteps>S-au deschis o pagină GitHub și un dosar.\n\n1. Trage fișierul {0} din dosar pe pagină.\n2. Apasă „Create” pe pagină.\n\nAi nevoie de un cont GitHub, iar raportul poate fi văzut de oricine.</TellTheModder_GitHubSteps>
+  <TellTheModder_FileSaved>Fișierul raportului este aici:\n{0}</TellTheModder_FileSaved>
+  <TellTheModder_SentHint>Dacă autorul modului răspunde, vei vedea asta în meniul principal al jocului.</TellTheModder_SentHint>
+  <TellTheModder_Checking>Se verifică conexiunea...</TellTheModder_Checking>
+  <TellTheModder_Unavailable>Trimiterea directă nu funcționează acum</TellTheModder_Unavailable>
+  <TellTheModder_Discussions>Raportează pe Steam</TellTheModder_Discussions>
+  <TellTheModder_DiscussionSteps>S-a deschis pagina Steam a modului, iar textul raportului a fost copiat.\n\n1. Începe o discuție nouă.\n2. Dă clic în câmpul de text și apasă Ctrl+V.\n\nRaportul poate fi văzut de oricine. Steam nu acceptă fișiere.</TellTheModder_DiscussionSteps>
+  <TellTheModder_Reply>Raportul tău {0}</TellTheModder_Reply>
+  <TellTheModder_State_accepted>Problema a fost confirmată.</TellTheModder_State_accepted>
+  <TellTheModder_State_question>Autorul modului are nevoie de răspunsul tău.</TellTheModder_State_question>
+  <TellTheModder_State_fixed>Problema a fost rezolvată.</TellTheModder_State_fixed>
+  <TellTheModder_State_fixedIn>Problema a fost rezolvată în versiunea {0} a modului.</TellTheModder_State_fixedIn>
+  <TellTheModder_State_declined>Autorul modului a decis să nu schimbe nimic aici.</TellTheModder_State_declined>
+  <TellTheModder_State_duplicate>Această problemă a fost deja raportată.</TellTheModder_State_duplicate>
+  <TellTheModder_Answer>Răspunsul tău (opțional)</TellTheModder_Answer>
+  <TellTheModder_SendAnswer>Trimite răspunsul</TellTheModder_SendAnswer>
+  <TellTheModder_AnswerSent>Mulțumim! Răspunsul tău a fost trimis.</TellTheModder_AnswerSent>
+  <TellTheModder_AnswerFailed>Răspunsul nu a putut fi trimis. Încearcă din nou mai târziu.</TellTheModder_AnswerFailed>
+  <TellTheModder_SentTo>Raportul ajunge la serverul {1}, ales de autorul modului {0}.</TellTheModder_SentTo>
+  <TellTheModder_Choose>Ce mod are problema?</TellTheModder_Choose>
+  <TellTheModder_Errors>Erori în jurnal: {0}</TellTheModder_Errors>
+  <TellTheModder_NoMods>Niciunul dintre modurile tale nu primește rapoarte în acest fel.</TellTheModder_NoMods>
+  <TellTheModder_Upload>Încarcă fișierele. Oricine are linkul le poate deschide</TellTheModder_Upload>
+  <TellTheModder_UploadWait>S-a deschis browserul. Permite acolo accesul la {0}. Tell the Modder vede doar fișierele pe care le creează el însuși.</TellTheModder_UploadWait>
+  <TellTheModder_UploadCode>S-a deschis browserul. Introdu codul {1} pe {0}, este deja copiat. GitHub oferă acces la toate gisturile tale, dar Tell the Modder adaugă doar unul nou.</TellTheModder_UploadCode>
+  <TellTheModder_UploadDone>Gata. Poți închide această pagină și te poți întoarce în joc.</TellTheModder_UploadDone>
+  <TellTheModder_UploadFailed>Fișierele nu au putut fi încărcate pe {0}. Încearcă din nou sau trimite raportul fără încărcare.</TellTheModder_UploadFailed>
+  <TellTheModder_UploadTexts>{0} acceptă doar texte, cum ar fi jurnalul și lista de moduri. Captura și salvarea sunt omise.</TellTheModder_UploadTexts>
+  <TellTheModder_GitHubLinked>S-a deschis o pagină GitHub, iar raportul tău conține deja un link către fișiere.\n\nApasă „Create” pe pagină.\n\nAi nevoie de un cont GitHub, iar raportul poate fi văzut de oricine.</TellTheModder_GitHubLinked>
+  <TellTheModder_DiscussionLinked>S-a deschis pagina Steam a modului, iar textul raportului a fost copiat. Conține un link către fișiere.\n\n1. Începe o discuție nouă.\n2. Dă clic în câmpul de text și apasă Ctrl+V.\n\nRaportul poate fi văzut de oricine.</TellTheModder_DiscussionLinked>
+  <TellTheModder_GitHubUnsure>Acest link GitHub a fost găsit automat. Este posibil ca pagina să nu aparțină autorului acestui mod.</TellTheModder_GitHubUnsure>
+  <TellTheModder_GitHubAbandoned>Această pagină GitHub pare abandonată.</TellTheModder_GitHubAbandoned>
+  <TellTheModder_GitHubClosed>Această pagină GitHub nu primește rapoarte.</TellTheModder_GitHubClosed>
+  <TellTheModder_GitHubState>Ultima modificare: {0}. Issue-uri și pull requesturi deschise: {1}.</TellTheModder_GitHubState>
+  <TellTheModder_Page>Raportează pe {0}</TellTheModder_Page>
+  <TellTheModder_PageSteps>S-a deschis pagina {0}, iar textul raportului a fost copiat. Dă clic în câmpul de text de pe pagină și apasă Ctrl+V.\n\nRaportul poate fi văzut de oricine.</TellTheModder_PageSteps>
+</LanguageData>

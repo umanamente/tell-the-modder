@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TellTheModder_Title>Teata probleemist</TellTheModder_Title>
+  <TellTheModder_What>Mis läks valesti?</TellTheModder_What>
+  <TellTheModder_Contact>E-post või Discord (valikuline)</TellTheModder_Contact>
+  <TellTheModder_Steam>Lisa minu Steami profiil ({0})</TellTheModder_Steam>
+  <TellTheModder_Picture>Lisa kuvatõmmis</TellTheModder_Picture>
+  <TellTheModder_Save>Lisa viimane salvestatud mäng ({0})</TellTheModder_Save>
+  <TellTheModder_Content>Teade sisaldab mängu logi, modide nimekirja, selle modi seadeid ja andmeid valitud objektide kohta. Sinu konto ja arvuti nimi eemaldatakse logist. Midagi ei saadeta enne, kui vajutad nuppu.</TellTheModder_Content>
+  <TellTheModder_Send>Saada teade</TellTheModder_Send>
+  <TellTheModder_Working>Palun oota...</TellTheModder_Working>
+  <TellTheModder_GitHub>Teata GitHubis</TellTheModder_GitHub>
+  <TellTheModder_Files>Näita teate faili</TellTheModder_Files>
+  <TellTheModder_Sent>Aitäh! Teade {0} on saadetud.</TellTheModder_Sent>
+  <TellTheModder_NoFiles>Kirjeldus jõudis kohale, kuid lisatud failid mitte.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>Salvestatud mäng oli saatmiseks liiga suur.</TellTheModder_SaveTooLarge>
+  <TellTheModder_Failed>Teadet ei õnnestunud saata. Kontrolli internetiühendust ja proovi uuesti.</TellTheModder_Failed>
+  <TellTheModder_Limit>Server ei võta täna rohkem teateid vastu. Proovi homme uuesti.</TellTheModder_Limit>
+  <TellTheModder_NotCreated>Teate faili ei õnnestunud luua. Kontrolli, kas kettal on vaba ruumi.</TellTheModder_NotCreated>
+  <TellTheModder_Again>Proovi uuesti</TellTheModder_Again>
+  <TellTheModder_GitHubSteps>Avanesid GitHubi leht ja kaust.\n\n1. Lohista fail {0} kaustast lehele.\n2. Vajuta lehel nuppu „Create“.\n\nSelleks on vaja GitHubi kontot ja teadet näevad kõik.</TellTheModder_GitHubSteps>
+  <TellTheModder_FileSaved>Teate fail on siin:\n{0}</TellTheModder_FileSaved>
+  <TellTheModder_SentHint>Kui modi autor vastab, näed seda mängu peamenüüs.</TellTheModder_SentHint>
+  <TellTheModder_Checking>Ühenduse kontrollimine...</TellTheModder_Checking>
+  <TellTheModder_Unavailable>Otse saatmine praegu ei tööta</TellTheModder_Unavailable>
+  <TellTheModder_Discussions>Teata Steamis</TellTheModder_Discussions>
+  <TellTheModder_DiscussionSteps>Avanes modi Steami leht ja sinu teate tekst kopeeriti.\n\n1. Alusta uut arutelu.\n2. Klõpsa tekstiväljal ja vajuta Ctrl+V.\n\nTeadet näevad kõik. Steam ei võta faile vastu.</TellTheModder_DiscussionSteps>
+  <TellTheModder_Reply>Sinu teade {0}</TellTheModder_Reply>
+  <TellTheModder_State_accepted>Probleem on kinnitatud.</TellTheModder_State_accepted>
+  <TellTheModder_State_question>Modi autor vajab sinu vastust.</TellTheModder_State_question>
+  <TellTheModder_State_fixed>Probleem on parandatud.</TellTheModder_State_fixed>
+  <TellTheModder_State_fixedIn>Probleem on parandatud modi versioonis {0}.</TellTheModder_State_fixedIn>
+  <TellTheModder_State_declined>Modi autor otsustas siin midagi mitte muuta.</TellTheModder_State_declined>
+  <TellTheModder_State_duplicate>Sellest probleemist on juba teatatud.</TellTheModder_State_duplicate>
+  <TellTheModder_Answer>Sinu vastus (valikuline)</TellTheModder_Answer>
+  <TellTheModder_SendAnswer>Saada vastus</TellTheModder_SendAnswer>
+  <TellTheModder_AnswerSent>Aitäh! Sinu vastus on saadetud.</TellTheModder_AnswerSent>
+  <TellTheModder_AnswerFailed>Vastust ei õnnestunud saata. Palun proovi hiljem uuesti.</TellTheModder_AnswerFailed>
+  <TellTheModder_SentTo>Teade läheb serverisse {1}, mille valis modi {0} autor.</TellTheModder_SentTo>
+  <TellTheModder_Choose>Millises modis on probleem?</TellTheModder_Choose>
+  <TellTheModder_Errors>Vigu logis: {0}</TellTheModder_Errors>
+  <TellTheModder_NoMods>Ükski sinu mod ei võta teateid sel viisil vastu.</TellTheModder_NoMods>
+  <TellTheModder_Upload>Laadi failid üles. Kõik, kellel on link, saavad need avada</TellTheModder_Upload>
+  <TellTheModder_UploadWait>Avanes veebilehitseja. Luba seal juurdepääs teenusele {0}. Tell the Modder näeb ainult faile, mille ta ise loob.</TellTheModder_UploadWait>
+  <TellTheModder_UploadCode>Avanes veebilehitseja. Sisesta lehel {0} kood {1}, see on juba kopeeritud. GitHub annab juurdepääsu kõigile sinu gistidele, kuid Tell the Modder lisab ainult uue.</TellTheModder_UploadCode>
+  <TellTheModder_UploadDone>Valmis. Võid selle lehe sulgeda ja mängu tagasi minna.</TellTheModder_UploadDone>
+  <TellTheModder_UploadFailed>Faile ei õnnestunud üles laadida: {0}. Proovi uuesti või saada teade ilma üleslaadimiseta.</TellTheModder_UploadFailed>
+  <TellTheModder_UploadTexts>{0} võtab vastu ainult tekste, näiteks logi ja modide nimekirja. Pilt ja salvestatud mäng jäetakse välja.</TellTheModder_UploadTexts>
+  <TellTheModder_GitHubLinked>Avanes GitHubi leht ja sinu teates on juba failide link.\n\nVajuta lehel nuppu „Create“.\n\nSelleks on vaja GitHubi kontot ja teadet näevad kõik.</TellTheModder_GitHubLinked>
+  <TellTheModder_DiscussionLinked>Avanes modi Steami leht ja sinu teate tekst kopeeriti. Selles on failide link.\n\n1. Alusta uut arutelu.\n2. Klõpsa tekstiväljal ja vajuta Ctrl+V.\n\nTeadet näevad kõik.</TellTheModder_DiscussionLinked>
+  <TellTheModder_GitHubUnsure>See GitHubi link leiti automaatselt. Leht ei pruugi kuuluda selle modi autorile.</TellTheModder_GitHubUnsure>
+  <TellTheModder_GitHubAbandoned>See GitHubi leht paistab hüljatud.</TellTheModder_GitHubAbandoned>
+  <TellTheModder_GitHubClosed>See GitHubi leht ei võta teateid vastu.</TellTheModder_GitHubClosed>
+  <TellTheModder_GitHubState>Viimane muudatus: {0}. Avatud issue'sid ja pull request'e: {1}.</TellTheModder_GitHubState>
+  <TellTheModder_Page>Teata lehel {0}</TellTheModder_Page>
+  <TellTheModder_PageSteps>Avanes leht {0} ja sinu teate tekst kopeeriti. Klõpsa lehel tekstiväljal ja vajuta Ctrl+V.\n\nTeadet näevad kõik.</TellTheModder_PageSteps>
+</LanguageData>

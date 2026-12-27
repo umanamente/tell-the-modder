@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TellTheModder_Title>Zgłoś problem</TellTheModder_Title>
+  <TellTheModder_What>Co poszło nie tak?</TellTheModder_What>
+  <TellTheModder_Contact>E-mail lub Discord (opcjonalnie)</TellTheModder_Contact>
+  <TellTheModder_Steam>Dołącz mój profil Steam ({0})</TellTheModder_Steam>
+  <TellTheModder_Picture>Dołącz zrzut ekranu</TellTheModder_Picture>
+  <TellTheModder_Save>Dołącz ostatni zapis gry ({0})</TellTheModder_Save>
+  <TellTheModder_Content>Zgłoszenie zawiera dziennik gry, listę modów, ustawienia tego moda i dane o zaznaczonych obiektach. Nazwy twojego konta i komputera są usuwane z dziennika. Nic nie zostanie wysłane, dopóki nie naciśniesz przycisku.</TellTheModder_Content>
+  <TellTheModder_Send>Wyślij zgłoszenie</TellTheModder_Send>
+  <TellTheModder_Working>Proszę czekać...</TellTheModder_Working>
+  <TellTheModder_GitHub>Zgłoś na GitHubie</TellTheModder_GitHub>
+  <TellTheModder_Files>Pokaż plik zgłoszenia</TellTheModder_Files>
+  <TellTheModder_Sent>Dziękujemy! Zgłoszenie {0} zostało wysłane.</TellTheModder_Sent>
+  <TellTheModder_NoFiles>Opis dotarł, ale załączone pliki nie.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>Zapis gry był zbyt duży, aby go wysłać.</TellTheModder_SaveTooLarge>
+  <TellTheModder_Failed>Nie udało się wysłać zgłoszenia. Sprawdź połączenie z internetem i spróbuj ponownie.</TellTheModder_Failed>
+  <TellTheModder_Limit>Serwer nie przyjmuje dziś więcej zgłoszeń. Spróbuj ponownie jutro.</TellTheModder_Limit>
+  <TellTheModder_NotCreated>Nie udało się utworzyć pliku zgłoszenia. Sprawdź, czy na dysku jest wolne miejsce.</TellTheModder_NotCreated>
+  <TellTheModder_Again>Spróbuj ponownie</TellTheModder_Again>
+  <TellTheModder_GitHubSteps>Otworzyły się strona GitHuba i folder.\n\n1. Przeciągnij plik {0} z folderu na stronę.\n2. Naciśnij na stronie „Create”.\n\nPotrzebne jest konto GitHub, a zgłoszenie zobaczy każdy.</TellTheModder_GitHubSteps>
+  <TellTheModder_FileSaved>Plik zgłoszenia jest tutaj:\n{0}</TellTheModder_FileSaved>
+  <TellTheModder_SentHint>Jeśli autor moda odpowie, zobaczysz to w menu głównym gry.</TellTheModder_SentHint>
+  <TellTheModder_Checking>Sprawdzanie połączenia...</TellTheModder_Checking>
+  <TellTheModder_Unavailable>Bezpośrednie wysyłanie teraz nie działa</TellTheModder_Unavailable>
+  <TellTheModder_Discussions>Zgłoś na Steamie</TellTheModder_Discussions>
+  <TellTheModder_DiscussionSteps>Otworzyła się strona moda na Steamie, a tekst zgłoszenia został skopiowany.\n\n1. Rozpocznij nową dyskusję.\n2. Kliknij pole tekstowe i naciśnij Ctrl+V.\n\nZgłoszenie zobaczy każdy. Steam nie przyjmuje plików.</TellTheModder_DiscussionSteps>
+  <TellTheModder_Reply>Twoje zgłoszenie {0}</TellTheModder_Reply>
+  <TellTheModder_State_accepted>Problem został potwierdzony.</TellTheModder_State_accepted>
+  <TellTheModder_State_question>Autor moda potrzebuje twojej odpowiedzi.</TellTheModder_State_question>
+  <TellTheModder_State_fixed>Problem został naprawiony.</TellTheModder_State_fixed>
+  <TellTheModder_State_fixedIn>Problem został naprawiony w wersji {0} moda.</TellTheModder_State_fixedIn>
+  <TellTheModder_State_declined>Autor moda postanowił niczego tu nie zmieniać.</TellTheModder_State_declined>
+  <TellTheModder_State_duplicate>Ten problem został już zgłoszony.</TellTheModder_State_duplicate>
+  <TellTheModder_Answer>Twoja odpowiedź (opcjonalnie)</TellTheModder_Answer>
+  <TellTheModder_SendAnswer>Wyślij odpowiedź</TellTheModder_SendAnswer>
+  <TellTheModder_AnswerSent>Dziękujemy! Odpowiedź została wysłana.</TellTheModder_AnswerSent>
+  <TellTheModder_AnswerFailed>Nie udało się wysłać odpowiedzi. Spróbuj ponownie później.</TellTheModder_AnswerFailed>
+  <TellTheModder_SentTo>Zgłoszenie trafi na serwer {1}, który wybrał autor moda {0}.</TellTheModder_SentTo>
+  <TellTheModder_Choose>Który mod sprawia problem?</TellTheModder_Choose>
+  <TellTheModder_Errors>Błędy w dzienniku: {0}</TellTheModder_Errors>
+  <TellTheModder_NoMods>Żaden z twoich modów nie przyjmuje zgłoszeń w ten sposób.</TellTheModder_NoMods>
+  <TellTheModder_Upload>Prześlij pliki. Każdy, kto ma link, może je otworzyć</TellTheModder_Upload>
+  <TellTheModder_UploadWait>Otworzyła się przeglądarka. Zezwól w niej na dostęp do {0}. Tell the Modder widzi tylko pliki, które sam utworzy.</TellTheModder_UploadWait>
+  <TellTheModder_UploadCode>Otworzyła się przeglądarka. Wpisz na {0} kod {1}, jest już skopiowany. GitHub daje dostęp do wszystkich twoich gistów, ale Tell the Modder tylko dodaje nowy.</TellTheModder_UploadCode>
+  <TellTheModder_UploadDone>Gotowe. Możesz zamknąć tę stronę i wrócić do gry.</TellTheModder_UploadDone>
+  <TellTheModder_UploadFailed>Nie udało się przesłać plików do {0}. Spróbuj ponownie albo wyślij zgłoszenie bez przesyłania plików.</TellTheModder_UploadFailed>
+  <TellTheModder_UploadTexts>{0} przyjmuje tylko teksty, takie jak dziennik i lista modów. Zrzut ekranu i zapis gry zostaną pominięte.</TellTheModder_UploadTexts>
+  <TellTheModder_GitHubLinked>Otworzyła się strona GitHuba, a w zgłoszeniu jest już link do plików.\n\nNaciśnij na stronie „Create”.\n\nPotrzebne jest konto GitHub, a zgłoszenie zobaczy każdy.</TellTheModder_GitHubLinked>
+  <TellTheModder_DiscussionLinked>Otworzyła się strona moda na Steamie, a tekst zgłoszenia został skopiowany. Zawiera link do plików.\n\n1. Rozpocznij nową dyskusję.\n2. Kliknij pole tekstowe i naciśnij Ctrl+V.\n\nZgłoszenie zobaczy każdy.</TellTheModder_DiscussionLinked>
+  <TellTheModder_GitHubUnsure>Ten link do GitHuba znaleziono automatycznie. Strona może nie należeć do autora tego moda.</TellTheModder_GitHubUnsure>
+  <TellTheModder_GitHubAbandoned>Ta strona na GitHubie wygląda na porzuconą.</TellTheModder_GitHubAbandoned>
+  <TellTheModder_GitHubClosed>Ta strona na GitHubie nie przyjmuje zgłoszeń.</TellTheModder_GitHubClosed>
+  <TellTheModder_GitHubState>Ostatnia zmiana: {0}. Otwarte zgłoszenia i pull requesty: {1}.</TellTheModder_GitHubState>
+  <TellTheModder_Page>Zgłoś na {0}</TellTheModder_Page>
+  <TellTheModder_PageSteps>Otworzyła się strona {0}, a tekst zgłoszenia został skopiowany. Kliknij pole tekstowe na stronie i naciśnij Ctrl+V.\n\nZgłoszenie zobaczy każdy.</TellTheModder_PageSteps>
+</LanguageData>

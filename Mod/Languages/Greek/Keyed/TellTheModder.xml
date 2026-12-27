@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TellTheModder_Title>Αναφορά προβλήματος</TellTheModder_Title>
+  <TellTheModder_What>Τι πήγε στραβά;</TellTheModder_What>
+  <TellTheModder_Contact>E-mail ή Discord (προαιρετικά)</TellTheModder_Contact>
+  <TellTheModder_Steam>Επισύναψη του προφίλ μου στο Steam ({0})</TellTheModder_Steam>
+  <TellTheModder_Picture>Επισύναψη στιγμιότυπου οθόνης</TellTheModder_Picture>
+  <TellTheModder_Save>Επισύναψη της τελευταίας αποθήκευσης ({0})</TellTheModder_Save>
+  <TellTheModder_Content>Η αναφορά περιέχει το αρχείο καταγραφής του παιχνιδιού, τη λίστα των mod, τις ρυθμίσεις αυτού του mod και δεδομένα για τα επιλεγμένα αντικείμενα. Τα ονόματα του λογαριασμού και του υπολογιστή σου αφαιρούνται από το αρχείο καταγραφής. Δεν στέλνεται τίποτα μέχρι να πατήσεις ένα κουμπί.</TellTheModder_Content>
+  <TellTheModder_Send>Αποστολή αναφοράς</TellTheModder_Send>
+  <TellTheModder_Working>Περίμενε...</TellTheModder_Working>
+  <TellTheModder_GitHub>Αναφορά στο GitHub</TellTheModder_GitHub>
+  <TellTheModder_Files>Εμφάνιση του αρχείου αναφοράς</TellTheModder_Files>
+  <TellTheModder_Sent>Ευχαριστούμε! Η αναφορά {0} στάλθηκε.</TellTheModder_Sent>
+  <TellTheModder_NoFiles>Η περιγραφή έφτασε, αλλά τα συνημμένα αρχεία όχι.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>Η αποθήκευση ήταν πολύ μεγάλη για αποστολή.</TellTheModder_SaveTooLarge>
+  <TellTheModder_Failed>Δεν ήταν δυνατή η αποστολή της αναφοράς. Έλεγξε τη σύνδεσή σου στο διαδίκτυο και δοκίμασε ξανά.</TellTheModder_Failed>
+  <TellTheModder_Limit>Ο διακομιστής δεν δέχεται άλλες αναφορές σήμερα. Δοκίμασε ξανά αύριο.</TellTheModder_Limit>
+  <TellTheModder_NotCreated>Δεν ήταν δυνατή η δημιουργία του αρχείου αναφοράς. Έλεγξε αν υπάρχει ελεύθερος χώρος στον δίσκο.</TellTheModder_NotCreated>
+  <TellTheModder_Again>Δοκίμασε ξανά</TellTheModder_Again>
+  <TellTheModder_GitHubSteps>Άνοιξαν μια σελίδα του GitHub και ένας φάκελος.\n\n1. Σύρε το αρχείο {0} από τον φάκελο στη σελίδα.\n2. Πάτησε «Create» στη σελίδα.\n\nΧρειάζεται λογαριασμός GitHub και όλοι μπορούν να δουν την αναφορά.</TellTheModder_GitHubSteps>
+  <TellTheModder_FileSaved>Το αρχείο αναφοράς βρίσκεται εδώ:\n{0}</TellTheModder_FileSaved>
+  <TellTheModder_SentHint>Αν ο δημιουργός του mod απαντήσει, θα το δεις στο κύριο μενού του παιχνιδιού.</TellTheModder_SentHint>
+  <TellTheModder_Checking>Έλεγχος σύνδεσης...</TellTheModder_Checking>
+  <TellTheModder_Unavailable>Η απευθείας αποστολή δεν λειτουργεί τώρα</TellTheModder_Unavailable>
+  <TellTheModder_Discussions>Αναφορά στο Steam</TellTheModder_Discussions>
+  <TellTheModder_DiscussionSteps>Άνοιξε η σελίδα του mod στο Steam και το κείμενο της αναφοράς σου αντιγράφηκε.\n\n1. Ξεκίνα μια νέα συζήτηση.\n2. Κάνε κλικ στο πεδίο κειμένου και πάτησε Ctrl+V.\n\nΌλοι μπορούν να δουν την αναφορά. Το Steam δεν δέχεται αρχεία.</TellTheModder_DiscussionSteps>
+  <TellTheModder_Reply>Η αναφορά σου {0}</TellTheModder_Reply>
+  <TellTheModder_State_accepted>Το πρόβλημα επιβεβαιώθηκε.</TellTheModder_State_accepted>
+  <TellTheModder_State_question>Ο δημιουργός του mod χρειάζεται την απάντησή σου.</TellTheModder_State_question>
+  <TellTheModder_State_fixed>Το πρόβλημα διορθώθηκε.</TellTheModder_State_fixed>
+  <TellTheModder_State_fixedIn>Το πρόβλημα διορθώθηκε στην έκδοση {0} του mod.</TellTheModder_State_fixedIn>
+  <TellTheModder_State_declined>Ο δημιουργός του mod αποφάσισε να μην αλλάξει τίποτα εδώ.</TellTheModder_State_declined>
+  <TellTheModder_State_duplicate>Αυτό το πρόβλημα έχει ήδη αναφερθεί.</TellTheModder_State_duplicate>
+  <TellTheModder_Answer>Η απάντησή σου (προαιρετικά)</TellTheModder_Answer>
+  <TellTheModder_SendAnswer>Αποστολή απάντησης</TellTheModder_SendAnswer>
+  <TellTheModder_AnswerSent>Ευχαριστούμε! Η απάντησή σου στάλθηκε.</TellTheModder_AnswerSent>
+  <TellTheModder_AnswerFailed>Δεν ήταν δυνατή η αποστολή της απάντησης. Δοκίμασε ξανά αργότερα.</TellTheModder_AnswerFailed>
+  <TellTheModder_SentTo>Η αναφορά πηγαίνει στον διακομιστή {1}, που επέλεξε ο δημιουργός του {0}.</TellTheModder_SentTo>
+  <TellTheModder_Choose>Ποιο mod έχει το πρόβλημα;</TellTheModder_Choose>
+  <TellTheModder_Errors>Σφάλματα στο αρχείο καταγραφής: {0}</TellTheModder_Errors>
+  <TellTheModder_NoMods>Κανένα από τα mod σου δεν δέχεται αναφορές με αυτόν τον τρόπο.</TellTheModder_NoMods>
+  <TellTheModder_Upload>Μεταφόρτωση αρχείων. Όποιος έχει τον σύνδεσμο μπορεί να τα ανοίξει</TellTheModder_Upload>
+  <TellTheModder_UploadWait>Άνοιξε το πρόγραμμα περιήγησης. Επίτρεψε εκεί την πρόσβαση στο {0}. Το Tell the Modder βλέπει μόνο τα αρχεία που δημιουργεί το ίδιο.</TellTheModder_UploadWait>
+  <TellTheModder_UploadCode>Άνοιξε το πρόγραμμα περιήγησης. Γράψε στο {0} τον κωδικό {1}, έχει ήδη αντιγραφεί. Το GitHub δίνει πρόσβαση σε όλα τα gist σου, αλλά το Tell the Modder προσθέτει μόνο ένα νέο.</TellTheModder_UploadCode>
+  <TellTheModder_UploadDone>Έτοιμο. Μπορείς να κλείσεις αυτή τη σελίδα και να επιστρέψεις στο παιχνίδι.</TellTheModder_UploadDone>
+  <TellTheModder_UploadFailed>Δεν ήταν δυνατή η μεταφόρτωση των αρχείων στο {0}. Δοκίμασε ξανά ή στείλε την αναφορά χωρίς μεταφόρτωση.</TellTheModder_UploadFailed>
+  <TellTheModder_UploadTexts>Το {0} δέχεται μόνο κείμενα, όπως το αρχείο καταγραφής και τη λίστα των mod. Η εικόνα και η αποθήκευση παραλείπονται.</TellTheModder_UploadTexts>
+  <TellTheModder_GitHubLinked>Άνοιξε μια σελίδα του GitHub και η αναφορά σου έχει ήδη σύνδεσμο προς τα αρχεία.\n\nΠάτησε «Create» στη σελίδα.\n\nΧρειάζεται λογαριασμός GitHub και όλοι μπορούν να δουν την αναφορά.</TellTheModder_GitHubLinked>
+  <TellTheModder_DiscussionLinked>Άνοιξε η σελίδα του mod στο Steam και το κείμενο της αναφοράς σου αντιγράφηκε. Έχει σύνδεσμο προς τα αρχεία.\n\n1. Ξεκίνα μια νέα συζήτηση.\n2. Κάνε κλικ στο πεδίο κειμένου και πάτησε Ctrl+V.\n\nΌλοι μπορούν να δουν την αναφορά.</TellTheModder_DiscussionLinked>
+  <TellTheModder_GitHubUnsure>Αυτός ο σύνδεσμος προς το GitHub βρέθηκε αυτόματα. Η σελίδα ίσως δεν ανήκει στον δημιουργό αυτού του mod.</TellTheModder_GitHubUnsure>
+  <TellTheModder_GitHubAbandoned>Αυτή η σελίδα του GitHub φαίνεται εγκαταλειμμένη.</TellTheModder_GitHubAbandoned>
+  <TellTheModder_GitHubClosed>Αυτή η σελίδα του GitHub δεν δέχεται αναφορές.</TellTheModder_GitHubClosed>
+  <TellTheModder_GitHubState>Τελευταία αλλαγή: {0}. Ανοιχτά issues και pull requests: {1}.</TellTheModder_GitHubState>
+  <TellTheModder_Page>Αναφορά στο {0}</TellTheModder_Page>
+  <TellTheModder_PageSteps>Άνοιξε η σελίδα {0} και το κείμενο της αναφοράς σου αντιγράφηκε. Κάνε κλικ στο πεδίο κειμένου της σελίδας και πάτησε Ctrl+V.\n\nΌλοι μπορούν να δουν την αναφορά.</TellTheModder_PageSteps>
+</LanguageData>

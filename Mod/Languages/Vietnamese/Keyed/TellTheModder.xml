@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TellTheModder_Title>Báo cáo sự cố</TellTheModder_Title>
+  <TellTheModder_What>Đã xảy ra chuyện gì?</TellTheModder_What>
+  <TellTheModder_Contact>E-mail hoặc Discord (không bắt buộc)</TellTheModder_Contact>
+  <TellTheModder_Steam>Đính kèm hồ sơ Steam của tôi ({0})</TellTheModder_Steam>
+  <TellTheModder_Picture>Đính kèm ảnh chụp màn hình</TellTheModder_Picture>
+  <TellTheModder_Save>Đính kèm bản lưu mới nhất ({0})</TellTheModder_Save>
+  <TellTheModder_Content>Báo cáo gồm nhật ký trò chơi, danh sách mod, cài đặt của mod này và dữ liệu về các đối tượng đang chọn. Tên tài khoản và tên máy tính của bạn được xóa khỏi nhật ký. Không có gì được gửi cho đến khi bạn nhấn nút.</TellTheModder_Content>
+  <TellTheModder_Send>Gửi báo cáo</TellTheModder_Send>
+  <TellTheModder_Working>Vui lòng chờ...</TellTheModder_Working>
+  <TellTheModder_GitHub>Báo cáo trên GitHub</TellTheModder_GitHub>
+  <TellTheModder_Files>Hiện tệp báo cáo</TellTheModder_Files>
+  <TellTheModder_Sent>Cảm ơn bạn! Đã gửi báo cáo {0}.</TellTheModder_Sent>
+  <TellTheModder_NoFiles>Phần mô tả đã đến nơi, nhưng các tệp đính kèm thì chưa.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>Bản lưu quá lớn nên không gửi được.</TellTheModder_SaveTooLarge>
+  <TellTheModder_Failed>Không gửi được báo cáo. Hãy kiểm tra kết nối internet rồi thử lại.</TellTheModder_Failed>
+  <TellTheModder_Limit>Hôm nay máy chủ không nhận thêm báo cáo. Hãy thử lại vào ngày mai.</TellTheModder_Limit>
+  <TellTheModder_NotCreated>Không tạo được tệp báo cáo. Hãy kiểm tra xem ổ đĩa còn chỗ trống không.</TellTheModder_NotCreated>
+  <TellTheModder_Again>Thử lại</TellTheModder_Again>
+  <TellTheModder_GitHubSteps>Một trang GitHub và một thư mục đã được mở.\n\n1. Kéo tệp {0} từ thư mục vào trang.\n2. Nhấn "Create" trên trang.\n\nBạn cần tài khoản GitHub, và mọi người đều xem được báo cáo.</TellTheModder_GitHubSteps>
+  <TellTheModder_FileSaved>Tệp báo cáo nằm ở đây:\n{0}</TellTheModder_FileSaved>
+  <TellTheModder_SentHint>Nếu tác giả mod trả lời, bạn sẽ thấy trong menu chính của trò chơi.</TellTheModder_SentHint>
+  <TellTheModder_Checking>Đang kiểm tra kết nối...</TellTheModder_Checking>
+  <TellTheModder_Unavailable>Hiện không gửi trực tiếp được</TellTheModder_Unavailable>
+  <TellTheModder_Discussions>Báo cáo trên Steam</TellTheModder_Discussions>
+  <TellTheModder_DiscussionSteps>Trang Steam của mod đã mở và nội dung báo cáo của bạn đã được sao chép.\n\n1. Tạo một thảo luận mới.\n2. Nhấp vào ô văn bản rồi nhấn Ctrl+V.\n\nMọi người đều xem được báo cáo. Steam không nhận tệp.</TellTheModder_DiscussionSteps>
+  <TellTheModder_Reply>Báo cáo {0} của bạn</TellTheModder_Reply>
+  <TellTheModder_State_accepted>Sự cố đã được xác nhận.</TellTheModder_State_accepted>
+  <TellTheModder_State_question>Tác giả mod cần câu trả lời của bạn.</TellTheModder_State_question>
+  <TellTheModder_State_fixed>Sự cố đã được sửa.</TellTheModder_State_fixed>
+  <TellTheModder_State_fixedIn>Sự cố đã được sửa trong phiên bản {0} của mod.</TellTheModder_State_fixedIn>
+  <TellTheModder_State_declined>Tác giả mod quyết định không thay đổi gì ở đây.</TellTheModder_State_declined>
+  <TellTheModder_State_duplicate>Sự cố này đã được báo cáo trước đó.</TellTheModder_State_duplicate>
+  <TellTheModder_Answer>Câu trả lời của bạn (không bắt buộc)</TellTheModder_Answer>
+  <TellTheModder_SendAnswer>Gửi câu trả lời</TellTheModder_SendAnswer>
+  <TellTheModder_AnswerSent>Cảm ơn bạn! Đã gửi câu trả lời.</TellTheModder_AnswerSent>
+  <TellTheModder_AnswerFailed>Không gửi được câu trả lời. Vui lòng thử lại sau.</TellTheModder_AnswerFailed>
+  <TellTheModder_SentTo>Báo cáo được gửi đến máy chủ {1} do tác giả của {0} chọn.</TellTheModder_SentTo>
+  <TellTheModder_Choose>Mod nào gặp sự cố?</TellTheModder_Choose>
+  <TellTheModder_Errors>Lỗi trong nhật ký: {0}</TellTheModder_Errors>
+  <TellTheModder_NoMods>Không có mod nào của bạn nhận báo cáo theo cách này.</TellTheModder_NoMods>
+  <TellTheModder_Upload>Tải tệp lên. Ai có liên kết đều mở được</TellTheModder_Upload>
+  <TellTheModder_UploadWait>Trình duyệt đã mở. Hãy cho phép truy cập {0} ở đó. Tell the Modder chỉ thấy các tệp do chính nó tạo ra.</TellTheModder_UploadWait>
+  <TellTheModder_UploadCode>Trình duyệt đã mở. Nhập mã {1} trên {0}, mã đã được sao chép sẵn. GitHub cấp quyền truy cập mọi gist của bạn, nhưng Tell the Modder chỉ thêm một gist mới.</TellTheModder_UploadCode>
+  <TellTheModder_UploadDone>Xong. Bạn có thể đóng trang này và quay lại trò chơi.</TellTheModder_UploadDone>
+  <TellTheModder_UploadFailed>Không tải được tệp lên {0}. Hãy thử lại hoặc gửi báo cáo mà không tải tệp lên.</TellTheModder_UploadFailed>
+  <TellTheModder_UploadTexts>{0} chỉ nhận văn bản, chẳng hạn nhật ký và danh sách mod. Ảnh và bản lưu sẽ bị bỏ qua.</TellTheModder_UploadTexts>
+  <TellTheModder_GitHubLinked>Một trang GitHub đã mở, và báo cáo của bạn đã có liên kết đến các tệp.\n\nNhấn "Create" trên trang.\n\nBạn cần tài khoản GitHub, và mọi người đều xem được báo cáo.</TellTheModder_GitHubLinked>
+  <TellTheModder_DiscussionLinked>Trang Steam của mod đã mở và nội dung báo cáo của bạn đã được sao chép. Trong đó có liên kết đến các tệp.\n\n1. Tạo một thảo luận mới.\n2. Nhấp vào ô văn bản rồi nhấn Ctrl+V.\n\nMọi người đều xem được báo cáo.</TellTheModder_DiscussionLinked>
+  <TellTheModder_GitHubUnsure>Liên kết GitHub này được tìm thấy tự động. Trang này có thể không thuộc về tác giả của mod.</TellTheModder_GitHubUnsure>
+  <TellTheModder_GitHubAbandoned>Trang GitHub này có vẻ đã bị bỏ hoang.</TellTheModder_GitHubAbandoned>
+  <TellTheModder_GitHubClosed>Trang GitHub này không nhận báo cáo.</TellTheModder_GitHubClosed>
+  <TellTheModder_GitHubState>Thay đổi gần nhất: {0}. Issue và pull request đang mở: {1}.</TellTheModder_GitHubState>
+  <TellTheModder_Page>Báo cáo trên {0}</TellTheModder_Page>
+  <TellTheModder_PageSteps>Trang {0} đã mở và nội dung báo cáo của bạn đã được sao chép. Nhấp vào ô văn bản trên trang rồi nhấn Ctrl+V.\n\nMọi người đều xem được báo cáo.</TellTheModder_PageSteps>
+</LanguageData>

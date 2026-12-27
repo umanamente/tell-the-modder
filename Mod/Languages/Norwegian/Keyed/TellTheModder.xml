@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TellTheModder_Title>Meld fra om et problem</TellTheModder_Title>
+  <TellTheModder_What>Hva gikk galt?</TellTheModder_What>
+  <TellTheModder_Contact>E-post eller Discord (valgfritt)</TellTheModder_Contact>
+  <TellTheModder_Steam>Legg ved Steam-profilen min ({0})</TellTheModder_Steam>
+  <TellTheModder_Picture>Legg ved et skjermbilde</TellTheModder_Picture>
+  <TellTheModder_Save>Legg ved det siste lagrede spillet ({0})</TellTheModder_Save>
+  <TellTheModder_Content>Rapporten inneholder spilloggen, listen over modder, innstillingene for denne modden og data om de valgte objektene. Navnene på kontoen og datamaskinen din fjernes fra loggen. Ingenting sendes før du trykker på en knapp.</TellTheModder_Content>
+  <TellTheModder_Send>Send rapport</TellTheModder_Send>
+  <TellTheModder_Working>Vent litt...</TellTheModder_Working>
+  <TellTheModder_GitHub>Meld fra på GitHub</TellTheModder_GitHub>
+  <TellTheModder_Files>Vis rapportfilen</TellTheModder_Files>
+  <TellTheModder_Sent>Takk! Rapport {0} er sendt.</TellTheModder_Sent>
+  <TellTheModder_NoFiles>Beskrivelsen kom fram, men de vedlagte filene gjorde ikke det.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>Det lagrede spillet var for stort til å sendes.</TellTheModder_SaveTooLarge>
+  <TellTheModder_Failed>Rapporten kunne ikke sendes. Sjekk internettforbindelsen og prøv igjen.</TellTheModder_Failed>
+  <TellTheModder_Limit>Serveren tar ikke imot flere rapporter i dag. Prøv igjen i morgen.</TellTheModder_Limit>
+  <TellTheModder_NotCreated>Rapportfilen kunne ikke opprettes. Sjekk at det er ledig plass på disken.</TellTheModder_NotCreated>
+  <TellTheModder_Again>Prøv igjen</TellTheModder_Again>
+  <TellTheModder_GitHubSteps>En GitHub-side og en mappe er åpnet.\n\n1. Dra filen {0} fra mappen til siden.\n2. Trykk på «Create» på siden.\n\nDette krever en GitHub-konto, og alle kan se rapporten.</TellTheModder_GitHubSteps>
+  <TellTheModder_FileSaved>Rapportfilen ligger her:\n{0}</TellTheModder_FileSaved>
+  <TellTheModder_SentHint>Hvis utvikleren svarer, ser du det i hovedmenyen i spillet.</TellTheModder_SentHint>
+  <TellTheModder_Checking>Sjekker forbindelsen...</TellTheModder_Checking>
+  <TellTheModder_Unavailable>Direkte sending virker ikke nå</TellTheModder_Unavailable>
+  <TellTheModder_Discussions>Meld fra på Steam</TellTheModder_Discussions>
+  <TellTheModder_DiscussionSteps>Steam-siden til modden er åpnet, og teksten i rapporten din er kopiert.\n\n1. Start en ny diskusjon.\n2. Klikk i tekstfeltet og trykk Ctrl+V.\n\nAlle kan se rapporten. Steam tar ikke imot filer.</TellTheModder_DiscussionSteps>
+  <TellTheModder_Reply>Din rapport {0}</TellTheModder_Reply>
+  <TellTheModder_State_accepted>Problemet er bekreftet.</TellTheModder_State_accepted>
+  <TellTheModder_State_question>Utvikleren trenger svaret ditt.</TellTheModder_State_question>
+  <TellTheModder_State_fixed>Problemet er løst.</TellTheModder_State_fixed>
+  <TellTheModder_State_fixedIn>Problemet er løst i versjon {0} av modden.</TellTheModder_State_fixedIn>
+  <TellTheModder_State_declined>Utvikleren har bestemt seg for ikke å endre noe her.</TellTheModder_State_declined>
+  <TellTheModder_State_duplicate>Dette problemet er allerede meldt.</TellTheModder_State_duplicate>
+  <TellTheModder_Answer>Svaret ditt (valgfritt)</TellTheModder_Answer>
+  <TellTheModder_SendAnswer>Send svar</TellTheModder_SendAnswer>
+  <TellTheModder_AnswerSent>Takk! Svaret ditt er sendt.</TellTheModder_AnswerSent>
+  <TellTheModder_AnswerFailed>Svaret kunne ikke sendes. Prøv igjen senere.</TellTheModder_AnswerFailed>
+  <TellTheModder_SentTo>Rapporten går til serveren {1}, valgt av utvikleren av {0}.</TellTheModder_SentTo>
+  <TellTheModder_Choose>Hvilken mod har problemet?</TellTheModder_Choose>
+  <TellTheModder_Errors>Feil i loggen: {0}</TellTheModder_Errors>
+  <TellTheModder_NoMods>Ingen av moddene dine tar imot rapporter på denne måten.</TellTheModder_NoMods>
+  <TellTheModder_Upload>Last opp filene. Alle med lenken kan åpne dem</TellTheModder_Upload>
+  <TellTheModder_UploadWait>Nettleseren er åpnet. Gi tilgang til {0} der. Tell the Modder ser bare filene den selv oppretter.</TellTheModder_UploadWait>
+  <TellTheModder_UploadCode>Nettleseren er åpnet. Skriv inn koden {1} på {0}, den er allerede kopiert. GitHub gir tilgang til alle gistene dine, men Tell the Modder legger bare til en ny.</TellTheModder_UploadCode>
+  <TellTheModder_UploadDone>Ferdig. Du kan lukke denne siden og gå tilbake til spillet.</TellTheModder_UploadDone>
+  <TellTheModder_UploadFailed>Filene kunne ikke lastes opp til {0}. Prøv igjen, eller send rapporten uten opplasting.</TellTheModder_UploadFailed>
+  <TellTheModder_UploadTexts>{0} tar bare imot tekster, for eksempel loggen og listen over modder. Bildet og det lagrede spillet utelates.</TellTheModder_UploadTexts>
+  <TellTheModder_GitHubLinked>En GitHub-side er åpnet, og rapporten din har allerede en lenke til filene.\n\nTrykk på «Create» på siden.\n\nDette krever en GitHub-konto, og alle kan se rapporten.</TellTheModder_GitHubLinked>
+  <TellTheModder_DiscussionLinked>Steam-siden til modden er åpnet, og teksten i rapporten din er kopiert. Den har en lenke til filene.\n\n1. Start en ny diskusjon.\n2. Klikk i tekstfeltet og trykk Ctrl+V.\n\nAlle kan se rapporten.</TellTheModder_DiscussionLinked>
+  <TellTheModder_GitHubUnsure>Denne lenken til GitHub ble funnet automatisk. Siden tilhører kanskje ikke utvikleren av denne modden.</TellTheModder_GitHubUnsure>
+  <TellTheModder_GitHubAbandoned>Denne GitHub-siden ser forlatt ut.</TellTheModder_GitHubAbandoned>
+  <TellTheModder_GitHubClosed>Denne GitHub-siden tar ikke imot rapporter.</TellTheModder_GitHubClosed>
+  <TellTheModder_GitHubState>Siste endring: {0}. Åpne issues og pull requests: {1}.</TellTheModder_GitHubState>
+  <TellTheModder_Page>Meld fra på {0}</TellTheModder_Page>
+  <TellTheModder_PageSteps>Siden {0} er åpnet, og teksten i rapporten din er kopiert. Klikk i tekstfeltet på siden og trykk Ctrl+V.\n\nAlle kan se rapporten.</TellTheModder_PageSteps>
+</LanguageData>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TellTheModder_Title>Sorun bildir</TellTheModder_Title>
+  <TellTheModder_What>Ne ters gitti?</TellTheModder_What>
+  <TellTheModder_Contact>E-posta veya Discord (isteğe bağlı)</TellTheModder_Contact>
+  <TellTheModder_Steam>Steam profilimi ekle ({0})</TellTheModder_Steam>
+  <TellTheModder_Picture>Ekran görüntüsü ekle</TellTheModder_Picture>
+  <TellTheModder_Save>Son kayıtlı oyunu ekle ({0})</TellTheModder_Save>
+  <TellTheModder_Content>Raporda oyun günlüğü, mod listesi, bu modun ayarları ve seçili nesnelerin verileri bulunur. Hesabının ve bilgisayarının adı günlükten silinir. Sen bir düğmeye basmadan hiçbir şey gönderilmez.</TellTheModder_Content>
+  <TellTheModder_Send>Raporu gönder</TellTheModder_Send>
+  <TellTheModder_Working>Lütfen bekle...</TellTheModder_Working>
+  <TellTheModder_GitHub>GitHub'da bildir</TellTheModder_GitHub>
+  <TellTheModder_Files>Rapor dosyasını göster</TellTheModder_Files>
+  <TellTheModder_Sent>Teşekkürler! {0} numaralı rapor gönderildi.</TellTheModder_Sent>
+  <TellTheModder_NoFiles>Açıklama ulaştı, ancak ekli dosyalar ulaşmadı.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>Kayıtlı oyun gönderilemeyecek kadar büyüktü.</TellTheModder_SaveTooLarge>
+  <TellTheModder_Failed>Rapor gönderilemedi. İnternet bağlantını kontrol edip tekrar dene.</TellTheModder_Failed>
+  <TellTheModder_Limit>Sunucu bugün başka rapor kabul etmiyor. Yarın tekrar dene.</TellTheModder_Limit>
+  <TellTheModder_NotCreated>Rapor dosyası oluşturulamadı. Diskte boş yer olup olmadığını kontrol et.</TellTheModder_NotCreated>
+  <TellTheModder_Again>Tekrar dene</TellTheModder_Again>
+  <TellTheModder_GitHubSteps>Bir GitHub sayfası ve bir klasör açıldı.\n\n1. {0} dosyasını klasörden sayfaya sürükle.\n2. Sayfada "Create" düğmesine bas.\n\nBunun için GitHub hesabı gerekir ve raporu herkes görebilir.</TellTheModder_GitHubSteps>
+  <TellTheModder_FileSaved>Rapor dosyası burada:\n{0}</TellTheModder_FileSaved>
+  <TellTheModder_SentHint>Modun yapımcısı yanıt verirse bunu oyunun ana menüsünde görürsün.</TellTheModder_SentHint>
+  <TellTheModder_Checking>Bağlantı kontrol ediliyor...</TellTheModder_Checking>
+  <TellTheModder_Unavailable>Doğrudan gönderim şu anda çalışmıyor</TellTheModder_Unavailable>
+  <TellTheModder_Discussions>Steam'de bildir</TellTheModder_Discussions>
+  <TellTheModder_DiscussionSteps>Modun Steam sayfası açıldı ve raporunun metni kopyalandı.\n\n1. Yeni bir tartışma başlat.\n2. Metin alanına tıkla ve Ctrl+V tuşlarına bas.\n\nRaporu herkes görebilir. Steam dosya kabul etmez.</TellTheModder_DiscussionSteps>
+  <TellTheModder_Reply>{0} numaralı raporun</TellTheModder_Reply>
+  <TellTheModder_State_accepted>Sorun doğrulandı.</TellTheModder_State_accepted>
+  <TellTheModder_State_question>Modun yapımcısı yanıtını bekliyor.</TellTheModder_State_question>
+  <TellTheModder_State_fixed>Sorun düzeltildi.</TellTheModder_State_fixed>
+  <TellTheModder_State_fixedIn>Sorun, modun {0} sürümünde düzeltildi.</TellTheModder_State_fixedIn>
+  <TellTheModder_State_declined>Modun yapımcısı burada bir şey değiştirmemeye karar verdi.</TellTheModder_State_declined>
+  <TellTheModder_State_duplicate>Bu sorun daha önce bildirilmiş.</TellTheModder_State_duplicate>
+  <TellTheModder_Answer>Yanıtın (isteğe bağlı)</TellTheModder_Answer>
+  <TellTheModder_SendAnswer>Yanıtı gönder</TellTheModder_SendAnswer>
+  <TellTheModder_AnswerSent>Teşekkürler! Yanıtın gönderildi.</TellTheModder_AnswerSent>
+  <TellTheModder_AnswerFailed>Yanıt gönderilemedi. Lütfen daha sonra tekrar dene.</TellTheModder_AnswerFailed>
+  <TellTheModder_SentTo>Rapor, {0} modunun yapımcısının seçtiği {1} sunucusuna gider.</TellTheModder_SentTo>
+  <TellTheModder_Choose>Sorun hangi modda?</TellTheModder_Choose>
+  <TellTheModder_Errors>Günlükteki hatalar: {0}</TellTheModder_Errors>
+  <TellTheModder_NoMods>Modlarından hiçbiri bu yolla rapor kabul etmiyor.</TellTheModder_NoMods>
+  <TellTheModder_Upload>Dosyaları yükle. Bağlantıya sahip herkes açabilir</TellTheModder_Upload>
+  <TellTheModder_UploadWait>Tarayıcın açıldı. Orada {0} erişimine izin ver. Tell the Modder yalnızca kendi oluşturduğu dosyaları görür.</TellTheModder_UploadWait>
+  <TellTheModder_UploadCode>Tarayıcın açıldı. {0} sayfasına {1} kodunu gir, kod zaten kopyalandı. GitHub tüm gist'lerine erişim verir, ancak Tell the Modder yalnızca yeni bir tane ekler.</TellTheModder_UploadCode>
+  <TellTheModder_UploadDone>Tamam. Bu sayfayı kapatıp oyuna dönebilirsin.</TellTheModder_UploadDone>
+  <TellTheModder_UploadFailed>Dosyalar {0} hizmetine yüklenemedi. Tekrar dene veya raporu dosya yüklemeden gönder.</TellTheModder_UploadFailed>
+  <TellTheModder_UploadTexts>{0} yalnızca günlük ve mod listesi gibi metinleri kabul eder. Görüntü ve kayıtlı oyun eklenmez.</TellTheModder_UploadTexts>
+  <TellTheModder_GitHubLinked>Bir GitHub sayfası açıldı ve raporunda dosyaların bağlantısı zaten var.\n\nSayfada "Create" düğmesine bas.\n\nBunun için GitHub hesabı gerekir ve raporu herkes görebilir.</TellTheModder_GitHubLinked>
+  <TellTheModder_DiscussionLinked>Modun Steam sayfası açıldı ve raporunun metni kopyalandı. Metinde dosyaların bağlantısı var.\n\n1. Yeni bir tartışma başlat.\n2. Metin alanına tıkla ve Ctrl+V tuşlarına bas.\n\nRaporu herkes görebilir.</TellTheModder_DiscussionLinked>
+  <TellTheModder_GitHubUnsure>Bu GitHub bağlantısı otomatik olarak bulundu. Sayfa bu modun yapımcısına ait olmayabilir.</TellTheModder_GitHubUnsure>
+  <TellTheModder_GitHubAbandoned>Bu GitHub sayfası terk edilmiş görünüyor.</TellTheModder_GitHubAbandoned>
+  <TellTheModder_GitHubClosed>Bu GitHub sayfası rapor kabul etmiyor.</TellTheModder_GitHubClosed>
+  <TellTheModder_GitHubState>Son değişiklik: {0}. Açık issue ve pull request sayısı: {1}.</TellTheModder_GitHubState>
+  <TellTheModder_Page>Bildir: {0}</TellTheModder_Page>
+  <TellTheModder_PageSteps>{0} sayfası açıldı ve raporunun metni kopyalandı. Sayfadaki metin alanına tıkla ve Ctrl+V tuşlarına bas.\n\nRaporu herkes görebilir.</TellTheModder_PageSteps>
+</LanguageData>

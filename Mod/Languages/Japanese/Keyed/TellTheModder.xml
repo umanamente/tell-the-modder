@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TellTheModder_Title>問題を報告</TellTheModder_Title>
+  <TellTheModder_What>何が起きましたか？</TellTheModder_What>
+  <TellTheModder_Contact>メールまたはDiscord（任意）</TellTheModder_Contact>
+  <TellTheModder_Steam>Steamプロフィールを添付（{0}）</TellTheModder_Steam>
+  <TellTheModder_Picture>スクリーンショットを添付</TellTheModder_Picture>
+  <TellTheModder_Save>最新のセーブデータを添付（{0}）</TellTheModder_Save>
+  <TellTheModder_Content>報告には、ゲームのログ、Modリスト、このModの設定、選択中のオブジェクトの情報が含まれます。アカウント名とコンピューター名はログから削除されます。ボタンを押すまで何も送信されません。</TellTheModder_Content>
+  <TellTheModder_Send>報告を送信</TellTheModder_Send>
+  <TellTheModder_Working>お待ちください...</TellTheModder_Working>
+  <TellTheModder_GitHub>GitHubで報告</TellTheModder_GitHub>
+  <TellTheModder_Files>報告ファイルを表示</TellTheModder_Files>
+  <TellTheModder_Sent>ありがとうございます！報告{0}を送信しました。</TellTheModder_Sent>
+  <TellTheModder_NoFiles>説明文は届きましたが、添付ファイルは届きませんでした。</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>セーブデータが大きすぎて送信できませんでした。</TellTheModder_SaveTooLarge>
+  <TellTheModder_Failed>報告を送信できませんでした。インターネット接続を確認して、もう一度お試しください。</TellTheModder_Failed>
+  <TellTheModder_Limit>サーバーは本日これ以上報告を受け付けません。明日もう一度お試しください。</TellTheModder_Limit>
+  <TellTheModder_NotCreated>報告ファイルを作成できませんでした。ディスクに空き容量があるか確認してください。</TellTheModder_NotCreated>
+  <TellTheModder_Again>再試行</TellTheModder_Again>
+  <TellTheModder_GitHubSteps>GitHubのページとフォルダーを開きました。\n\n1. ファイル {0} をフォルダーからページにドラッグします。\n2. ページで「Create」を押します。\n\nGitHubアカウントが必要です。報告は誰でも見ることができます。</TellTheModder_GitHubSteps>
+  <TellTheModder_FileSaved>報告ファイルの場所：\n{0}</TellTheModder_FileSaved>
+  <TellTheModder_SentHint>Modの作者が返信すると、ゲームのメインメニューに表示されます。</TellTheModder_SentHint>
+  <TellTheModder_Checking>接続を確認中...</TellTheModder_Checking>
+  <TellTheModder_Unavailable>現在、直接送信できません</TellTheModder_Unavailable>
+  <TellTheModder_Discussions>Steamで報告</TellTheModder_Discussions>
+  <TellTheModder_DiscussionSteps>ModのSteamページを開き、報告の文章をコピーしました。\n\n1. 新しいスレッドを作成します。\n2. 入力欄をクリックして Ctrl+V を押します。\n\n報告は誰でも見ることができます。Steamにはファイルを添付できません。</TellTheModder_DiscussionSteps>
+  <TellTheModder_Reply>あなたの報告 {0}</TellTheModder_Reply>
+  <TellTheModder_State_accepted>問題が確認されました。</TellTheModder_State_accepted>
+  <TellTheModder_State_question>Modの作者があなたの回答を必要としています。</TellTheModder_State_question>
+  <TellTheModder_State_fixed>問題は修正されました。</TellTheModder_State_fixed>
+  <TellTheModder_State_fixedIn>問題はModのバージョン {0} で修正されました。</TellTheModder_State_fixedIn>
+  <TellTheModder_State_declined>Modの作者は、ここを変更しないことにしました。</TellTheModder_State_declined>
+  <TellTheModder_State_duplicate>この問題はすでに報告されています。</TellTheModder_State_duplicate>
+  <TellTheModder_Answer>あなたの返信（任意）</TellTheModder_Answer>
+  <TellTheModder_SendAnswer>返信を送信</TellTheModder_SendAnswer>
+  <TellTheModder_AnswerSent>ありがとうございます！返信を送信しました。</TellTheModder_AnswerSent>
+  <TellTheModder_AnswerFailed>返信を送信できませんでした。後でもう一度お試しください。</TellTheModder_AnswerFailed>
+  <TellTheModder_SentTo>報告は、{0} の作者が選んだサーバー {1} に送られます。</TellTheModder_SentTo>
+  <TellTheModder_Choose>どのModの問題ですか？</TellTheModder_Choose>
+  <TellTheModder_Errors>ログ内のエラー：{0}</TellTheModder_Errors>
+  <TellTheModder_NoMods>この方法で報告を受け付けるModはありません。</TellTheModder_NoMods>
+  <TellTheModder_Upload>ファイルをアップロード（リンクを知っている人は誰でも開けます）</TellTheModder_Upload>
+  <TellTheModder_UploadWait>ブラウザーを開きました。そこで {0} へのアクセスを許可してください。Tell the Modderが見られるのは、自分で作成したファイルだけです。</TellTheModder_UploadWait>
+  <TellTheModder_UploadCode>ブラウザーを開きました。{0} でコード {1} を入力してください。コードはコピー済みです。GitHubはすべてのGistへのアクセスを許可しますが、Tell the Modderは新しいGistを追加するだけです。</TellTheModder_UploadCode>
+  <TellTheModder_UploadDone>完了しました。このページを閉じてゲームに戻ってください。</TellTheModder_UploadDone>
+  <TellTheModder_UploadFailed>{0} にファイルをアップロードできませんでした。もう一度試すか、アップロードせずに報告を送信してください。</TellTheModder_UploadFailed>
+  <TellTheModder_UploadTexts>{0} はログやModリストなどのテキストだけを受け付けます。画像とセーブデータは含まれません。</TellTheModder_UploadTexts>
+  <TellTheModder_GitHubLinked>GitHubのページを開きました。報告にはファイルへのリンクがすでに入っています。\n\nページで「Create」を押してください。\n\nGitHubアカウントが必要です。報告は誰でも見ることができます。</TellTheModder_GitHubLinked>
+  <TellTheModder_DiscussionLinked>ModのSteamページを開き、報告の文章をコピーしました。ファイルへのリンクも入っています。\n\n1. 新しいスレッドを作成します。\n2. 入力欄をクリックして Ctrl+V を押します。\n\n報告は誰でも見ることができます。</TellTheModder_DiscussionLinked>
+  <TellTheModder_GitHubUnsure>このGitHubへのリンクは自動で見つけたものです。このModの作者のページではない可能性があります。</TellTheModder_GitHubUnsure>
+  <TellTheModder_GitHubAbandoned>このGitHubページは放置されているようです。</TellTheModder_GitHubAbandoned>
+  <TellTheModder_GitHubClosed>このGitHubページは報告を受け付けていません。</TellTheModder_GitHubClosed>
+  <TellTheModder_GitHubState>最終更新：{0}。未解決のIssueとプルリクエスト：{1}。</TellTheModder_GitHubState>
+  <TellTheModder_Page>{0} で報告</TellTheModder_Page>
+  <TellTheModder_PageSteps>ページ {0} を開き、報告の文章をコピーしました。ページの入力欄をクリックして Ctrl+V を押してください。\n\n報告は誰でも見ることができます。</TellTheModder_PageSteps>
+</LanguageData>

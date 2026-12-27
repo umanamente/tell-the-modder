@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TellTheModder_Title>Rapportera ett problem</TellTheModder_Title>
+  <TellTheModder_What>Vad gick fel?</TellTheModder_What>
+  <TellTheModder_Contact>E-post eller Discord (valfritt)</TellTheModder_Contact>
+  <TellTheModder_Steam>Bifoga min Steam-profil ({0})</TellTheModder_Steam>
+  <TellTheModder_Picture>Bifoga en skärmbild</TellTheModder_Picture>
+  <TellTheModder_Save>Bifoga det senaste sparade spelet ({0})</TellTheModder_Save>
+  <TellTheModder_Content>Rapporten innehåller spelets logg, listan över moddar, den här moddens inställningar och data om de valda objekten. Namnen på ditt konto och din dator tas bort ur loggen. Inget skickas förrän du trycker på en knapp.</TellTheModder_Content>
+  <TellTheModder_Send>Skicka rapport</TellTheModder_Send>
+  <TellTheModder_Working>Vänta...</TellTheModder_Working>
+  <TellTheModder_GitHub>Rapportera på GitHub</TellTheModder_GitHub>
+  <TellTheModder_Files>Visa rapportfilen</TellTheModder_Files>
+  <TellTheModder_Sent>Tack! Rapport {0} har skickats.</TellTheModder_Sent>
+  <TellTheModder_NoFiles>Beskrivningen kom fram, men inte de bifogade filerna.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>Det sparade spelet var för stort för att skickas.</TellTheModder_SaveTooLarge>
+  <TellTheModder_Failed>Rapporten kunde inte skickas. Kontrollera internetanslutningen och försök igen.</TellTheModder_Failed>
+  <TellTheModder_Limit>Servern tar inte emot fler rapporter i dag. Försök igen i morgon.</TellTheModder_Limit>
+  <TellTheModder_NotCreated>Rapportfilen kunde inte skapas. Kontrollera att det finns ledigt utrymme på disken.</TellTheModder_NotCreated>
+  <TellTheModder_Again>Försök igen</TellTheModder_Again>
+  <TellTheModder_GitHubSteps>En GitHub-sida och en mapp har öppnats.\n\n1. Dra filen {0} från mappen till sidan.\n2. Tryck på "Create" på sidan.\n\nDet kräver ett GitHub-konto, och alla kan se rapporten.</TellTheModder_GitHubSteps>
+  <TellTheModder_FileSaved>Rapportfilen finns här:\n{0}</TellTheModder_FileSaved>
+  <TellTheModder_SentHint>Om utvecklaren svarar ser du det i spelets huvudmeny.</TellTheModder_SentHint>
+  <TellTheModder_Checking>Kontrollerar anslutningen...</TellTheModder_Checking>
+  <TellTheModder_Unavailable>Det går inte att skicka direkt just nu</TellTheModder_Unavailable>
+  <TellTheModder_Discussions>Rapportera på Steam</TellTheModder_Discussions>
+  <TellTheModder_DiscussionSteps>Moddens Steam-sida har öppnats och texten i din rapport har kopierats.\n\n1. Starta en ny diskussion.\n2. Klicka i textfältet och tryck på Ctrl+V.\n\nAlla kan se rapporten. Steam tar inte emot filer.</TellTheModder_DiscussionSteps>
+  <TellTheModder_Reply>Din rapport {0}</TellTheModder_Reply>
+  <TellTheModder_State_accepted>Problemet är bekräftat.</TellTheModder_State_accepted>
+  <TellTheModder_State_question>Utvecklaren behöver ditt svar.</TellTheModder_State_question>
+  <TellTheModder_State_fixed>Problemet är åtgärdat.</TellTheModder_State_fixed>
+  <TellTheModder_State_fixedIn>Problemet är åtgärdat i version {0} av modden.</TellTheModder_State_fixedIn>
+  <TellTheModder_State_declined>Utvecklaren har beslutat att inte ändra något här.</TellTheModder_State_declined>
+  <TellTheModder_State_duplicate>Problemet har redan rapporterats.</TellTheModder_State_duplicate>
+  <TellTheModder_Answer>Ditt svar (valfritt)</TellTheModder_Answer>
+  <TellTheModder_SendAnswer>Skicka svar</TellTheModder_SendAnswer>
+  <TellTheModder_AnswerSent>Tack! Ditt svar har skickats.</TellTheModder_AnswerSent>
+  <TellTheModder_AnswerFailed>Svaret kunde inte skickas. Försök igen senare.</TellTheModder_AnswerFailed>
+  <TellTheModder_SentTo>Rapporten går till servern {1}, som utvecklaren av {0} har valt.</TellTheModder_SentTo>
+  <TellTheModder_Choose>Vilken modd har problemet?</TellTheModder_Choose>
+  <TellTheModder_Errors>Fel i loggen: {0}</TellTheModder_Errors>
+  <TellTheModder_NoMods>Ingen av dina moddar tar emot rapporter på det här sättet.</TellTheModder_NoMods>
+  <TellTheModder_Upload>Ladda upp filerna. Alla med länken kan öppna dem</TellTheModder_Upload>
+  <TellTheModder_UploadWait>Webbläsaren har öppnats. Tillåt åtkomst till {0} där. Tell the Modder ser bara de filer som den själv skapar.</TellTheModder_UploadWait>
+  <TellTheModder_UploadCode>Webbläsaren har öppnats. Ange koden {1} på {0}, den är redan kopierad. GitHub ger åtkomst till alla dina gists, men Tell the Modder lägger bara till en ny.</TellTheModder_UploadCode>
+  <TellTheModder_UploadDone>Klart. Du kan stänga sidan och gå tillbaka till spelet.</TellTheModder_UploadDone>
+  <TellTheModder_UploadFailed>Filerna kunde inte laddas upp till {0}. Försök igen eller skicka rapporten utan uppladdning.</TellTheModder_UploadFailed>
+  <TellTheModder_UploadTexts>{0} tar bara emot texter, till exempel loggen och listan över moddar. Bilden och det sparade spelet utelämnas.</TellTheModder_UploadTexts>
+  <TellTheModder_GitHubLinked>En GitHub-sida har öppnats, och din rapport har redan en länk till filerna.\n\nTryck på "Create" på sidan.\n\nDet kräver ett GitHub-konto, och alla kan se rapporten.</TellTheModder_GitHubLinked>
+  <TellTheModder_DiscussionLinked>Moddens Steam-sida har öppnats och texten i din rapport har kopierats. Den har en länk till filerna.\n\n1. Starta en ny diskussion.\n2. Klicka i textfältet och tryck på Ctrl+V.\n\nAlla kan se rapporten.</TellTheModder_DiscussionLinked>
+  <TellTheModder_GitHubUnsure>Den här länken till GitHub hittades automatiskt. Sidan kanske inte tillhör moddens utvecklare.</TellTheModder_GitHubUnsure>
+  <TellTheModder_GitHubAbandoned>Den här GitHub-sidan verkar övergiven.</TellTheModder_GitHubAbandoned>
+  <TellTheModder_GitHubClosed>Den här GitHub-sidan tar inte emot rapporter.</TellTheModder_GitHubClosed>
+  <TellTheModder_GitHubState>Senaste ändring: {0}. Öppna issues och pull requests: {1}.</TellTheModder_GitHubState>
+  <TellTheModder_Page>Rapportera på {0}</TellTheModder_Page>
+  <TellTheModder_PageSteps>Sidan {0} har öppnats och texten i din rapport har kopierats. Klicka i textfältet på sidan och tryck på Ctrl+V.\n\nAlla kan se rapporten.</TellTheModder_PageSteps>
+</LanguageData>

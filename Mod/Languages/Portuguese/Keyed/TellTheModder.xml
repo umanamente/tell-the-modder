@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TellTheModder_Title>Comunicar um problema</TellTheModder_Title>
+  <TellTheModder_What>O que correu mal?</TellTheModder_What>
+  <TellTheModder_Contact>E-mail ou Discord (opcional)</TellTheModder_Contact>
+  <TellTheModder_Steam>Anexar o meu perfil do Steam ({0})</TellTheModder_Steam>
+  <TellTheModder_Picture>Anexar uma captura de ecrã</TellTheModder_Picture>
+  <TellTheModder_Save>Anexar o último jogo guardado ({0})</TellTheModder_Save>
+  <TellTheModder_Content>O relatório inclui o registo do jogo, a lista de mods, as definições deste mod e dados sobre os objetos selecionados. Os nomes da tua conta e do teu computador são removidos do registo. Nada é enviado até carregares num botão.</TellTheModder_Content>
+  <TellTheModder_Send>Enviar relatório</TellTheModder_Send>
+  <TellTheModder_Working>Aguarda...</TellTheModder_Working>
+  <TellTheModder_GitHub>Comunicar no GitHub</TellTheModder_GitHub>
+  <TellTheModder_Files>Mostrar o ficheiro do relatório</TellTheModder_Files>
+  <TellTheModder_Sent>Obrigado! O relatório {0} foi enviado.</TellTheModder_Sent>
+  <TellTheModder_NoFiles>A descrição chegou, mas os ficheiros anexados não.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>O jogo guardado era demasiado grande para enviar.</TellTheModder_SaveTooLarge>
+  <TellTheModder_Failed>Não foi possível enviar o relatório. Verifica a tua ligação à internet e tenta novamente.</TellTheModder_Failed>
+  <TellTheModder_Limit>O servidor não aceita mais relatórios hoje. Tenta novamente amanhã.</TellTheModder_Limit>
+  <TellTheModder_NotCreated>Não foi possível criar o ficheiro do relatório. Verifica se há espaço livre no disco.</TellTheModder_NotCreated>
+  <TellTheModder_Again>Tentar novamente</TellTheModder_Again>
+  <TellTheModder_GitHubSteps>Abriram-se uma página do GitHub e uma pasta.\n\n1. Arrasta o ficheiro {0} da pasta para a página.\n2. Carrega em "Create" na página.\n\nPrecisas de uma conta do GitHub, e toda a gente pode ver o relatório.</TellTheModder_GitHubSteps>
+  <TellTheModder_FileSaved>O ficheiro do relatório está aqui:\n{0}</TellTheModder_FileSaved>
+  <TellTheModder_SentHint>Se o autor do mod responder, verás a resposta no menu principal do jogo.</TellTheModder_SentHint>
+  <TellTheModder_Checking>A verificar a ligação...</TellTheModder_Checking>
+  <TellTheModder_Unavailable>O envio direto não funciona de momento</TellTheModder_Unavailable>
+  <TellTheModder_Discussions>Comunicar no Steam</TellTheModder_Discussions>
+  <TellTheModder_DiscussionSteps>A página do mod no Steam abriu-se e o texto do teu relatório foi copiado.\n\n1. Inicia uma nova discussão.\n2. Clica no campo de texto e prime Ctrl+V.\n\nToda a gente pode ver o relatório. O Steam não aceita ficheiros.</TellTheModder_DiscussionSteps>
+  <TellTheModder_Reply>O teu relatório {0}</TellTheModder_Reply>
+  <TellTheModder_State_accepted>O problema foi confirmado.</TellTheModder_State_accepted>
+  <TellTheModder_State_question>O autor do mod precisa da tua resposta.</TellTheModder_State_question>
+  <TellTheModder_State_fixed>O problema foi corrigido.</TellTheModder_State_fixed>
+  <TellTheModder_State_fixedIn>O problema foi corrigido na versão {0} do mod.</TellTheModder_State_fixedIn>
+  <TellTheModder_State_declined>O autor do mod decidiu não alterar nada aqui.</TellTheModder_State_declined>
+  <TellTheModder_State_duplicate>Este problema já tinha sido comunicado.</TellTheModder_State_duplicate>
+  <TellTheModder_Answer>A tua resposta (opcional)</TellTheModder_Answer>
+  <TellTheModder_SendAnswer>Enviar resposta</TellTheModder_SendAnswer>
+  <TellTheModder_AnswerSent>Obrigado! A tua resposta foi enviada.</TellTheModder_AnswerSent>
+  <TellTheModder_AnswerFailed>Não foi possível enviar a resposta. Tenta novamente mais tarde.</TellTheModder_AnswerFailed>
+  <TellTheModder_SentTo>O relatório vai para o servidor {1}, escolhido pelo autor de {0}.</TellTheModder_SentTo>
+  <TellTheModder_Choose>Que mod tem o problema?</TellTheModder_Choose>
+  <TellTheModder_Errors>Erros no registo: {0}</TellTheModder_Errors>
+  <TellTheModder_NoMods>Nenhum dos teus mods recebe relatórios desta forma.</TellTheModder_NoMods>
+  <TellTheModder_Upload>Carregar os ficheiros. Quem tiver a ligação pode abri-los</TellTheModder_Upload>
+  <TellTheModder_UploadWait>O teu navegador abriu-se. Permite aí o acesso ao {0}. O Tell the Modder só vê os ficheiros que ele próprio cria.</TellTheModder_UploadWait>
+  <TellTheModder_UploadCode>O teu navegador abriu-se. Introduz o código {1} em {0}, já está copiado. O GitHub dá acesso a todos os teus gists, mas o Tell the Modder só adiciona um novo.</TellTheModder_UploadCode>
+  <TellTheModder_UploadDone>Concluído. Podes fechar esta página e voltar ao jogo.</TellTheModder_UploadDone>
+  <TellTheModder_UploadFailed>Não foi possível carregar os ficheiros para {0}. Tenta novamente ou envia o relatório sem os carregar.</TellTheModder_UploadFailed>
+  <TellTheModder_UploadTexts>{0} só aceita textos, como o registo e a lista de mods. A imagem e o jogo guardado ficam de fora.</TellTheModder_UploadTexts>
+  <TellTheModder_GitHubLinked>Abriu-se uma página do GitHub, e o teu relatório já tem uma ligação para os ficheiros.\n\nCarrega em "Create" na página.\n\nPrecisas de uma conta do GitHub, e toda a gente pode ver o relatório.</TellTheModder_GitHubLinked>
+  <TellTheModder_DiscussionLinked>A página do mod no Steam abriu-se e o texto do teu relatório foi copiado. Tem uma ligação para os ficheiros.\n\n1. Inicia uma nova discussão.\n2. Clica no campo de texto e prime Ctrl+V.\n\nToda a gente pode ver o relatório.</TellTheModder_DiscussionLinked>
+  <TellTheModder_GitHubUnsure>Esta ligação para o GitHub foi encontrada automaticamente. A página pode não pertencer ao autor deste mod.</TellTheModder_GitHubUnsure>
+  <TellTheModder_GitHubAbandoned>Esta página do GitHub parece abandonada.</TellTheModder_GitHubAbandoned>
+  <TellTheModder_GitHubClosed>Esta página do GitHub não recebe relatórios.</TellTheModder_GitHubClosed>
+  <TellTheModder_GitHubState>Última alteração: {0}. Issues e pull requests abertos: {1}.</TellTheModder_GitHubState>
+  <TellTheModder_Page>Comunicar em {0}</TellTheModder_Page>
+  <TellTheModder_PageSteps>A página {0} abriu-se e o texto do teu relatório foi copiado. Clica no campo de texto da página e prime Ctrl+V.\n\nToda a gente pode ver o relatório.</TellTheModder_PageSteps>
+</LanguageData>

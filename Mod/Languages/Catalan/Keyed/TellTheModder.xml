@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TellTheModder_Title>Informa d'un problema</TellTheModder_Title>
+  <TellTheModder_What>Què ha anat malament?</TellTheModder_What>
+  <TellTheModder_Contact>Correu o Discord (opcional)</TellTheModder_Contact>
+  <TellTheModder_Steam>Adjunta el meu perfil de Steam ({0})</TellTheModder_Steam>
+  <TellTheModder_Picture>Adjunta una captura de pantalla</TellTheModder_Picture>
+  <TellTheModder_Save>Adjunta l'última partida desada ({0})</TellTheModder_Save>
+  <TellTheModder_Content>L'informe inclou el registre del joc, la llista de mods, la configuració d'aquest mod i dades dels objectes seleccionats. Els noms del teu compte i del teu ordinador s'eliminen del registre. No s'envia res fins que prems un botó.</TellTheModder_Content>
+  <TellTheModder_Send>Envia l'informe</TellTheModder_Send>
+  <TellTheModder_Working>Espera...</TellTheModder_Working>
+  <TellTheModder_GitHub>Informa a GitHub</TellTheModder_GitHub>
+  <TellTheModder_Files>Mostra el fitxer de l'informe</TellTheModder_Files>
+  <TellTheModder_Sent>Gràcies! S'ha enviat l'informe {0}.</TellTheModder_Sent>
+  <TellTheModder_NoFiles>La descripció ha arribat, però els fitxers adjunts no.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>La partida desada era massa gran per enviar-la.</TellTheModder_SaveTooLarge>
+  <TellTheModder_Failed>No s'ha pogut enviar l'informe. Comprova la connexió a internet i torna-ho a provar.</TellTheModder_Failed>
+  <TellTheModder_Limit>El servidor no accepta més informes avui. Torna-ho a provar demà.</TellTheModder_Limit>
+  <TellTheModder_NotCreated>No s'ha pogut crear el fitxer de l'informe. Comprova que hi hagi espai lliure al disc.</TellTheModder_NotCreated>
+  <TellTheModder_Again>Torna-ho a provar</TellTheModder_Again>
+  <TellTheModder_GitHubSteps>S'han obert una pàgina de GitHub i una carpeta.\n\n1. Arrossega el fitxer {0} de la carpeta a la pàgina.\n2. Prem «Create» a la pàgina.\n\nCal un compte de GitHub, i tothom pot veure l'informe.</TellTheModder_GitHubSteps>
+  <TellTheModder_FileSaved>El fitxer de l'informe és aquí:\n{0}</TellTheModder_FileSaved>
+  <TellTheModder_SentHint>Si l'autor del mod respon, ho veuràs al menú principal del joc.</TellTheModder_SentHint>
+  <TellTheModder_Checking>S'està comprovant la connexió...</TellTheModder_Checking>
+  <TellTheModder_Unavailable>L'enviament directe no funciona ara</TellTheModder_Unavailable>
+  <TellTheModder_Discussions>Informa a Steam</TellTheModder_Discussions>
+  <TellTheModder_DiscussionSteps>S'ha obert la pàgina del mod a Steam i s'ha copiat el text del teu informe.\n\n1. Inicia una discussió nova.\n2. Fes clic al camp de text i prem Ctrl+V.\n\nTothom pot veure l'informe. Steam no accepta fitxers.</TellTheModder_DiscussionSteps>
+  <TellTheModder_Reply>El teu informe {0}</TellTheModder_Reply>
+  <TellTheModder_State_accepted>S'ha confirmat el problema.</TellTheModder_State_accepted>
+  <TellTheModder_State_question>L'autor del mod necessita la teva resposta.</TellTheModder_State_question>
+  <TellTheModder_State_fixed>S'ha corregit el problema.</TellTheModder_State_fixed>
+  <TellTheModder_State_fixedIn>S'ha corregit el problema a la versió {0} del mod.</TellTheModder_State_fixedIn>
+  <TellTheModder_State_declined>L'autor del mod ha decidit no canviar res aquí.</TellTheModder_State_declined>
+  <TellTheModder_State_duplicate>Ja s'havia informat d'aquest problema.</TellTheModder_State_duplicate>
+  <TellTheModder_Answer>La teva resposta (opcional)</TellTheModder_Answer>
+  <TellTheModder_SendAnswer>Envia la resposta</TellTheModder_SendAnswer>
+  <TellTheModder_AnswerSent>Gràcies! S'ha enviat la teva resposta.</TellTheModder_AnswerSent>
+  <TellTheModder_AnswerFailed>No s'ha pogut enviar la resposta. Torna-ho a provar més tard.</TellTheModder_AnswerFailed>
+  <TellTheModder_SentTo>L'informe va al servidor {1}, triat per l'autor de {0}.</TellTheModder_SentTo>
+  <TellTheModder_Choose>Quin mod té el problema?</TellTheModder_Choose>
+  <TellTheModder_Errors>Errors al registre: {0}</TellTheModder_Errors>
+  <TellTheModder_NoMods>Cap dels teus mods rep informes d'aquesta manera.</TellTheModder_NoMods>
+  <TellTheModder_Upload>Puja els fitxers. Tothom qui tingui l'enllaç els pot obrir</TellTheModder_Upload>
+  <TellTheModder_UploadWait>S'ha obert el navegador. Permet-hi l'accés a {0}. Tell the Modder només veu els fitxers que crea ell mateix.</TellTheModder_UploadWait>
+  <TellTheModder_UploadCode>S'ha obert el navegador. Introdueix el codi {1} a {0}, ja està copiat. GitHub dona accés a tots els teus gists, però Tell the Modder només n'afegeix un de nou.</TellTheModder_UploadCode>
+  <TellTheModder_UploadDone>Fet. Pots tancar aquesta pàgina i tornar al joc.</TellTheModder_UploadDone>
+  <TellTheModder_UploadFailed>No s'han pogut pujar els fitxers a {0}. Torna-ho a provar o envia l'informe sense pujar-los.</TellTheModder_UploadFailed>
+  <TellTheModder_UploadTexts>{0} només accepta textos, com ara el registre i la llista de mods. La imatge i la partida desada no s'inclouen.</TellTheModder_UploadTexts>
+  <TellTheModder_GitHubLinked>S'ha obert una pàgina de GitHub, i el teu informe ja té un enllaç als fitxers.\n\nPrem «Create» a la pàgina.\n\nCal un compte de GitHub, i tothom pot veure l'informe.</TellTheModder_GitHubLinked>
+  <TellTheModder_DiscussionLinked>S'ha obert la pàgina del mod a Steam i s'ha copiat el text del teu informe. Conté un enllaç als fitxers.\n\n1. Inicia una discussió nova.\n2. Fes clic al camp de text i prem Ctrl+V.\n\nTothom pot veure l'informe.</TellTheModder_DiscussionLinked>
+  <TellTheModder_GitHubUnsure>Aquest enllaç a GitHub s'ha trobat automàticament. Potser la pàgina no és de l'autor d'aquest mod.</TellTheModder_GitHubUnsure>
+  <TellTheModder_GitHubAbandoned>Aquesta pàgina de GitHub sembla abandonada.</TellTheModder_GitHubAbandoned>
+  <TellTheModder_GitHubClosed>Aquesta pàgina de GitHub no accepta informes.</TellTheModder_GitHubClosed>
+  <TellTheModder_GitHubState>Últim canvi: {0}. Issues i pull requests oberts: {1}.</TellTheModder_GitHubState>
+  <TellTheModder_Page>Informa a {0}</TellTheModder_Page>
+  <TellTheModder_PageSteps>S'ha obert la pàgina {0} i s'ha copiat el text del teu informe. Fes clic al camp de text de la pàgina i prem Ctrl+V.\n\nTothom pot veure l'informe.</TellTheModder_PageSteps>
+</LanguageData>
