@@ -62,7 +62,7 @@ function mistakes(texts) {
 
 function description(language, texts) {
   const names = { ...shared, report: button(language) };
-  const values = { picture: `${site}/steam/${language}.svg`, gap: spaceless.has(language) ? '' : ' ', ...texts };
+  const values = { picture: `${site}/steam/${language}.svg`, journey: `${site}/journey/${language}.svg`, gap: spaceless.has(language) ? '' : ' ', ...texts };
   return template.replace(/\{\{([\w.]+)\}\}/g, (_, key) => values[key].replace(/\{(\w+)\}/g, (_, name) => names[name]));
 }
 
