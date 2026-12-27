@@ -32,6 +32,10 @@ public sealed class ReportTextTests
         Assert.Equal(@"C:\Users\<user>\a.txt has 3 max stacks", ReportText.Clean(@"C:\Users\max\a.txt has 3 max stacks", "max", "PC"));
 
     [Fact]
+    public void TheSteamNameIsRemoved() =>
+        Assert.Equal("Welcome <user>, GreenFrogs is another word", ReportText.Clean("Welcome greenfrog, GreenFrogs is another word", "Jane Doe", "DESKTOP-42", "GreenFrog"));
+
+    [Fact]
     public void EqualErrorsShareAFingerprint()
     {
         string other = Error.Replace("0x00012", "0x00099").Replace("4f1c", "77aa") + "\n  at Another.Mod.Postfix ()";
