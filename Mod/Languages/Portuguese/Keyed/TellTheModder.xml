@@ -10,7 +10,7 @@
   <TellTheModder_Send>Enviar relatório</TellTheModder_Send>
   <TellTheModder_Working>Aguarda...</TellTheModder_Working>
   <TellTheModder_GitHub>Comunicar no GitHub</TellTheModder_GitHub>
-  <TellTheModder_Files>Mostrar o ficheiro do relatório</TellTheModder_Files>
+  <TellTheModder_Files>Ver ficheiro do relatório</TellTheModder_Files>
   <TellTheModder_Sent>Obrigado! O relatório {0} foi enviado.</TellTheModder_Sent>
   <TellTheModder_NoFiles>A descrição chegou, mas os ficheiros anexados não.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>O jogo guardado era demasiado grande para enviar.</TellTheModder_SaveTooLarge>

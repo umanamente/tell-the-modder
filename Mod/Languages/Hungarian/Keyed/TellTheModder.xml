@@ -10,8 +10,8 @@
   <TellTheModder_Send>Jelentés küldése</TellTheModder_Send>
   <TellTheModder_Working>Kérlek, várj...</TellTheModder_Working>
   <TellTheModder_GitHub>Jelentés a GitHubon</TellTheModder_GitHub>
-  <TellTheModder_Files>A jelentés fájljának megjelenítése</TellTheModder_Files>
-  <TellTheModder_Sent>Köszönjük! A(z) {0}. jelentés elküldve.</TellTheModder_Sent>
+  <TellTheModder_Files>A jelentés fájlja</TellTheModder_Files>
+  <TellTheModder_Sent>Köszönjük! A jelentés elküldve, a száma: {0}.</TellTheModder_Sent>
   <TellTheModder_NoFiles>A leírás megérkezett, a csatolt fájlok viszont nem.</TellTheModder_NoFiles>
   <TellTheModder_SaveTooLarge>A mentés túl nagy volt a küldéshez.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>A jelentést nem sikerült elküldeni. Ellenőrizd az internetkapcsolatot, és próbáld újra.</TellTheModder_Failed>
@@ -25,7 +25,7 @@
   <TellTheModder_Unavailable>A közvetlen küldés most nem működik</TellTheModder_Unavailable>
   <TellTheModder_Discussions>Jelentés a Steamen</TellTheModder_Discussions>
   <TellTheModder_DiscussionSteps>Megnyílt a mod Steam-oldala, és a jelentés szövege a vágólapra került.\n\n1. Indíts új témát.\n2. Kattints a szövegmezőbe, és nyomd meg a Ctrl+V billentyűket.\n\nA jelentést bárki láthatja. A Steam nem fogad fájlokat.</TellTheModder_DiscussionSteps>
-  <TellTheModder_Reply>A(z) {0}. jelentésed</TellTheModder_Reply>
+  <TellTheModder_Reply>Jelentésed száma: {0}</TellTheModder_Reply>
   <TellTheModder_State_accepted>A hiba megerősítve.</TellTheModder_State_accepted>
   <TellTheModder_State_question>A mod készítője a válaszodra vár.</TellTheModder_State_question>
   <TellTheModder_State_fixed>A hiba javítva.</TellTheModder_State_fixed>
@@ -52,6 +52,6 @@
   <TellTheModder_GitHubAbandoned>Ez a GitHub-oldal elhagyatottnak tűnik.</TellTheModder_GitHubAbandoned>
   <TellTheModder_GitHubClosed>Ez a GitHub-oldal nem fogad jelentéseket.</TellTheModder_GitHubClosed>
   <TellTheModder_GitHubState>Utolsó módosítás: {0}. Nyitott issue-k és pull requestek: {1}.</TellTheModder_GitHubState>
-  <TellTheModder_Page>Jelentés itt: {0}</TellTheModder_Page>
+  <TellTheModder_Page>Jelentés ({0})</TellTheModder_Page>
   <TellTheModder_PageSteps>Megnyílt a(z) {0} oldal, és a jelentés szövege a vágólapra került. Kattints az oldalon a szövegmezőbe, és nyomd meg a Ctrl+V billentyűket.\n\nA jelentést bárki láthatja.</TellTheModder_PageSteps>
 </LanguageData>
