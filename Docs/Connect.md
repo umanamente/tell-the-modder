@@ -94,7 +94,7 @@ Use the address of a webhook of a private channel: channel settings, Integration
 
 ### The request
 
-One `POST` with `multipart/form-data`. Every status from 200 to 299 means that the report has arrived. With `413` the game sends it again without the save, and then without the file.
+One `POST` with `multipart/form-data`. Every status from 200 to 299 means that the report has arrived. With `413` the game sends it again without the file.
 
 | Field | Meaning |
 |---|---|
@@ -106,6 +106,7 @@ One `POST` with `multipart/form-data`. Every status from 200 to 299 means that t
 | `gameVersion`, `system`, `language`, `selected` | Facts about the game |
 | `firstError`, `fingerprint` | First error of your mod in the log, and a code that is equal for equal errors |
 | `summary` | Longer facts: errors, conflicts, selected things |
+| `save` | Link to a zip file with the latest save, only if the player gave it |
 | `archive` | The zip file, usually up to 10 MB |
 
 Fields can be empty, and new ones can be added.
@@ -140,6 +141,7 @@ public static class Reports
 - the first error that mentions your namespaces, and a short code that is equal for equal errors
 - the selected things with their saved state
 - other mods that change the same methods as yours
-- a zip file with the log, the mod list, the settings of your mod, a screenshot and, if the player agrees, the latest save
+- a zip file with the log, the mod list, the settings of your mod and a screenshot
+- if the player agrees, a link to the latest save in the Google Drive or Dropbox of the player. The player can delete it there, so download it soon
 
 The names of the player's account and computer are removed from all texts. In the settings of your mod only switches and numbers stay readable. Any other text is replaced with `[hidden, 24 characters]`, because it can be a key or a password. If you need such a value, return it from `Facts`, but never a secret. Keys found in the settings are also removed from the logs and the save. A save and a screenshot can still show names that the player chose. Do not publish the files.

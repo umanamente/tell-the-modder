@@ -27,19 +27,19 @@ internal sealed class Secrets
     private static readonly Regex Random = new(@"^(?=.*[A-Za-z])(?=(?:\D*\d+){2})[\w+/=.:~-]{20,}$", Options);
     // The second net, for keys that are in no settings file. "PublicKeyToken" is a part of the names of assemblies.
     private static readonly Regex Named = new(
-        @"((?<!\w)(?!PublicKeyToken)\w*(?:api[_-]?key|access[_-]?key|secret|token|passwo?r?d)[""']?\s*[:=]\s*[""']?|[?&]key=|\bBearer\s+)[^\s""'<>&,;]{8,}", AnyCase);
-    private static readonly Regex Known = new(@"\b(?:sk-[\w-]{16,}|gh[a-z]_\w{20,}|github_pat_\w{20,}|AIza[\w-]{30,}|xox[a-z]-[\w-]{10,}|eyJ[\w-]{10,}\.[\w-]{10,}\.[\w-]+)", Options);
+        @"((?<!\w)(?!PublicKeyToken)\w{0,40}(?:api[_-]?key|access[_-]?key|secret|token|passwo?r?d)[""']?\s*[:=]\s*[""']?|(?:[?&]|&amp;)key=|\bBearer\s+)[^\s""'<>&,;]{8,}", AnyCase);
+    private static readonly Regex Known = new(@"\b(?:sk-[\w-]{16,}|gh[oprsu]_\w{20,}|github_pat_\w{20,}|AIza[\w-]{30,}|xox[a-z]-[\w-]{10,}|eyJ[\w-]{10,}\.[\w-]{10,}\.[\w-]+)", Options);
 
     // A name and a password in an address, an address of a computer, an e-mail address and the number of a Steam account.
     // Four numbers with dots alone are usually a version.
     private static readonly Regex Login = new(@"(?<=://)[^\s/@""'<>]+@", Options);
     private static readonly Regex Computer = new(@"(?<=://)\d{1,3}(?:\.\d{1,3}){3}|(?<![\w.])\d{1,3}(?:\.\d{1,3}){3}(?=:\d)", Options);
-    private static readonly Regex Person = new(@"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}|(?<!\d)7656119\d{10}(?!\d)", Options);
+    private static readonly Regex Person = new(@"(?<![\w.+-])[\w.+-]{1,64}@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}|(?<!\d)7656119\d{10}(?!\d)", Options);
 
     private readonly string[] values;
 
-    // The longest first, because one secret can be a part of another.
-    private Secrets(IEnumerable<string> found) => values = [.. found.Distinct().OrderByDescending(value => value.Length)];
+    // The longest first, because one secret can be a part of another. A save has them as XML writes them.
+    private Secrets(IReadOnlyCollection<string> found) => values = [.. found.Concat(found.Select(value => new XText(value).ToString())).Distinct().OrderByDescending(value => value.Length)];
 
     /// <summary>Reads settings files of all mods, because any of them can write its key into the common log.</summary>
     internal static Secrets Read(IEnumerable<string> files)
@@ -57,7 +57,7 @@ internal sealed class Secrets
         return new Secrets(found);
     }
 
-    internal static Secrets Parse(string xml) => new(In(XDocument.Parse(xml)));
+    internal static Secrets Parse(string xml) => new([.. In(XDocument.Parse(xml))]);
 
     private static IEnumerable<string> In(XDocument settings) =>
         from text in settings.DescendantNodes().OfType<XText>()
@@ -70,12 +70,28 @@ internal sealed class Secrets
     internal string Clean(string text)
     {
         if (string.IsNullOrEmpty(text)) return "";
-        text = Named.Replace(Replace(text), "$1" + Hidden);
-        text = Computer.Replace(Login.Replace(Known.Replace(text, Hidden), Hidden + "@"), Hidden);
-        return Person.Replace(text, Hidden);
+        return Remove(text, Hidden);
     }
 
-    private string Replace(string text) => values.Aggregate(text, (current, value) => current.Replace(value, Hidden, StringComparison.Ordinal));
+    private string Remove(string text, string mark)
+    {
+        text = values.Aggregate(text, (current, value) => current.Replace(value, mark, StringComparison.Ordinal));
+        text = Known.Replace(Named.Replace(text, "$1" + mark), mark);
+        text = Computer.Replace(Login.Replace(text, mark + "@"), mark);
+        // The game expects a number where a number was.
+        return Person.Replace(text, found => found.Value.Contains('@') || mark == Hidden ? mark : new string('0', found.Length));
+    }
+
+    // In a save "<hidden>" would become a tag. Most lines are numbers and names of the game, and a save has millions of them.
+    private string CleanLine(string line)
+    {
+        bool suspicious = line.AsSpan().IndexOfAny(Marks) >= 0 || line.Contains(':') && line.Contains('.') || values.Any(value => line.Contains(value, StringComparison.Ordinal));
+        return suspicious ? ReportText.CleanFolders(Remove(line, "hidden"), "hidden") : line;
+    }
+
+    // Every pattern above needs one of these, or a colon and a dot.
+    private static readonly System.Buffers.SearchValues<string> Marks = System.Buffers.SearchValues.Create(["@", "7656119", "://", ":\\", "\\", "/home/", "/Users/", "key", "token",
+        "secret", "passw", "bearer", "sk-", "github_pat_", "gho_", "ghp_", "ghu_", "ghs_", "ghr_", "AIza", "xox", "eyJ"], StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
     /// The settings of a mod with switches and numbers, but without anything else. A list of secret names would never be complete,
@@ -112,14 +128,13 @@ internal sealed class Secrets
         int first = save.ReadByte();
         save.Position = 0;
         // Only a text can be read line by line. It starts with "<" or with the mark of UTF-8.
-        if (values.Length == 0 || first is not ('<' or 0xEF))
+        if (first is not ('<' or 0xEF))
         {
             save.CopyTo(target);
             return;
         }
         using var reader = new StreamReader(save, Encoding.UTF8);
         using var writer = new StreamWriter(target, new UTF8Encoding(true));
-        // In a save the mark must not become a tag.
-        while (reader.ReadLine() is { } line) writer.WriteLine(values.Aggregate(line, (text, value) => text.Replace(value, "hidden", StringComparison.Ordinal)));
+        while (reader.ReadLine() is { } line) writer.WriteLine(CleanLine(line));
     }
 }

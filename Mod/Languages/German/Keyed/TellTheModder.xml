@@ -5,7 +5,12 @@
   <TellTheModder_Contact>E-Mail oder Discord (freiwillig)</TellTheModder_Contact>
   <TellTheModder_Steam>Mein Steam-Profil beifügen ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Bildschirmfoto beifügen</TellTheModder_Picture>
-  <TellTheModder_Save>Letzten Spielstand beifügen ({0})</TellTheModder_Save>
+  <TellTheModder_Save>Letzten Spielstand ({0}) in meiner Cloud sichern</TellTheModder_Save>
+  <TellTheModder_SaveSend>Auch an den Entwickler senden</TellTheModder_SaveSend>
+  <TellTheModder_SaveWarning>Ein Spielstand enthält Namen und Texte, die du eingegeben hast, und andere Mods können dort eigene Daten ablegen. Jeder mit dem Link kann die Datei öffnen.</TellTheModder_SaveWarning>
+  <TellTheModder_SaveKeeping>Der Spielstand wird zu {0} hochgeladen...</TellTheModder_SaveKeeping>
+  <TellTheModder_SaveKept>Der Spielstand liegt in deinem Konto bei {0}. Nur du kannst ihn öffnen.</TellTheModder_SaveKept>
+  <TellTheModder_SaveFailed>Der Spielstand konnte nicht zu {0} hochgeladen werden. Der Bericht ist davon nicht betroffen.</TellTheModder_SaveFailed>
   <TellTheModder_Content>Der Bericht enthält das Spielprotokoll, die Modliste, die Einstellungen dieser Mod und Daten der ausgewählten Objekte. Die Namen deines Kontos und deines Computers werden aus dem Protokoll entfernt. Nichts wird gesendet, bevor du eine Schaltfläche drückst.</TellTheModder_Content>
   <TellTheModder_Send>Bericht senden</TellTheModder_Send>
   <TellTheModder_Working>Bitte warten ...</TellTheModder_Working>
@@ -14,7 +19,6 @@
   <TellTheModder_Sent>Danke! Bericht {0} wurde gesendet.</TellTheModder_Sent>
   <TellTheModder_SentAlone>Danke! Der Bericht wurde gesendet.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>Die Beschreibung ist angekommen, die beigefügten Dateien nicht.</TellTheModder_NoFiles>
-  <TellTheModder_SaveTooLarge>Der Spielstand war zu groß zum Senden.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Der Bericht konnte nicht gesendet werden. Prüfe deine Internetverbindung und versuche es erneut.</TellTheModder_Failed>
   <TellTheModder_Limit>Der Server nimmt heute keine weiteren Berichte an. Versuche es morgen erneut.</TellTheModder_Limit>
   <TellTheModder_NotCreated>Die Berichtsdatei konnte nicht erstellt werden. Prüfe, ob auf dem Datenträger noch Platz ist.</TellTheModder_NotCreated>
@@ -46,7 +50,7 @@
   <TellTheModder_UploadCode>Dein Browser wurde geöffnet. Gib auf {0} den Code {1} ein, er ist schon kopiert. GitHub gibt Zugriff auf alle deine Gists, aber Tell the Modder fügt nur ein neues hinzu.</TellTheModder_UploadCode>
   <TellTheModder_UploadDone>Fertig. Du kannst diese Seite schließen und zum Spiel zurückkehren.</TellTheModder_UploadDone>
   <TellTheModder_UploadFailed>Die Dateien konnten nicht auf {0} hochgeladen werden. Versuche es erneut oder sende den Bericht ohne Hochladen.</TellTheModder_UploadFailed>
-  <TellTheModder_UploadTexts>{0} nimmt nur Texte an, etwa das Protokoll und die Modliste. Bild und Spielstand bleiben weg.</TellTheModder_UploadTexts>
+  <TellTheModder_UploadTexts>{0} nimmt nur Texte an, etwa das Protokoll und die Modliste. Das Bild bleibt weg.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Eine GitHub-Seite wurde geöffnet, und dein Bericht enthält schon einen Link zu den Dateien.\n\nKlicke auf der Seite auf „Create“.\n\nDafür brauchst du ein GitHub-Konto, und jeder kann den Bericht sehen.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Die Steam-Seite der Mod wurde geöffnet und der Text deines Berichts kopiert. Er enthält einen Link zu den Dateien.\n\n1. Starte eine neue Diskussion.\n2. Klicke in das Textfeld und drücke Strg+V.\n\nJeder kann den Bericht sehen.</TellTheModder_DiscussionLinked>
   <TellTheModder_GitHubUnsure>Dieser GitHub-Link wurde automatisch gefunden. Die Seite gehört vielleicht nicht dem Autor dieser Mod.</TellTheModder_GitHubUnsure>

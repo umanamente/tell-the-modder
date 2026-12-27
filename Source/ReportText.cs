@@ -18,12 +18,14 @@ internal static class ReportText
     {
         if (string.IsNullOrEmpty(text)) return "";
         // The folder of the account also covers a name that is too short or too common to replace everywhere.
-        text = Regex.Replace(text, @"((?:[A-Za-z]:|/mnt/[a-z])?[\\/]+(?:Users|home)[\\/]+)[^\\/\r\n:""'<>|]+", "$1<user>",
-            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        text = CleanFolders(text, "<user>");
         text = Replace(text, user, "<user>");
         text = Replace(text, steam, "<user>");
         return Replace(text, machine, "<computer>");
     }
+
+    internal static string CleanFolders(string text, string mark) =>
+        Regex.Replace(text, @"((?:[A-Za-z]:|/mnt/[a-z])?[\\/]+(?:Users|home)[\\/]+)[^\\/\r\n:""'<>|]+", "$1" + mark, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     /// <summary>Whether two logs come from the same copy of the game with the same saves. A log that does not tell counts as the same.</summary>
     internal static bool SameGame(string log, string other) => Copy(log) is not { } copy || Copy(other) is not { } current || string.Equals(copy, current, StringComparison.OrdinalIgnoreCase);
@@ -82,12 +84,12 @@ internal static class ReportText
         : string.Concat(text.AsSpan(0, head), $"\n\n... {text.Length - head - tail} characters left out ...\n\n", text.AsSpan(text.Length - tail));
 
     /// <summary>Address of a new GitHub issue with the text already filled in.</summary>
-    internal static string IssueAddress(string issues, string archive, string what, string facts, string error, string link = null)
+    internal static string IssueAddress(string issues, string archive, string what, string facts, string error, string link = null, string save = null)
     {
         string start = $"{issues}?title={Uri.EscapeDataString(Title(what))}&body=";
         var body = new StringBuilder("### What happened\n\n").Append(what).Append("\n\n### Game\n\n").Append(facts);
         if (error.Length > 0) body.Append("\n\n### First error\n\n```\n").Append(error).Append("\n```");
-        string files = $"\n\n### Files\n\n{link ?? $"Drag the file {archive} here."}\n";
+        string files = $"\n\n### Files\n\n{link ?? $"Drag the file {archive} here."}\n{(save == null ? "" : $"\nSaved game: {save}\n")}";
         string end = Uri.EscapeDataString(files);
 
         // Letters outside English take up to nine characters each, so the limit applies to the finished address.
@@ -102,8 +104,8 @@ internal static class ReportText
     }
 
     /// <summary>Text for a discussion, which takes no files. Only Steam knows the code marks.</summary>
-    internal static string Discussion(string what, string facts, string error, string link = null, bool steam = true) =>
-        Shorten(what, 3000, 0) + "\n\n" + facts + (link == null ? "" : "\n\nLog and other files: " + link) + (error.Length > 0 ? (steam ? "\n\n[code]" : "\n\n") + Shorten(error, 3000, 0) + (steam ? "[/code]" : "") : "");
+    internal static string Discussion(string what, string facts, string error, string link = null, bool steam = true, string save = null) =>
+        Shorten(what, 3000, 0) + "\n\n" + facts + (link == null ? "" : "\n\nLog and other files: " + link) + (save == null ? "" : "\n\nSaved game: " + save) + (error.Length > 0 ? (steam ? "\n\n[code]" : "\n\n") + Shorten(error, 3000, 0) + (steam ? "[/code]" : "") : "");
 
     /// <summary>Address of the server without a slash at the end, or null if reports would not be encrypted.</summary>
     internal static string ServerAddress(string address) =>

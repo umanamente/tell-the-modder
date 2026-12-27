@@ -32,7 +32,14 @@ internal sealed class ReportWindow : Window
     private int frame;
     private State state;
     private string what = "", contact = "", message = "";
-    private bool withPicture, withSave, withSteam, withUpload;
+    private bool withPicture, withSteam, withUpload;
+    // The player keeps the save, unless a second box gives it to the author. The first choice holds until the game closes.
+    private static bool keepSave = true;
+    private bool sendSave;
+    private static Storage saveStorage;
+    /// <summary>The save goes to the player after the report, so a trouble there cannot stop the report.</summary>
+    private Task saving;
+    private string saveLink;
     // The next report starts with the same storage.
     private static Storage storage;
     private readonly Task<ReportServer.Health> server;
@@ -41,12 +48,13 @@ internal sealed class ReportWindow : Window
     private readonly Task<RepositoryState> repository;
     /// <summary>The page that waits for a permission in the browser, or null.</summary>
     private volatile SignInPage page;
+    private volatile string asking;
     private SignInPage shown;
     private Task<Action> work;
     // After a failure the player can also take another way.
     private bool failed;
 
-    private sealed class UploadException(Exception inner) : Exception(inner.Message, inner) { }
+    private sealed class UploadException(Exception inner, string storage) : Exception(inner.Message, inner) { internal string Storage => storage; }
 
     internal ReportWindow(ReportMod mod)
     {
@@ -55,6 +63,7 @@ internal sealed class ReportWindow : Window
         hasError = mod.Errors().Any();
         var token = cancel.Token;
         storage ??= Storage.All.Count > 0 ? Storage.All[0] : null;
+        saveStorage ??= SaveStorages.FirstOrDefault();
         server = Task.Run(() => ReportServer.Ask(mod, token));
         // Hundreds of files. They are ready long before the player has written the report.
         string settings = GenFilePaths.ConfigFolderPath;
@@ -67,6 +76,9 @@ internal sealed class ReportWindow : Window
         closeOnAccept = false;
         Hide(frame < FirstFrame);
     }
+
+    // A storage of texts cannot keep a file to itself.
+    private static List<Storage> SaveStorages => [.. Storage.All.Where(one => !one.OnlyTexts)];
 
     /// <summary>Closes the settings and opens the report over the colony.</summary>
     internal static void Open(ReportMod mod)
@@ -135,8 +147,9 @@ internal sealed class ReportWindow : Window
         bool upload = other && storage != null && (mod.Config.Issues != null || mod.Discussions != null);
         var known = repository is { IsCompletedSuccessfully: true } ? repository.Result : null;
         string doubt = Doubt(known);
-        const float warning = 60;
-        float below = (direct ? 34 + row + buttons + 8 : 0) + row * (upload ? 3 : 2) + 80 + (doubt.Length > 0 ? warning : 0) + buttons + 12;
+        bool keeps = save != null && saveStorage != null;
+        const float warning = 60, about = 36;
+        float below = (direct ? 34 + row + buttons + 8 : 0) + row * (upload ? 3 : 2) + (keeps && keepSave ? row + about : 0) + 80 + (doubt.Length > 0 ? warning : 0) + buttons + 12;
         var area = new Rect(r.x, y, r.width, Math.Max(60, r.yMax - y - below));
         string typed = Widgets.TextArea(area, what, busy);
         if (!busy) what = typed.Length > MaxText ? typed[..MaxText] : typed;
@@ -152,17 +165,26 @@ internal sealed class ReportWindow : Window
         }
         if (inColony) Option(new Rect(r.x, y, r.width, row), Tr("Picture"), ref withPicture, busy);
         y += row;
-        if (save != null) Option(new Rect(r.x, y, r.width, row), Tr("Save", Path.GetFileNameWithoutExtension(save.Name)), ref withSave, busy);
+        if (keeps)
+        {
+            Option(new Rect(r.x, y, r.width - 138, row), Tr("Save", Path.GetFileNameWithoutExtension(save.Name)), ref keepSave, busy);
+            Choose(new Rect(r.xMax - 130, y + 1, 130, row - 2), saveStorage, SaveStorages, one => (saveStorage, keepSave, saveLink) = (one, true, null), busy);
+        }
         y += row;
+        if (keeps && keepSave)
+        {
+            Option(new Rect(r.x + 32, y, r.width - 32, row), Tr("SaveSend"), ref sendSave, busy);
+            Label(new Rect(r.x + 64, y + row, r.width - 64, about), Tr("SaveWarning"), sendSave ? Amber : Dim, GameFont.Tiny, TextAnchor.UpperLeft, true);
+            y += row + about;
+        }
         if (upload)
         {
             Option(new Rect(r.x, y, r.width - 138, row), Tr("Upload"), ref withUpload, busy);
-            if (Button(new Rect(r.xMax - 130, y + 1, 130, row - 2), storage.Name + (Storage.All.Count > 1 ? " ▾" : ""), false, !busy && Storage.All.Count > 1))
-                Find.WindowStack.Add(new FloatMenu(Storage.All.Select(one => new FloatMenuOption(one.Name, () => (storage, withUpload) = (one, true))).ToList()));
+            Choose(new Rect(r.xMax - 130, y + 1, 130, row - 2), storage, Storage.All, one => (storage, withUpload) = (one, true), busy);
             y += row;
         }
-        bool waits = busy && page != null, leaves = !busy && upload && withUpload && storage.OnlyTexts && (withPicture || withSave);
-        Label(new Rect(r.x, y, r.width, 80), waits ? Wait(page) : leaves ? Tr("UploadTexts", storage.Name) : Content(), waits || leaves ? Amber : Dim, GameFont.Tiny, TextAnchor.UpperLeft, true);
+        bool waits = busy && page != null, leaves = !busy && upload && withUpload && storage.OnlyTexts && withPicture;
+        Label(new Rect(r.x, y, r.width, 80), waits ? Wait() : leaves ? Tr("UploadTexts", storage.Name) : Content(), waits || leaves ? Amber : Dim, GameFont.Tiny, TextAnchor.UpperLeft, true);
 
         bool ready = !busy && (what.Trim().Length > 0 || hasError);
         y = r.yMax - buttons - (direct ? buttons + 8 : 0);
@@ -206,7 +228,13 @@ internal sealed class ReportWindow : Window
 
     private static string Activity(RepositoryState known) => Tr("GitHubState", known.LastCommit.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), known.Open);
 
-    private static string Wait(SignInPage page) => page?.Code == null ? Tr("UploadWait", storage.Name) : Tr("UploadCode", storage.Name, page.Code);
+    private string Wait() => page is { Code: { } code } ? Tr("UploadCode", asking, code) : Tr("UploadWait", asking);
+
+    private static void Choose(Rect r, Storage now, IReadOnlyList<Storage> all, Action<Storage> take, bool busy)
+    {
+        if (Button(r, now.Name + (all.Count > 1 ? " ▾" : ""), false, !busy && all.Count > 1))
+            Find.WindowStack.Add(new FloatMenu(all.Select(one => new FloatMenuOption(one.Name, () => take(one))).ToList()));
+    }
 
     // The player must know who receives the log before pressing the button.
     private string Content() => (mod.Config.Direct == null ? "" : Tr("SentTo", mod.Name, new Uri(mod.Config.Direct).Host) + " ") + Tr("Content");
@@ -220,9 +248,16 @@ internal sealed class ReportWindow : Window
 
     private void DrawResult(Rect r)
     {
-        Label(new Rect(r.x, r.y + 20, r.width, r.height - 140), message, state == State.Failed ? Amber : Paper, GameFont.Small, TextAnchor.UpperLeft, true);
+        const float note = 60;
+        Label(new Rect(r.x, r.y + 20, r.width, r.height - 140 - (saving == null ? 0 : note)), message, state == State.Failed ? Amber : Paper, GameFont.Small, TextAnchor.UpperLeft, true);
         const float height = 40;
         float half = (r.width - 8) / 2;
+        if (saving != null)
+        {
+            bool waits = page != null, lost = saving.IsCompleted && !saving.IsCompletedSuccessfully;
+            Label(new Rect(r.x, r.yMax - height - 8 - note, r.width, note), waits ? Wait() : Tr(lost ? "SaveFailed" : saving.IsCompleted ? "SaveKept" : "SaveKeeping", saveStorage.Name),
+                waits || lost ? Amber : Dim, GameFont.Tiny, TextAnchor.LowerLeft, true);
+        }
         if (state == State.Failed)
         {
             if (Button(new Rect(r.x, r.yMax - height * 2 - 8, half, height), Tr("Again"), true)) state = State.Writing;
@@ -234,42 +269,75 @@ internal sealed class ReportWindow : Window
     /// <summary>Collects the report now and packs it in the background. Then runs the next step here, or sends the report if there is none.</summary>
     private void Start(Action<ReportData> next)
     {
-        var data = ReportData.Collect(mod, what, contact, withSteam, withPicture ? Picture() : null, withSave, secrets.GetAwaiter().GetResult());
+        var data = ReportData.Collect(mod, what, contact, withSteam, withPicture ? Picture() : null, secrets.GetAwaiter().GetResult());
         state = State.Working;
         var token = cancel.Token;
         var target = withUpload && (next == OpenGitHub || next == OpenDiscussions) ? storage : null;
-        long most = next == null && server.IsCompletedSuccessfully ? server.Result.ArchiveBytes : ReportData.MaxArchive;
+        var keeper = save != null && keepSave ? saveStorage : null;
+        bool sends = keeper != null && sendSave;
         string back = Tr("UploadDone");
         work = Task.Run(async () =>
         {
-            bool complete = data.Pack(most);
+            // The report has the link of the save. A second try does not upload the save again.
+            if (sends) data.SaveLink = saveLink ??= await UploadSave(data, keeper, true, back, token).ConfigureAwait(false);
+            data.Pack();
             if (target != null)
             {
-                try
-                {
-                    if (!target.SignedIn) await target.SignIn(asked => page = asked, back, token).ConfigureAwait(false);
-                    data.Link = await target.Upload(mod.Archive, $"{mod.Id} {DateTime.Now:yyyy-MM-dd HH-mm}.zip", token).ConfigureAwait(false);
-                }
-                catch (Exception e) when (!token.IsCancellationRequested) { throw new UploadException(e); }
-                finally { page = null; }
+                await SignIn(target, back, token).ConfigureAwait(false);
+                try { data.Link = await target.Upload(mod.Archive, FileName(""), true, token).ConfigureAwait(false); }
+                catch (Exception e) when (!token.IsCancellationRequested) { throw new UploadException(e, target.Name); }
             }
-            if (next != null) return () => next(data);
-            if (mod.Config.Server == null)
-            {
-                bool wanted = data.SavePath != null;
-                var (files, saved) = await ReportServer.SendToWebhook(data, wanted && complete, token).ConfigureAwait(false);
-                return (Action)(() => Finish(State.Sent, Tr("SentAlone") + Missing(files, saved || !wanted)));
-            }
-            var receipt = await ReportServer.Send(data, token).ConfigureAwait(false);
+            var after = await Deliver(data, next, token).ConfigureAwait(false);
             return (Action)(() =>
             {
-                ReportInbox.Add(mod, receipt.Id, receipt.Key);
-                Finish(State.Sent, Tr("Sent", receipt.Id) + "\n\n" + Tr("SentHint") + Missing(receipt.Files, complete));
+                after();
+                if (keeper != null && !sends) saving = Task.Run(() => UploadSave(data, keeper, false, back, token));
             });
         }, token);
     }
 
-    private static string Missing(bool files, bool complete) => !files ? "\n\n" + Tr("NoFiles") : complete ? "" : "\n\n" + Tr("SaveTooLarge");
+    private string FileName(string part) => $"{mod.Id}{part} {DateTime.Now:yyyy-MM-dd HH-mm}.zip";
+
+    private async Task SignIn(Storage target, string done, CancellationToken token)
+    {
+        if (target.SignedIn) return;
+        asking = target.Name;
+        try { await target.SignIn(asked => page = asked, done, token).ConfigureAwait(false); }
+        catch (Exception e) when (!token.IsCancellationRequested) { throw new UploadException(e, target.Name); }
+        finally { page = null; }
+    }
+
+    private async Task<string> UploadSave(ReportData data, Storage target, bool share, string done, CancellationToken token)
+    {
+        await SignIn(target, done, token).ConfigureAwait(false);
+        try
+        {
+            data.PackSave(save.FullName);
+            // After the permission the player may close the window, and the own copy still arrives.
+            return await target.Upload(mod.SaveArchive, FileName(" save"), share, share ? token : CancellationToken.None).ConfigureAwait(false);
+        }
+        catch (Exception e) when (!token.IsCancellationRequested) { throw new UploadException(e, target.Name); }
+        finally { File.Delete(mod.SaveArchive); }
+    }
+
+    /// <summary>Sends the report, or returns the step that opens another way.</summary>
+    private async Task<Action> Deliver(ReportData data, Action<ReportData> next, CancellationToken token)
+    {
+        if (next != null) return () => next(data);
+        if (mod.Config.Server == null)
+        {
+            bool files = await ReportServer.SendToWebhook(data, token).ConfigureAwait(false);
+            return () => Finish(State.Sent, Tr("SentAlone") + Missing(files));
+        }
+        var receipt = await ReportServer.Send(data, token).ConfigureAwait(false);
+        return () =>
+        {
+            ReportInbox.Add(mod, receipt.Id, receipt.Key);
+            Finish(State.Sent, Tr("Sent", receipt.Id) + "\n\n" + Tr("SentHint") + Missing(receipt.Files));
+        };
+    }
+
+    private static string Missing(bool files) => files ? "" : "\n\n" + Tr("NoFiles");
 
     private void Finish(State result, string text) => (state, message) = (result, text);
 
@@ -282,20 +350,20 @@ internal sealed class ReportWindow : Window
             UploadException => "UploadFailed",
             IOException or UnauthorizedAccessException => "NotCreated",
             _ => "Failed"
-        }, storage?.Name));
+        }, (e as UploadException)?.Storage));
         if (e != null) Log.Message($"{ReportMods.Prefix}The report was not finished. {e.GetType().Name}: {e.Message}");
     }
 
     private void OpenGitHub(ReportData data)
     {
         if (data.Link == null) Browse(mod.Folder);
-        Browse(ReportText.IssueAddress(mod.Config.Issues, Path.GetFileName(mod.Archive), data.What, data.Facts, data.FirstError, data.Link));
+        Browse(ReportText.IssueAddress(mod.Config.Issues, Path.GetFileName(mod.Archive), data.What, data.Facts, data.FirstError, data.Link, data.SaveLink));
         Finish(State.Saved, data.Link == null ? Tr("GitHubSteps", Path.GetFileName(mod.Archive)) : Tr("GitHubLinked"));
     }
 
     private void OpenDiscussions(ReportData data)
     {
-        GUIUtility.systemCopyBuffer = ReportText.Discussion(data.What, data.Facts, data.FirstError, data.Link, mod.Site == null);
+        GUIUtility.systemCopyBuffer = ReportText.Discussion(data.What, data.Facts, data.FirstError, data.Link, mod.Site == null, data.SaveLink);
         if (mod.Site == null) SteamUtility.OpenUrl(mod.Discussions);
         else Browse(mod.Discussions);
         Finish(State.Saved, mod.Site != null ? Tr("PageSteps", mod.Site) : Tr(data.Link == null ? "DiscussionSteps" : "DiscussionLinked"));

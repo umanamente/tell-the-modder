@@ -5,7 +5,12 @@
   <TellTheModder_Contact>Sähköposti tai Discord (vapaaehtoinen)</TellTheModder_Contact>
   <TellTheModder_Steam>Liitä Steam-profiilini ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Liitä kuvakaappaus</TellTheModder_Picture>
-  <TellTheModder_Save>Liitä viimeisin tallennus ({0})</TellTheModder_Save>
+  <TellTheModder_Save>Tallenna viimeisin peli ({0}) omaan pilveeni</TellTheModder_Save>
+  <TellTheModder_SaveSend>Lähetä se myös kehittäjälle</TellTheModder_SaveSend>
+  <TellTheModder_SaveWarning>Tallennus sisältää kirjoittamiasi nimiä ja tekstejä, ja muut modit voivat säilyttää siinä omia tietojaan. Kaikki, joilla on linkki, voivat avata tiedoston.</TellTheModder_SaveWarning>
+  <TellTheModder_SaveKeeping>Tallennusta lähetetään: {0}...</TellTheModder_SaveKeeping>
+  <TellTheModder_SaveKept>Tallennus on omassa pilvessäsi ({0}). Vain sinä voit avata sen.</TellTheModder_SaveKept>
+  <TellTheModder_SaveFailed>Tallennuksen lähetys ei onnistunut: {0}. Tämä ei vaikuta ilmoitukseen.</TellTheModder_SaveFailed>
   <TellTheModder_Content>Ilmoitus sisältää pelin lokin, modiluettelon, tämän modin asetukset ja valittujen kohteiden tiedot. Käyttäjätilin ja tietokoneen nimet poistetaan lokista. Mitään ei lähetetä ennen kuin painat painiketta.</TellTheModder_Content>
   <TellTheModder_Send>Lähetä ilmoitus</TellTheModder_Send>
   <TellTheModder_Working>Odota hetki...</TellTheModder_Working>
@@ -14,7 +19,6 @@
   <TellTheModder_Sent>Kiitos! Ilmoitus {0} on lähetetty.</TellTheModder_Sent>
   <TellTheModder_SentAlone>Kiitos! Ilmoitus on lähetetty.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>Kuvaus saapui perille, mutta liitetiedostot eivät.</TellTheModder_NoFiles>
-  <TellTheModder_SaveTooLarge>Tallennus oli liian suuri lähetettäväksi.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Ilmoitusta ei voitu lähettää. Tarkista internetyhteys ja yritä uudelleen.</TellTheModder_Failed>
   <TellTheModder_Limit>Palvelin ei ota tänään vastaan enempää ilmoituksia. Yritä huomenna uudelleen.</TellTheModder_Limit>
   <TellTheModder_NotCreated>Ilmoitustiedostoa ei voitu luoda. Tarkista, että levyllä on vapaata tilaa.</TellTheModder_NotCreated>
@@ -46,7 +50,7 @@
   <TellTheModder_UploadCode>Selain avautui. Anna koodi {1} palvelussa {0}, se on jo kopioitu. GitHub antaa pääsyn kaikkiin gisteihisi, mutta Tell the Modder vain lisää uuden.</TellTheModder_UploadCode>
   <TellTheModder_UploadDone>Valmis. Voit sulkea tämän sivun ja palata peliin.</TellTheModder_UploadDone>
   <TellTheModder_UploadFailed>Tiedostoja ei voitu lähettää palveluun {0}. Yritä uudelleen tai lähetä ilmoitus ilman tiedostoja.</TellTheModder_UploadFailed>
-  <TellTheModder_UploadTexts>{0} ottaa vastaan vain tekstejä, kuten lokin ja modiluettelon. Kuva ja tallennus jäävät pois.</TellTheModder_UploadTexts>
+  <TellTheModder_UploadTexts>{0} ottaa vastaan vain tekstejä, kuten lokin ja modiluettelon. Kuva jää pois.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>GitHub-sivu avautui, ja ilmoituksessasi on jo linkki tiedostoihin.\n\nPaina sivulla ”Create”.\n\nTarvitset GitHub-tilin, ja kaikki voivat nähdä ilmoituksen.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Modin Steam-sivu avautui, ja ilmoituksesi teksti kopioitiin. Siinä on linkki tiedostoihin.\n\n1. Aloita uusi keskustelu.\n2. Napsauta tekstikenttää ja paina Ctrl+V.\n\nKaikki voivat nähdä ilmoituksen.</TellTheModder_DiscussionLinked>
   <TellTheModder_GitHubUnsure>Tämä GitHub-linkki löytyi automaattisesti. Sivu ei ehkä kuulu tämän modin tekijälle.</TellTheModder_GitHubUnsure>

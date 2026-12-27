@@ -5,7 +5,12 @@
   <TellTheModder_Contact>E-mail o Discord (facoltativo)</TellTheModder_Contact>
   <TellTheModder_Steam>Allega il mio profilo Steam ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Allega uno screenshot</TellTheModder_Picture>
-  <TellTheModder_Save>Allega l’ultimo salvataggio ({0})</TellTheModder_Save>
+  <TellTheModder_Save>Salva l’ultima partita ({0}) nel mio spazio</TellTheModder_Save>
+  <TellTheModder_SaveSend>Inviala anche allo sviluppatore</TellTheModder_SaveSend>
+  <TellTheModder_SaveWarning>Un salvataggio contiene nomi e testi che hai scritto, e altre mod possono tenervi i propri dati. Chiunque abbia il link può aprire il file.</TellTheModder_SaveWarning>
+  <TellTheModder_SaveKeeping>Caricamento del salvataggio su {0}...</TellTheModder_SaveKeeping>
+  <TellTheModder_SaveKept>Il salvataggio è sul tuo {0}. Solo tu puoi aprirlo.</TellTheModder_SaveKept>
+  <TellTheModder_SaveFailed>Non è stato possibile caricare il salvataggio su {0}. La segnalazione non ne risente.</TellTheModder_SaveFailed>
   <TellTheModder_Content>La segnalazione contiene il registro di gioco, l’elenco delle mod, le impostazioni di questa mod e i dati degli oggetti selezionati. I nomi del tuo account e del tuo computer vengono rimossi dal registro. Non viene inviato nulla finché non premi un pulsante.</TellTheModder_Content>
   <TellTheModder_Send>Invia la segnalazione</TellTheModder_Send>
   <TellTheModder_Working>Attendi...</TellTheModder_Working>
@@ -14,7 +19,6 @@
   <TellTheModder_Sent>Grazie! La segnalazione {0} è stata inviata.</TellTheModder_Sent>
   <TellTheModder_SentAlone>Grazie! La segnalazione è stata inviata.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>La descrizione è arrivata, ma i file allegati no.</TellTheModder_NoFiles>
-  <TellTheModder_SaveTooLarge>Il salvataggio era troppo grande per essere inviato.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Impossibile inviare la segnalazione. Controlla la connessione a internet e riprova.</TellTheModder_Failed>
   <TellTheModder_Limit>Oggi il server non accetta altre segnalazioni. Riprova domani.</TellTheModder_Limit>
   <TellTheModder_NotCreated>Impossibile creare il file della segnalazione. Controlla che ci sia spazio libero sul disco.</TellTheModder_NotCreated>
@@ -46,7 +50,7 @@
   <TellTheModder_UploadCode>Si è aperto il browser. Inserisci il codice {1} su {0}, è già copiato. GitHub dà accesso a tutti i tuoi gist, ma Tell the Modder ne aggiunge soltanto uno nuovo.</TellTheModder_UploadCode>
   <TellTheModder_UploadDone>Fatto. Puoi chiudere questa pagina e tornare al gioco.</TellTheModder_UploadDone>
   <TellTheModder_UploadFailed>Impossibile caricare i file su {0}. Riprova o invia la segnalazione senza caricarli.</TellTheModder_UploadFailed>
-  <TellTheModder_UploadTexts>{0} accetta solo testi, come il registro e l’elenco delle mod. L’immagine e il salvataggio restano fuori.</TellTheModder_UploadTexts>
+  <TellTheModder_UploadTexts>{0} accetta solo testi, come il registro e l’elenco delle mod. L’immagine resta fuori.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Si è aperta una pagina di GitHub e la segnalazione contiene già un link ai file.\n\nPremi "Create" nella pagina.\n\nServe un account GitHub e tutti possono vedere la segnalazione.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Si è aperta la pagina Steam della mod e il testo della segnalazione è stato copiato. Contiene un link ai file.\n\n1. Avvia una nuova discussione.\n2. Fai clic nel campo di testo e premi Ctrl+V.\n\nTutti possono vedere la segnalazione.</TellTheModder_DiscussionLinked>
   <TellTheModder_GitHubUnsure>Questo link a GitHub è stato trovato automaticamente. La pagina potrebbe non appartenere all'autore di questa mod.</TellTheModder_GitHubUnsure>
