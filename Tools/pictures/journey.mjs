@@ -107,7 +107,7 @@ function picture(language) {
   const any = plate(30, 440, 370, 380) + step(3, 'any', 46, 474, 340) + at(70, 510, browser())
     + sign(siGithub, 48, 666, 26) + sign(siSteam, 48, 700, 26) + say('page', 90, 696, 16, 300, { rows: 3, weight: 700 })
     + sign(siGoogledrive, 48, 742, 26) + sign(siDropbox, 48, 776, 26) + say('storage', 90, 772, 14.5, 296, { rows: 3, fill: soft });
-  const own = plate(440, 440, 530, 380, mint) + step(3, 'server', 456, 474, 500) + at(462, 520, rack)
+  const own = plate(440, 440, 530, 380) + step(3, 'server', 456, 474, 500) + at(462, 520, rack)
     + at(610, 528, mailbox, .92) + say('button', 726, 532, 16, 230, { rows: 2, weight: 700 }) + say('runs', 726, 567, 14, 230, { rows: 1 })
     + host('Cloudflare', siCloudflare, 726) + host('Docker', siDocker, 804) + host('Node.js', siNodedotjs, 882)
     + say('channels', 462, 679, 16, 490, { rows: 1, weight: 700 })
