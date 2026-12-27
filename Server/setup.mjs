@@ -8,7 +8,7 @@ import { createInterface } from 'node:readline/promises';
 import { Writable } from 'node:stream';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { parseEnv } from 'node:util';
-import { kinds, openChannels } from './core/channels/index.js';
+import { endings, findEndings, kinds, modsName, openChannel } from './core/channels/index.js';
 import { GitHubTracker, isChosen, isRepository } from './core/github.js';
 
 const tokenPage = 'https://github.com/settings/personal-access-tokens/new?name=Tell+the+Modder&expires_in=366&issues=write';
@@ -31,7 +31,7 @@ try {
 
 /** { repository, secrets }. Without a repository the server keeps the reports itself. */
 async function findSettings() {
-  const inFile = { repository: isChosen(known.REPOSITORY) || known.GITHUB_TOKEN, channels: kinds.filter(isKnown) };
+  const inFile = { repository: isChosen(known.REPOSITORY) || known.GITHUB_TOKEN, channels: kinds.filter(kind => findEndings(kind, known).length) };
   if (update) return { repository: isRepository(known.REPOSITORY) || inFile.channels.length ? known.REPOSITORY : await askRepository(true) };
   const chosen = inFile.repository || inFile.channels.length ? inFile : await choose();
   const secrets = {};
@@ -41,11 +41,12 @@ async function findSettings() {
     repository = github.repository;
     secrets.GITHUB_TOKEN = github.githubToken;
   }
-  for (const kind of chosen.channels) Object.assign(secrets, await findChannel(kind));
+  for (const kind of chosen.channels) {
+    if (chosen === inFile) for (const ending of findEndings(kind, known)) Object.assign(secrets, await findPlace(kind, ending, secrets));
+    else await askPlaces(kind, secrets);
+  }
   return { repository, secrets };
 }
-
-function isKnown(kind) { return Boolean(known[kind.settings[0].name]); }
 
 async function choose() {
   const names = ['GitHub: an issue in a private repository', ...kinds.map(kind => `${kind.name}: ${kind.about}`)];
@@ -81,32 +82,61 @@ async function findRepository() {
   }
 }
 
-async function findChannel(kind) {
-  let values = isKnown(kind) ? pick(kind, known) : null;
+async function askPlaces(kind, secrets) {
+  Object.assign(secrets, await findPlace(kind, '', secrets));
+  for (const ending of endings.slice(1)) {
+    if (!/^y/i.test(await ask(`\nAnother place in ${kind.name}, for example for one of your mods? y or nothing: `, modsName(kind)))) return;
+    if (ending === endings[1]) await askMods(kind, '', secrets, 'the first place');
+    Object.assign(secrets, await findPlace(kind, ending, secrets));
+    await askMods(kind, ending, secrets, 'this place');
+  }
+}
+
+async function askMods(kind, ending, secrets, place) {
+  const name = modsName(kind) + ending;
   for (;;) {
-    values ??= await askChannel(kind);
-    try {
-      const problem = await openChannels(values)[0]?.check() ?? null;
-      if (values[kind.settings[0].name] && !problem) return values;
-      refuse(problem ?? `${kind.name} needs ${kind.settings[0].name}.`);
-    } catch (error) { refuse(`${error.message}.`); }
+    const mods = await ask(`Mods for ${place} as packageId, separated by commas, or nothing for all: `, name);
+    const problem = mods && await checkPlace(kind, ending, { ...secrets, [name]: mods });
+    if (!problem) {
+      if (mods) secrets[name] = mods;
+      return;
+    }
+    refuse(problem);
+  }
+}
+
+/** The settings of one place, from .env or from the author. `ready` holds those of the places before it. */
+async function findPlace(kind, ending, ready) {
+  let values = findEndings(kind, known).includes(ending) ? pick(kind, ending, known) : null;
+  for (;;) {
+    values ??= await askPlace(kind, ending, ready);
+    const problem = await checkPlace(kind, ending, { ...ready, ...values });
+    if (!problem) return values;
+    refuse(problem);
     values = null;
   }
 }
 
-async function askChannel(kind) {
-  const values = {};
-  console.log(`\n${kind.name}`);
-  for (const { name, question, help, hidden, prepare } of kind.settings) {
-    if (help) console.log(`\n${help}`);
-    if (prepare) await prepare(values);
-    values[name] = await ask(`${question}${hidden ? ' (it stays invisible)' : ''}: `, name, hidden);
-  }
-  return pick(kind, values);
+async function checkPlace(kind, ending, values) {
+  if (!ending && !values[kind.settings[0].name]) return `${kind.name} needs ${kind.settings[0].name}.`;
+  try { return await openChannel(kind, values, ending).check(); } catch (error) { return `${error.message}.`; }
 }
 
-function pick(kind, values) {
-  return Object.fromEntries(kind.settings.map(({ name }) => [name, values[name]]).filter(([, value]) => value));
+async function askPlace(kind, ending, ready) {
+  const values = {};
+  console.log(`\n${kind.name}`);
+  for (const { name, place, question, help, hidden, prepare } of kind.settings) {
+    // The other settings are the same as for the first place.
+    if (ending && !place) continue;
+    if (help) console.log(`\n${help}`);
+    if (prepare) await prepare({ ...ready, ...values, [name]: '' });
+    values[name + ending] = await ask(`${question}${hidden ? ' (it stays invisible)' : ''}: `, name + ending, hidden);
+  }
+  return pick(kind, ending, values);
+}
+
+function pick(kind, ending, values) {
+  return Object.fromEntries([modsName(kind), ...kind.settings.map(({ name }) => name)].map(name => [name + ending, values[name + ending]]).filter(([, value]) => value));
 }
 
 // Without a person at the keyboard asking again makes no sense.

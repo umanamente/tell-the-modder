@@ -1,3 +1,5 @@
+import { channelsFor } from './channels/index.js';
+
 // Messages to the channels of the author. Each waits in the database until its channel has taken it.
 
 const day = 86400000;
@@ -16,10 +18,10 @@ export async function tell(context, title, text, links = []) {
   await notify(context, { kind: 'notice', title, text, links });
 }
 
-/** Never throws. What a channel does not take now, the hourly run sends again. */
-export async function notify({ reports, channels }, message) {
+/** Never throws. What a channel does not take now, the hourly run sends again. A text of the server itself has no mod. */
+export async function notify({ reports, channels }, message, mod) {
   const body = JSON.stringify(message);
-  await Promise.all(channels.map(async channel => {
+  await Promise.all(channelsFor(channels, mod).map(async channel => {
     try {
       const id = await reports.addMessage(channel.name, body, Date.now());
       await channel.send(message);

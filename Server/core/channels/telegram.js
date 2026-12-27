@@ -7,9 +7,9 @@ export const telegram = {
   about: 'a message from your own bot',
   settings: [
     { name: 'TELEGRAM_TOKEN', hidden: true, question: 'Token of the bot', help: 'Write /newbot to https://t.me/BotFather in Telegram. At the end it gives you a token.' },
-    { name: 'TELEGRAM_CHAT', question: 'Number of the chat', help: 'Write any message to your new bot. It answers with the number of the chat.', prepare: waitForMessage },
+    { name: 'TELEGRAM_CHAT', place: true, question: 'Number of the chat', help: 'Write any message to your bot, or add it to a private group and write /start there. It answers with the number of the chat.', prepare: waitForMessage },
   ],
-  open: env => new Telegram(env.TELEGRAM_TOKEN.trim(), env.TELEGRAM_CHAT?.trim()),
+  open: env => new Telegram(env.TELEGRAM_TOKEN?.trim() ?? '', env.TELEGRAM_CHAT?.trim()),
 };
 
 // setup.mjs has no server yet that answers, so it answers for the bot.
@@ -66,7 +66,7 @@ class Telegram {
     const { result } = await response.json();
     const chats = new Set(result.map(update => (update.message ?? update.channel_post)?.chat.id).filter(Boolean));
     for (const chat of [...chats].slice(0, 5)) {
-      await this.#send(chat, { text: `The number of this chat is ${chat}. Write it into TELEGRAM_CHAT in the settings of your report server.` });
+      await this.#send(chat, { text: `The number of this chat is ${chat}. Write it into TELEGRAM_CHAT in the settings of your report server, or into TELEGRAM_CHAT_2 if it is your second chat.` });
     }
     // Telegram forgets what is before the offset, so the bot answers once.
     if (result.length) await this.#ask('getUpdates', { timeout: 0, offset: result.at(-1).update_id + 1 });

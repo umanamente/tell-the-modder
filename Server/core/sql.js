@@ -7,6 +7,7 @@ export const schema = [
     day TEXT NOT NULL,
     sender TEXT,
     fingerprint TEXT,
+    mod TEXT NOT NULL DEFAULT '',
     body TEXT,
     issue INTEGER,
     place TEXT,
@@ -39,14 +40,14 @@ export class SqlReports {
   constructor(db) { this.db = db; }
 
   // Counting and inserting in one statement keeps parallel requests within the limits.
-  async add({ day, sender, fingerprint, body, uploadKey, key }, { perSender, total }) {
+  async add({ day, sender, fingerprint, mod = '', body, uploadKey, key }, { perSender, total }) {
     const row = await this.db.prepare(
-      `INSERT INTO reports (day, sender, fingerprint, body, upload_key, key)
-       SELECT ?1, ?2, ?3, ?4, ?5, ?8
+      `INSERT INTO reports (day, sender, fingerprint, body, upload_key, key, mod)
+       SELECT ?1, ?2, ?3, ?4, ?5, ?8, ?9
        WHERE (SELECT COUNT(*) FROM reports WHERE day = ?1 AND sender = ?2) < ?6
          AND (SELECT COUNT(*) FROM reports WHERE day = ?1) < ?7
        RETURNING id`)
-      .bind(day, sender, fingerprint, body, uploadKey, perSender, total, key).first();
+      .bind(day, sender, fingerprint, body, uploadKey, perSender, total, key, mod).first();
     return row?.id ?? null;
   }
 
@@ -56,18 +57,18 @@ export class SqlReports {
     return count.own < perSender && count.total < total;
   }
 
-  find(id) { return this.db.prepare('SELECT issue, place, key FROM reports WHERE id = ?').bind(id).first(); }
+  find(id) { return this.db.prepare('SELECT issue, place, key, mod FROM reports WHERE id = ?').bind(id).first(); }
 
   async countAnswer(id, limit) {
     return await this.db.prepare('UPDATE reports SET answers = answers + 1 WHERE id = ? AND answers < ? RETURNING id')
       .bind(id, limit).first() !== null;
   }
 
-  // Two trackers can have the same number, so an issue belongs to a place.
-  findIssue(fingerprint, place = null) {
+  // Two trackers can have the same number, so an issue belongs to a place. Two mods can have different readers.
+  findIssue(fingerprint, mod = '', place = null) {
     return this.db.prepare(
-      `SELECT issue, COUNT(*) AS reports FROM reports WHERE fingerprint = ? AND issue IS NOT NULL AND place IS ?
-       GROUP BY issue ORDER BY issue DESC LIMIT 1`).bind(fingerprint, place).first();
+      `SELECT issue, COUNT(*) AS reports FROM reports WHERE fingerprint = ? AND mod = ? AND issue IS NOT NULL AND place IS ?
+       GROUP BY issue ORDER BY issue DESC LIMIT 1`).bind(fingerprint, mod, place).first();
   }
 
   async setIssue(id, issue, place = null) {

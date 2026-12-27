@@ -101,7 +101,7 @@ Add a new storage to the list in `test/storage.test.js`. The test "another track
 
 ### Add a channel
 
-A channel only brings messages to the author. The tracker keeps the reports. A new channel is one file in `core/channels` and one line in the list of `core/channels/index.js`. The settings, the check, the greeting, `node setup.mjs` and the repetition after a failure then work by themselves. `core/channels/webhook.js` is the shortest example.
+A channel only brings messages to the author. The tracker keeps the reports. A new channel is one file in `core/channels` and one line in the list of `core/channels/index.js`. The settings, the check, the greeting, `node setup.mjs`, several places, the choice of mods and the repetition after a failure then work by themselves. `core/channels/webhook.js` is the shortest example.
 
 ```js
 export const matrix = {
@@ -110,7 +110,8 @@ export const matrix = {
   settings: [
     // The channel is on when the first setting is filled in. "hidden" keeps a secret off the screen.
     { name: 'MATRIX_TOKEN', hidden: true, question: 'Access token', help: 'Where the author finds it.' },
-    { name: 'MATRIX_ROOM', question: 'Number of the room' },
+    // "place" is where the messages go. A second place has its own, and shares the rest.
+    { name: 'MATRIX_ROOM', place: true, question: 'Number of the room' },
   ],
   open: env => new Matrix(env.MATRIX_TOKEN, env.MATRIX_ROOM),
 };

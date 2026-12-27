@@ -46,6 +46,25 @@ Open the settings of a private channel, then Integrations, Webhooks, New Webhook
 
 `WEBHOOK_URL` is an `https` address that takes the reports as JSON. `WEBHOOK_SECRET` can sign them. The fields are in the [protocol](Protocol.md#webhook). For anything else you can [add a channel](Protocol.md#add-a-channel) in one file.
 
+### Several chats, and a chat for each mod
+
+You can have up to nine places of each kind. Write the same settings again with `_2`, `_3` and so on up to `_9` at the end. A token, a mail server or a secret that you do not repeat is taken from the first place.
+
+`TELEGRAM_MODS`, `DISCORD_MODS`, `MAIL_MODS` and `WEBHOOK_MODS` choose the mods for a place, by the `packageId` from their `About.xml`. Here two mods go to two chats, and Discord gets the reports of all mods:
+
+```
+TELEGRAM_TOKEN=123456:ABC-DEF
+TELEGRAM_CHAT=111111111
+TELEGRAM_MODS=author.farm
+TELEGRAM_CHAT_2=222222222
+TELEGRAM_MODS_2=author.rail, author.mill
+DISCORD_WEBHOOK=https://discord.com/api/webhooks/...
+```
+
+- A place without a list gets the reports of all mods. A report that fits no place goes to every place, so none is lost.
+- To learn the number of a second chat, fill in only `TELEGRAM_MODS_2` first, then write to the bot in that chat and open the page of the server.
+- GitHub is one repository for all mods. Every issue names its mod.
+
 ## Set up the server
 
 | Way | Good for you if | You need |

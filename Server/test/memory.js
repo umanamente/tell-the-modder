@@ -24,8 +24,8 @@ export class MemoryReports {
     return true;
   }
 
-  async findIssue(fingerprint, place = null) {
-    const same = this.rows.filter(row => row.fingerprint === fingerprint && row.issue !== null && row.place === place);
+  async findIssue(fingerprint, mod = '', place = null) {
+    const same = this.rows.filter(row => row.fingerprint === fingerprint && (row.mod ?? '') === mod && row.issue !== null && row.place === place);
     if (!same.length) return null;
     const issue = Math.max(...same.map(row => row.issue));
     return { issue, reports: same.filter(row => row.issue === issue).length };

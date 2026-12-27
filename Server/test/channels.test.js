@@ -301,3 +301,66 @@ test('one report goes to GitHub and to every channel at once, and a dead one sto
     assert.equal(server.letters.length, letters + 1);
   } finally { server.close(); }
 });
+
+test('several places of one kind share the token, and each hears only of its mods', async () => {
+  start({ ...telegram, TELEGRAM_MODS: 'Test.Farm, test.mill', TELEGRAM_CHAT_2: '43', TELEGRAM_MODS_2: 'test.rail', DISCORD_WEBHOOK_3: discord.DISCORD_WEBHOOK });
+  assert.equal(await accepts(), true);
+  const greetings = sentTo('sendMessage');
+  assert.deepEqual(greetings.map(({ chat_id: chat }) => chat), ['42', '43']);
+  assert.match(greetings[1].text, /for test\.rail/);
+  assert.deepEqual(buttons(greetings[1]), {}, 'the page with all reports is not for one mod');
+  const chats = async changes => {
+    calls = [];
+    await send(changes);
+    return [...sentTo('sendMessage').map(({ chat_id: chat }) => chat), ...sentTo('discord.com').map(() => 'discord')];
+  };
+  assert.deepEqual(await chats({ mod: 'TEST.farm' }), ['42', 'discord']);
+  assert.deepEqual(await chats({ mod: 'test.rail' }), ['43', 'discord']);
+  assert.deepEqual(await chats({ mod: 'test.other' }), ['discord']);
+});
+
+test('the answer of a player goes to the readers of the mod', async () => {
+  start({ ...telegram, TELEGRAM_MODS: 'test.farm', TELEGRAM_CHAT_2: '43', TELEGRAM_MODS_2: 'test.rail' });
+  await accepts();
+  const { id } = await (await send({ mod: 'test.rail' })).json();
+  calls = [];
+  await ask(`/v1/reports/${id}/messages`, { method: 'POST', body: 'It is the red one', headers: { 'x-reply-key': report.key } });
+  assert.deepEqual(sentTo('sendMessage').map(({ chat_id: chat }) => chat), ['43']);
+});
+
+test('a mod without a reader reaches everybody, and the same error of two mods makes two issues', async () => {
+  start({ ...telegram, TELEGRAM_MODS: 'test.farm', TELEGRAM_CHAT_2: '43', TELEGRAM_MODS_2: 'test.rail', PER_SENDER_DAILY: '100' });
+  await accepts();
+  calls = [];
+  await send({ mod: 'test.other' });
+  assert.equal(sentTo('sendMessage').length, 2);
+  calls = [];
+  await send({ mod: 'test.farm', fingerprint: 'ab' });
+  await send({ mod: 'test.rail', fingerprint: 'ab' });
+  assert.deepEqual(sentTo('sendMessage').map(({ chat_id: chat }) => chat), ['42', '43']);
+});
+
+test('a problem names the setting with its number', async () => {
+  const problem = env => openChannels(env).at(-1).check();
+  assert.equal(openChannels({ ...telegram, TELEGRAM_CHAT_2: '43' })[1].name, 'Telegram 2');
+  assert.equal(await problem({ ...telegram, TELEGRAM_MODS_2: 'My Mod' }), 'TELEGRAM_MODS_2 must hold the packageId of each mod, such as author.mod, separated by commas.');
+  assert.match(await problem({ ...telegram, TELEGRAM_MODS_2: 'test.rail' }), /TELEGRAM_CHAT_2 is missing/);
+  assert.match(await problem({ TELEGRAM_CHAT_2: '43' }), /TELEGRAM_TOKEN_2 must look like/);
+  assert.match(await problem({ ...discord, DISCORD_MODS_2: 'test.rail' }), /DISCORD_WEBHOOK_2 must look like/);
+  assert.match(await problem({ MAIL_SERVER: 'smtps://mail.test', MAIL_TO: 'a@farm.test', MAIL_SERVER_2: 'x', MAIL_TO_2: 'b@farm.test' }), /MAIL_SERVER_2 must look like/);
+});
+
+test('a message for the second chat waits for that chat', async () => {
+  start({ ...telegram, TELEGRAM_CHAT_2: '43' });
+  await accepts();
+  answers.sendMessage = ({ data }) => data.chat_id === '43' ? Response.json({}, { status: 502 }) : Response.json({ ok: true });
+  await send();
+  delete answers.sendMessage;
+  calls = [];
+  const now = Date.now;
+  try {
+    Date.now = () => now() + 3600000;
+    await relay.hourly();
+  } finally { Date.now = now; }
+  assert.deepEqual(sentTo('sendMessage').map(({ chat_id: chat }) => chat), ['43']);
+});

@@ -51,6 +51,7 @@ for (const [name, create] of Object.entries(backends)) {
     await reports.setIssue(id, 7);
     assert.deepEqual(await reports.unsent(5), []);
     assert.deepEqual({ ...await reports.findIssue('ab') }, { issue: 7, reports: 1 });
+    assert.equal(await reports.findIssue('ab', 'other.mod'), null);
   });
 
   test(`${name}: an upload key works once and only for recent reports`, async () => {

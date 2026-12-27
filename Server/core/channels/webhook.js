@@ -5,10 +5,10 @@ export const webhook = {
   name: 'Webhook',
   about: 'JSON to a program of your own',
   settings: [
-    { name: 'WEBHOOK_URL', hidden: true, question: 'Address that takes the reports, with https', help: 'The fields are explained in Docs/Protocol.md.' },
+    { name: 'WEBHOOK_URL', place: true, hidden: true, question: 'Address that takes the reports, with https', help: 'The fields are explained in Docs/Protocol.md.' },
     { name: 'WEBHOOK_SECRET', hidden: true, optional: true, question: 'Secret for the signature, or nothing' },
   ],
-  open: env => new Webhook(env.WEBHOOK_URL.trim(), env.WEBHOOK_SECRET),
+  open: env => new Webhook(env.WEBHOOK_URL?.trim() ?? '', env.WEBHOOK_SECRET),
 };
 
 class Webhook {

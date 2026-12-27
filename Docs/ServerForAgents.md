@@ -55,6 +55,8 @@ For Telegram the author needs the number of the chat. After `TELEGRAM_TOKEN` is 
 node --env-file=.env -e "import('./core/channels/index.js').then(async m => console.log(await m.openChannels({ TELEGRAM_TOKEN: process.env.TELEGRAM_TOKEN })[0].check()))"
 ```
 
+For several chats, or a chat for each mod, repeat the settings with `_2` to `_9` and choose the mods with `TELEGRAM_MODS`, `DISCORD_MODS`, `MAIL_MODS` or `WEBHOOK_MODS`. See [Several chats](Server.md#several-chats-and-a-chat-for-each-mod).
+
 ## Cloudflare
 
 1. Tell the author that the browser will open Cloudflare for the sign-in, then run `node setup.mjs`. It asks nothing when `.env` is complete. Allow it 10 minutes.

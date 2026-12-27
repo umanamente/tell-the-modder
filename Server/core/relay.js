@@ -92,7 +92,7 @@ async function createReport(request, address, context, origin) {
   const { key, ...text } = report;
   const uploadKey = random(16);
   const id = await reports.add(
-    { day, sender, fingerprint: report.fingerprint || null, body: JSON.stringify({ report: text, origin }), uploadKey, key },
+    { day, sender, fingerprint: report.fingerprint || null, mod: report.mod, body: JSON.stringify({ report: text, origin }), uploadKey, key },
     limits(settings));
   if (id === null) return json(429, { error: 'too-many' });
 
@@ -105,7 +105,7 @@ async function deliver(context, id, report, origin) {
   const { reports, tracker } = context;
   const archiveUrl = `${origin}/v1/reports/${id}/archive?key=${await sign(context, `archive:${id}`)}`;
   const body = issueBody(id, report, archiveUrl), title = issueTitle(id, report);
-  const known = report.fingerprint ? await reports.findIssue(report.fingerprint, tracker.place) : null;
+  const known = report.fingerprint ? await reports.findIssue(report.fingerprint, report.mod, tracker.place) : null;
   const issue = known?.issue ?? await tracker.open(title, body);
   if (known && known.reports < maxCommentsPerIssue) await tracker.comment(issue, body);
   await reports.setIssue(id, issue, tracker.place);
@@ -117,7 +117,7 @@ async function deliver(context, id, report, origin) {
     text: [known && `${count} reports about the same error.`, shortText(report)].filter(Boolean).join('\n\n'),
     links: [...await linkTo(context, origin, issue), { title: 'Files', url: archiveUrl }],
     issue, report: { id, ...report },
-  });
+  }, report.mod);
 }
 
 async function linkTo(context, origin, issue) {
@@ -127,8 +127,8 @@ async function linkTo(context, origin, issue) {
 }
 
 // A slow channel must not keep the player waiting.
-async function send(context, message) {
-  const work = notify(context, message);
+async function send(context, message, mod) {
+  const work = notify(context, message, mod);
   if (context.later) context.later(work); else await work;
 }
 
@@ -187,7 +187,7 @@ async function postAnswer(request, context, id) {
   await send(context, {
     kind: 'answer', title: `The player of report ${id} answered`, text,
     links: await linkTo(context, new URL(request.url).origin, report.issue), issue: report.issue, report: { id },
-  });
+  }, report.mod);
   return json(201, { id });
 }
 

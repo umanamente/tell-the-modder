@@ -5,10 +5,10 @@ export const mail = {
   about: 'a letter from your own mailbox',
   settings: [
     { name: 'MAIL_SERVER', hidden: true, question: 'Mail server as smtps://name:password@host', help: 'For Gmail create an app password on https://myaccount.google.com/apppasswords and write smtps://name%40gmail.com:password@smtp.gmail.com. "@" in the name becomes %40.' },
-    { name: 'MAIL_TO', question: 'Address that gets the letters' },
+    { name: 'MAIL_TO', place: true, question: 'Address that gets the letters' },
     { name: 'MAIL_FROM', optional: true, question: 'Address of the sender, or nothing if it is the name of the mailbox' },
   ],
-  open: env => new Mail(env.MAIL_SERVER.trim(), env.MAIL_TO?.trim() ?? '', env.MAIL_FROM?.trim()),
+  open: env => new Mail(env.MAIL_SERVER?.trim() ?? '', env.MAIL_TO?.trim() ?? '', env.MAIL_FROM?.trim()),
 };
 
 const isAddress = text => /^[^\s@<>",;]+@[^\s@<>",;]+$/.test(text);

@@ -60,9 +60,9 @@ async function checkChannel(context, channel, before, origin) {
     state.problem = await channel.check();
     if (state.problem || !origin) return state;
     // The place can hold a secret, so only its signature is kept.
-    const place = await sign(context, `place:${channel.place}`);
+    const place = await sign(context, `place:${[channel.place, ...channel.mods ?? []].join(' ')}`);
     if (state.welcomed === place) return state;
-    await channel.send(await welcome(context, origin));
+    await channel.send(await welcome(context, channel, origin));
     state.welcomed = place;
   } catch (error) {
     console.error(`${channel.name}: ${error.message}`);
@@ -72,11 +72,13 @@ async function checkChannel(context, channel, before, origin) {
   return state;
 }
 
-async function welcome(context, origin) {
+async function welcome(context, { mods }, origin) {
+  // The page with all reports is not for the readers of one mod.
+  const all = context.tracker.pages && !mods?.length;
   return {
     kind: 'notice', title: 'The report server is connected',
-    text: `Reports of players arrive here.${context.tracker.pages ? ' The button under a report opens the page where you answer the player.' : ''} Keep this place private: reports hold data of players.`,
-    links: context.tracker.pages ? [{ title: 'All reports', url: await listLink(context, origin) }] : [],
+    text: `Reports of players arrive here${mods?.length ? ` for ${mods.join(', ')}` : ''}.${context.tracker.pages ? ' The button under a report opens the page where you answer the player.' : ''} Keep this place private: reports hold data of players.`,
+    links: all ? [{ title: 'All reports', url: await listLink(context, origin) }] : [],
   };
 }
 

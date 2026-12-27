@@ -9,9 +9,9 @@ export const discord = {
   name: 'Discord',
   about: 'a message in a private channel of your Discord server',
   settings: [
-    { name: 'DISCORD_WEBHOOK', hidden: true, question: 'Address of the webhook', help: 'In Discord open the settings of a private channel, then Integrations, Webhooks, New Webhook, Copy Webhook URL.' },
+    { name: 'DISCORD_WEBHOOK', place: true, hidden: true, question: 'Address of the webhook', help: 'In Discord open the settings of a private channel, then Integrations, Webhooks, New Webhook, Copy Webhook URL.' },
   ],
-  open: env => new Discord(env.DISCORD_WEBHOOK.trim()),
+  open: env => new Discord(env.DISCORD_WEBHOOK?.trim() ?? ''),
 };
 
 class Discord {
