@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tell the Modder</title>
+<meta name="description" content="A RimWorld mod to report a problem with any mod from inside the game.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band field"><div class="wide hero">
+<div><h1>Tell the Modder</h1><p>A mod for RimWorld 1.7. Report a problem with a mod to its author without leaving the game.</p><a class="button" href="https://github.com/umanamente/tell-the-modder">See it on GitHub</a></div>
+<svg viewBox="716 66 500 540" role="img" aria-label="A bug in a speech bubble"><path d="M762 78h384a50 50 0 0 1 50 50v316a50 50 0 0 1-50 50H930l-118 104 20-104h-70a50 50 0 0 1-50-50V128a50 50 0 0 1 50-50Z" transform="translate(12 -4)" fill="light-dark(#12171c, #84dfca)"/><g transform="translate(802 108) scale(3.3)" color="light-dark(#f3c765, #12171c)"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M34 46 20 40 14 26M31 60H10M34 75 20 82 14 96M66 46 80 40 86 26M69 60H90M66 75 80 82 86 96"/><path d="M41 22 34 11M59 22 66 11"/></g>
+<path fill="currentColor" d="M35 35a15 15 0 0 1 30 0Z"/><path fill="currentColor" d="M47.500 39H32Q28 48 28 60C28 78 37 92 47.500 93ZM52.500 39H68Q72 48 72 60C72 78 63 92 52.500 93Z"/></g></svg>
+</div></header>
+<main class="band"><div class="wide">
+<section class="step"><div><h2>Click the bug</h2><p>It sits next to the information button of every building and item from a mod. The menu has “Report a problem” too.</p></div><img src="click.webp" alt="The panel of a furnace with a small bug next to the information button" width="884" height="810" loading="lazy"></section>
+<section class="step"><div><h2>Say what went wrong</h2><p>The game adds its log, the mod list and a screenshot. Nothing leaves your computer until you press a button.</p></div><img src="send.webp" alt="The report window with a text and the button Send report" width="762" height="672" loading="lazy"></section>
+<section class="step"><div><h2>Get an answer</h2><p>If the author runs a report server, their answer appears in the main menu. You need no account.</p></div><img src="answer.webp" alt="A window with the answer of the author" width="696" height="558" loading="lazy"></section>
+<section class="step"><div><h2>No server? Still works</h2><p>The report opens on the GitHub or Steam page of the mod with the text ready. The files can go to your own Google Drive, Dropbox or GitHub, if you allow it.</p></div><img src="upload.webp" alt="The report window with buttons for GitHub and Steam" width="762" height="672" loading="lazy"></section>
+</div></main>
+<section class="band field"><div class="wide authors">
+<div><h2>You make mods?</h2><p>Put one small file into your mod. It needs no code and no dependency, and players without Tell the Modder notice nothing.</p><p>Reports can go to your GitHub, your Steam page or your own free report server.</p><p><a href="https://github.com/umanamente/tell-the-modder/blob/main/Docs/Connect.md">Connect your mod</a> · <a href="https://github.com/umanamente/tell-the-modder/blob/main/Docs/Server.md">Run a report server</a></p></div>
+<pre>&lt;!-- About/TellTheModder.xml --&gt;
+&lt;TellTheModder&gt;
+  &lt;github&gt;https://github.com/you/your-mod&lt;/github&gt;
+&lt;/TellTheModder&gt;</pre>
+</div></section>
+<footer class="band"><div class="wide"><a href="./">Tell the Modder</a><a href="privacy.html">Privacy policy</a><a href="https://github.com/umanamente/tell-the-modder">Source code</a><span>Not an official RimWorld product and not endorsed by Ludeon Studios.</span></div></footer>
+</body>
+</html>

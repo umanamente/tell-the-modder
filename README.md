@@ -24,6 +24,8 @@ cd Server; node --test            # the report server
 | `Mod/Database/` | GitHub repositories of other mods. `Found.xml` is written by `node Tools/find-mods.mjs` |
 | `Server/` | Report server that an author runs on Cloudflare or with Docker |
 | `Docs/` | Guides for authors of other mods |
+| `Site/` | Home page and privacy policy |
+| `Steam/` | Text and pictures of the Workshop page |
 
 ## License
 
