@@ -48,4 +48,8 @@
   <TellTheModder_UploadTexts>{0} 只接受文字，例如記錄檔和模組清單。截圖和存檔不會上傳。</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>GitHub 頁面已開啟，回報中已有檔案連結。\n\n請在頁面上點擊「Create」。\n\n這需要 GitHub 帳號，而且所有人都能看到回報。</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>模組的 Steam 頁面已開啟，回報內容已複製，其中有檔案連結。\n\n1. 發起新討論。\n2. 點擊文字欄位並按 Ctrl+V。\n\n所有人都能看到回報。</TellTheModder_DiscussionLinked>
+  <TellTheModder_GitHubUnsure>此 GitHub 連結是自動找到的，該頁面可能不屬於此模組的作者。</TellTheModder_GitHubUnsure>
+  <TellTheModder_GitHubAbandoned>此 GitHub 頁面似乎已無人維護。</TellTheModder_GitHubAbandoned>
+  <TellTheModder_GitHubClosed>此 GitHub 頁面不接受回報。</TellTheModder_GitHubClosed>
+  <TellTheModder_GitHubState>最後變更：{0}。未關閉的 issue 和 pull request：{1}。</TellTheModder_GitHubState>
 </LanguageData>

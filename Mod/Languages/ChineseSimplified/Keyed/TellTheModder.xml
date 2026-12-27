@@ -48,4 +48,8 @@
   <TellTheModder_UploadTexts>{0} 只接受文本，例如日志和模组列表。截图和存档不会上传。</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>GitHub 页面已打开，报告中已有文件链接。\n\n请在页面上点击“Create”。\n\n这需要 GitHub 账号，并且所有人都能看到报告。</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>模组的 Steam 页面已打开，报告内容已复制，其中有文件链接。\n\n1. 发起新讨论。\n2. 点击文本框并按 Ctrl+V。\n\n所有人都能看到报告。</TellTheModder_DiscussionLinked>
+  <TellTheModder_GitHubUnsure>此 GitHub 链接是自动找到的，该页面可能不属于此模组的作者。</TellTheModder_GitHubUnsure>
+  <TellTheModder_GitHubAbandoned>此 GitHub 页面似乎已无人维护。</TellTheModder_GitHubAbandoned>
+  <TellTheModder_GitHubClosed>此 GitHub 页面不接受报告。</TellTheModder_GitHubClosed>
+  <TellTheModder_GitHubState>最后更改：{0}。未关闭的 issue 和 pull request：{1}。</TellTheModder_GitHubState>
 </LanguageData>

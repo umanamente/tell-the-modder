@@ -184,14 +184,26 @@ for (const mod of workshop) {
   if (same.length) add(mod.steam, best(same), 'author', mod.name, mod.package);
 }
 
+// A number alone is no proof, because a copy of a repository keeps it. The links on the page prove an account, and so does
+// the only repository with the number and the package id of a mod. Then the other mods of this account are sure too.
+const account = (steam, { repository }) => `${pages.get(steam)?.author} ${owner(repository)}`;
+const proved = new Map([...found].filter(([steam, { repository, how }]) => {
+  const page = pages.get(steam);
+  return page && (how === 'page' || page.links.some(name => name.split('/')[0].toLowerCase() === owner(repository))
+    || how === 'number' && page.links.length === 0 && numbered.get(steam).length === 1 && packages(repository).includes(page.package.toLowerCase()));
+}).map(([steam, mod]) => [account(steam, mod), owner(mod.repository)]));
+const provedOwners = new Set(proved.values());
+// Without the page nobody knows the Steam author.
+const sure = (steam, mod) => pages.has(steam) ? proved.has(account(steam, mod)) : provedOwners.has(owner(mod.repository)) && numbered.get(steam).length === 1;
+
 const escaped = value => value.replace(/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[\da-f]+);)/gi, '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 const lines = [...found].sort((a, b) => a[0] - b[0]).map(([steam, mod]) =>
-  `  <mod steam="${steam}" package="${escaped(mod.package)}" github="${mod.repository.nameWithOwner}"${mod.repository.hasIssuesEnabled && !mod.repository.isArchived ? '' : ' issues="closed"'} name="${escaped(mod.name)}" />`);
+  `  <mod steam="${steam}" package="${escaped(mod.package)}" github="${mod.repository.nameWithOwner}"${mod.repository.hasIssuesEnabled && !mod.repository.isArchived ? '' : ' issues="closed"'}${sure(steam, mod) ? '' : ' sure="no"'} name="${escaped(mod.name)}" />`);
 writeFileSync(new URL('../Mod/Database/Found.xml', import.meta.url), `<?xml version="1.0" encoding="utf-8"?>\n<!-- Written by Tools/find-mods.mjs. Corrections go into Corrections.xml. -->\n<mods>\n${lines.join('\n')}\n</mods>\n`);
 
 const count = how => [...found.values()].filter(mod => mod.how === how).length;
 console.log(`${repositories.length} repositories, ${workshop.length} mods in the Workshop, ${linked.size} linked repositories, ${owners.length} owners`);
-console.log(`${lines.length} mods with a repository: ${count('page')} by the page, ${count('number')} by the number, ${count('author')} by the author; ${lines.filter(line => line.includes('issues="closed"')).length} without issues`);
+console.log(`${lines.length} mods with a repository: ${count('page')} by the page, ${count('number')} by the number, ${count('author')} by the author; ${lines.filter(line => line.includes('issues="closed"')).length} without issues, ${lines.filter(line => line.includes('sure="no"')).length} not sure`);
 const popular = workshop.toSorted((a, b) => b.users - a.users);
 for (const size of [100, 500, 1000]) console.log(`of the ${size} most popular: ${popular.slice(0, size).filter(mod => found.has(mod.steam)).length}`);
 writeFileSync(new URL('missing.txt', cache), popular.filter(mod => !found.has(mod.steam)).slice(0, 300).map(mod => [mod.steam, mod.users, mod.package, mod.name, mod.links.join(' ')].join('\t')).join('\n'));

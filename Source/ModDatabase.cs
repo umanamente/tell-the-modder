@@ -12,7 +12,7 @@ namespace TellTheModder;
 /// </summary>
 internal sealed class ModDatabase
 {
-    internal sealed record Entry(string Steam, string Package, string GitHub, bool Issues, bool Reports);
+    internal sealed record Entry(string Steam, string Package, string GitHub, bool Issues, bool Reports, bool Sure);
 
     private readonly Dictionary<string, Entry> bySteam = [], byPackage = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> repositories = new(StringComparer.OrdinalIgnoreCase);
@@ -38,7 +38,7 @@ internal sealed class ModDatabase
         foreach (var line in XDocument.Parse(xml).Root.Elements("mod"))
         {
             string Read(string name) => line.Attribute(name)?.Value.Trim() ?? "";
-            var entry = new Entry(Read("steam"), Read("package"), Read("github"), Read("issues") != "closed", Read("reports") != "no");
+            var entry = new Entry(Read("steam"), Read("package"), Read("github"), Read("issues") != "closed", Read("reports") != "no", Read("sure") != "no");
             if (entry.Steam.Length > 0) bySteam.TryAdd(entry.Steam, entry);
             if (entry.Package.Length > 0) byPackage.TryAdd(entry.Package, entry);
             if (entry.GitHub.Length > 0) repositories.Add(entry.GitHub);
@@ -49,12 +49,12 @@ internal sealed class ModDatabase
     internal Entry Find(string steam, string package) =>
         steam.Length > 0 ? bySteam.GetValueOrDefault(steam) : byPackage.GetValueOrDefault(package);
 
-    /// <summary>Repository "owner/name" of a mod, or null.</summary>
-    internal string Repository(string steam, string package, string url)
+    /// <summary>Repository "owner/name" of a mod, or null, and whether it surely belongs to the author.</summary>
+    internal (string Name, bool Sure) Repository(string steam, string package, string url)
     {
-        if (Find(steam, package) is { } entry) return entry.GitHub.Length > 0 && entry.Issues ? entry.GitHub : null;
+        if (Find(steam, package) is { } entry) return entry.GitHub.Length > 0 && entry.Issues ? (entry.GitHub, entry.Sure) : default;
         // The page of a continued mod often names the repository of the first author, who must not get its reports.
         var match = Regex.Match(url ?? "", @"^https?://(?:www\.)?github\.com/([\w-]+/[\w.-]+?)(?:\.git)?(?:[/?#].*)?$", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
-        return match.Success && !repositories.Contains(match.Groups[1].Value) ? match.Groups[1].Value : null;
+        return match.Success && !repositories.Contains(match.Groups[1].Value) ? (match.Groups[1].Value, false) : default;
     }
 }

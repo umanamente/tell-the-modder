@@ -48,4 +48,8 @@
   <TellTheModder_UploadTexts>{0} ottaa vastaan vain tekstejä, kuten lokin ja modiluettelon. Kuva ja tallennus jäävät pois.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>GitHub-sivu avautui, ja ilmoituksessasi on jo linkki tiedostoihin.\n\nPaina sivulla ”Create”.\n\nTarvitset GitHub-tilin, ja kaikki voivat nähdä ilmoituksen.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Modin Steam-sivu avautui, ja ilmoituksesi teksti kopioitiin. Siinä on linkki tiedostoihin.\n\n1. Aloita uusi keskustelu.\n2. Napsauta tekstikenttää ja paina Ctrl+V.\n\nKaikki voivat nähdä ilmoituksen.</TellTheModder_DiscussionLinked>
+  <TellTheModder_GitHubUnsure>Tämä GitHub-linkki löytyi automaattisesti. Sivu ei ehkä kuulu tämän modin tekijälle.</TellTheModder_GitHubUnsure>
+  <TellTheModder_GitHubAbandoned>Tämä GitHub-sivu vaikuttaa hylätyltä.</TellTheModder_GitHubAbandoned>
+  <TellTheModder_GitHubClosed>Tämä GitHub-sivu ei ota vastaan raportteja.</TellTheModder_GitHubClosed>
+  <TellTheModder_GitHubState>Viimeisin muutos: {0}. Avoimia issueita ja pull requesteja: {1}.</TellTheModder_GitHubState>
 </LanguageData>

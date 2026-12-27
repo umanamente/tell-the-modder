@@ -48,4 +48,8 @@
   <TellTheModder_UploadTexts>{0} n’accepte que des textes, comme le journal et la liste des mods. L’image et la sauvegarde ne sont pas envoyées.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Une page GitHub s’est ouverte, et votre rapport contient déjà un lien vers les fichiers.\n\nCliquez sur « Create » sur la page.\n\nIl faut un compte GitHub, et tout le monde peut voir le rapport.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>La page Steam du mod s’est ouverte et le texte de votre rapport a été copié. Il contient un lien vers les fichiers.\n\n1. Lancez une nouvelle discussion.\n2. Cliquez dans le champ de texte et appuyez sur Ctrl+V.\n\nTout le monde peut voir le rapport.</TellTheModder_DiscussionLinked>
+  <TellTheModder_GitHubUnsure>Ce lien GitHub a été trouvé automatiquement. La page n'appartient peut-être pas à l'auteur de ce mod.</TellTheModder_GitHubUnsure>
+  <TellTheModder_GitHubAbandoned>Cette page GitHub semble abandonnée.</TellTheModder_GitHubAbandoned>
+  <TellTheModder_GitHubClosed>Cette page GitHub n'accepte pas de rapports.</TellTheModder_GitHubClosed>
+  <TellTheModder_GitHubState>Dernière modification : {0}. Issues et pull requests ouvertes : {1}.</TellTheModder_GitHubState>
 </LanguageData>

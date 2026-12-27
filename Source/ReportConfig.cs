@@ -32,8 +32,14 @@ internal sealed class ReportConfig
     /// <summary>Static method "Type:Method" that tells whether a thing has a problem now, or null.</summary>
     internal string Warns { get; private set; }
 
+    /// <summary>Repository "owner/name" that the author did not name in the file, or null. Its page may be wrong or abandoned.</summary>
+    internal string Guessed { get; private set; }
+    /// <summary>Whether the guessed repository surely belongs to the author.</summary>
+    internal bool Sure { get; private set; }
+
     /// <summary>For a mod without the file. The repository is "owner/name" or null.</summary>
-    internal static ReportConfig Unconnected(string repository) => new() { Issues = repository == null ? null : NewIssue("https://github.com/" + repository) };
+    internal static ReportConfig Unconnected(string repository, bool sure) =>
+        new() { Issues = repository == null ? null : NewIssue("https://github.com/" + repository), Guessed = repository, Sure = sure };
 
     /// <summary>Reads the file. Mistakes are returned as texts for the author, and the wrong line is ignored.</summary>
     internal static ReportConfig Parse(string xml, List<string> mistakes)

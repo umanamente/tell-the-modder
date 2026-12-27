@@ -105,6 +105,7 @@ public sealed class Probe : GameComponent
         yield return 5;
         Open("ReportPicker")?.Close(false);
 
+        RepositoryState.Api = "http://127.0.0.1:8799/github";
         ReportWindow.Open(lamp);
         yield return 30;
         Shot("window-without-server");
@@ -123,6 +124,11 @@ public sealed class Probe : GameComponent
         var other = Open("ReportWindow");
         AccessTools.Field(typeof(ReportWindow), "what").SetValue(other, "The block is invisible.");
         AccessTools.Field(typeof(ReportWindow), "withUpload").SetValue(other, true);
+        yield return 5;
+        var state = Field<Task<RepositoryState>>(other, "repository");
+        for (int i = 0; i < 600 && !state.IsCompleted; i++) yield return 1;
+        string doubt = (string)AccessTools.Method(typeof(ReportWindow), "Doubt").Invoke(other, [state.Result]);
+        Check("doubt", doubt.Contains(ReportUi.Tr("GitHubUnsure")) && doubt.Contains(ReportUi.Tr("GitHubAbandoned")) && doubt.Contains("2022-09-18") && doubt.Contains("58"), doubt);
         yield return 5;
         Shot("window-drive");
         yield return 5;

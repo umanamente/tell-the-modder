@@ -20,7 +20,8 @@ const storages = {
   'POST /google/token': { access_token: 'key', expires_in: 3600 }, 'GET /google/drive/v3/files': { files: [] }, 'POST /google/drive/v3/files': { id: 'folder' },
   'POST /google/upload/drive/v3/files': {}, 'PUT /google/place': { id: 'file' }, 'POST /google/drive/v3/files/file/permissions': {},
   'POST /github/login/device/code': { device_code: 'd', user_code: 'AB12-CD34', verification_uri: 'https://github.invalid/login/device', interval: 3 },
-  'POST /github/login/oauth/access_token': { access_token: 'key', expires_in: 28800 }, 'POST /github/gists': { html_url: 'https://gist.github.com/test' }
+  'POST /github/login/oauth/access_token': { access_token: 'key', expires_in: 28800 }, 'GET /github/repos/test-owner/quiet-mod': { open_issues_count: 58, archived: false, has_issues: true },
+  'GET /github/repos/test-owner/quiet-mod/commits': [{ commit: { committer: { date: '2022-09-18T10:00:00Z' } } }], 'POST /github/gists': { html_url: 'https://gist.github.com/test' }
 };
 createServer(async (req, res) => {
   const known = storages[req.method + ' ' + req.url.split('?')[0]];

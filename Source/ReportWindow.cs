@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading;
@@ -35,6 +36,8 @@ internal sealed class ReportWindow : Window
     // The next report starts with the same storage.
     private static Storage storage;
     private readonly Task<bool> accepted;
+    /// <summary>What GitHub says about a page that the author did not name, or null.</summary>
+    private readonly Task<RepositoryState> repository;
     /// <summary>The page that waits for a permission in the browser, or null.</summary>
     private volatile SignInPage page;
     private SignInPage shown;
@@ -50,6 +53,7 @@ internal sealed class ReportWindow : Window
         var token = cancel.Token;
         storage ??= Storage.All.Count > 0 ? Storage.All[0] : null;
         accepted = Task.Run(() => ReportServer.Accepts(mod, token));
+        repository = mod.Config.Guessed is { } guessed ? RepositoryState.Of(guessed) : null;
         withPicture = inColony;
         frame = inColony ? 0 : FirstFrame;
         doCloseX = forcePause = absorbInputAroundWindow = true;
@@ -123,7 +127,10 @@ internal sealed class ReportWindow : Window
         // Only a server passes the address and the profile on. The other ways are public.
         bool server = mod.Config.Server != null, other = accepted.IsCompleted && !(accepted is { IsCompletedSuccessfully: true, Result: true });
         bool upload = other && storage != null && (mod.Config.Issues != null || mod.Discussions != null);
-        float below = (server ? 34 + row + buttons + 8 : 0) + row * (upload ? 3 : 2) + 80 + buttons + 12;
+        var known = repository is { IsCompletedSuccessfully: true } ? repository.Result : null;
+        string doubt = Doubt(known);
+        const float warning = 60;
+        float below = (server ? 34 + row + buttons + 8 : 0) + row * (upload ? 3 : 2) + 80 + (doubt.Length > 0 ? warning : 0) + buttons + 12;
         var area = new Rect(r.x, y, r.width, Math.Max(60, r.yMax - y - below));
         string typed = Widgets.TextArea(area, what, busy);
         if (!busy) what = typed.Length > MaxText ? typed[..MaxText] : typed;
@@ -161,6 +168,7 @@ internal sealed class ReportWindow : Window
             if (Button(new Rect(r.x, y, r.width, buttons), Tr(label), ready && accepts, ready && accepts)) Start(null);
             y += buttons + 8;
         }
+        if (doubt.Length > 0) Label(new Rect(r.x, y - warning, r.width, warning - 6), doubt, Amber, GameFont.Tiny, TextAnchor.LowerLeft, true);
         var ways = new List<(string Label, Action<ReportData> Next)>();
         if (mod.Config.Issues != null) ways.Add(("GitHub", OpenGitHub));
         if (mod.Discussions != null) ways.Add(("Discussions", OpenDiscussions));
@@ -168,10 +176,26 @@ internal sealed class ReportWindow : Window
         float width = (r.width - 8 * (ways.Count - 1)) / ways.Count;
         for (int i = 0; i < ways.Count; i++)
         {
-            bool file = ways[i].Label == "Files";
-            if (Button(new Rect(r.x + (width + 8) * i, y, width, buttons), Tr(ways[i].Label), !file && ready && other, file ? !busy : ready)) Start(ways[i].Next);
+            bool file = ways[i].Label == "Files", hub = ways[i].Label == "GitHub";
+            var place = new Rect(r.x + (width + 8) * i, y, width, buttons);
+            if (hub && mod.Config.Guessed != null) TooltipHandler.TipRegion(place, "github.com/" + mod.Config.Guessed + (known is { Closed: false } ? "\n" + Activity(known) : ""));
+            if (hub && doubt.Length > 0 ? DoubtfulButton(place, Tr("GitHub"), ready && known is not { Closed: true })
+                : Button(place, Tr(ways[i].Label), !file && ready && other, file ? !busy : ready)) Start(ways[i].Next);
         }
     }
+
+    /// <summary>Why a report on GitHub may reach nobody, or an empty text.</summary>
+    private string Doubt(RepositoryState known)
+    {
+        if (mod.Config.Guessed == null) return "";
+        if (known is { Closed: true }) return Tr("GitHubClosed");
+        var reasons = new List<string>();
+        if (!mod.Config.Sure) reasons.Add(Tr("GitHubUnsure"));
+        if (known != null && known.Abandoned(DateTime.UtcNow)) reasons.Add(Tr("GitHubAbandoned") + " " + Activity(known));
+        return string.Join(" ", reasons);
+    }
+
+    private static string Activity(RepositoryState known) => Tr("GitHubState", known.LastCommit.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), known.Open);
 
     private static string Wait(SignInPage page) => page?.Code == null ? Tr("UploadWait", storage.Name) : Tr("UploadCode", storage.Name, page.Code);
 

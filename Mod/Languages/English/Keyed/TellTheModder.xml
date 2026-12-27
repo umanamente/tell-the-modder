@@ -48,4 +48,8 @@
   <TellTheModder_UploadTexts>{0} takes only texts, such as the log and the mod list. The picture and the save are left out.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>A GitHub page has opened, and your report already has a link to the files.\n\nPress "Create" on the page.\n\nThis needs a GitHub account, and everyone can see the report.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>The Steam page of the mod has opened, and the text of your report was copied. It has a link to the files.\n\n1. Press "Start a New Discussion".\n2. Click the text field and press Ctrl+V.\n\nEveryone can see the report.</TellTheModder_DiscussionLinked>
+  <TellTheModder_GitHubUnsure>This link to GitHub was found automatically. The page may not belong to the author of this mod.</TellTheModder_GitHubUnsure>
+  <TellTheModder_GitHubAbandoned>This GitHub page looks abandoned.</TellTheModder_GitHubAbandoned>
+  <TellTheModder_GitHubClosed>This GitHub page takes no reports.</TellTheModder_GitHubClosed>
+  <TellTheModder_GitHubState>Last change: {0}. Open issues and pull requests: {1}.</TellTheModder_GitHubState>
 </LanguageData>

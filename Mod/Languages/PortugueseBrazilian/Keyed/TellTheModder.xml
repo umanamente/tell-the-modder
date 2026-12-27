@@ -48,4 +48,8 @@
   <TellTheModder_UploadTexts>O {0} só aceita textos, como o registro e a lista de mods. A imagem e o jogo salvo ficam de fora.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Uma página do GitHub foi aberta, e o seu relato já tem um link para os arquivos.\n\nClique em "Create" na página.\n\nÉ preciso ter uma conta do GitHub, e todos podem ver o relato.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>A página do mod no Steam foi aberta, e o texto do seu relato foi copiado. Ele tem um link para os arquivos.\n\n1. Inicie uma nova discussão.\n2. Clique no campo de texto e pressione Ctrl+V.\n\nTodos podem ver o relato.</TellTheModder_DiscussionLinked>
+  <TellTheModder_GitHubUnsure>Este link do GitHub foi encontrado automaticamente. A página pode não pertencer ao autor deste mod.</TellTheModder_GitHubUnsure>
+  <TellTheModder_GitHubAbandoned>Esta página do GitHub parece abandonada.</TellTheModder_GitHubAbandoned>
+  <TellTheModder_GitHubClosed>Esta página do GitHub não aceita relatórios.</TellTheModder_GitHubClosed>
+  <TellTheModder_GitHubState>Última alteração: {0}. Issues e pull requests abertos: {1}.</TellTheModder_GitHubState>
 </LanguageData>

@@ -40,6 +40,17 @@ internal static class ReportUi
         return enabled && Widgets.ButtonInvisible(rect);
     }
 
+    /// <summary>A button that works, but leads to a place that may not help.</summary>
+    internal static bool DoubtfulButton(Rect rect, string text, bool enabled)
+    {
+        Widgets.DrawBoxSolidWithOutline(rect, enabled && Mouse.IsOver(rect) ? Hover : Slate, Amber);
+        var mark = new Rect(rect.x + 9, rect.center.y - 10, 20, 20);
+        Widgets.DrawBoxSolid(mark, Amber);
+        Label(mark, "!", Ink, GameFont.Small, TextAnchor.MiddleCenter);
+        Label(new Rect(mark.xMax + 5, rect.y, rect.xMax - mark.xMax - 10, rect.height), text, enabled ? Amber : Dim, GameFont.Small, TextAnchor.MiddleCenter);
+        return enabled && Widgets.ButtonInvisible(rect);
+    }
+
     internal static bool Check(Rect rect, bool value)
     {
         Box(rect, value ? Accent : Ink);

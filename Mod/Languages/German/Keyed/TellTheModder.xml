@@ -48,4 +48,8 @@
   <TellTheModder_UploadTexts>{0} nimmt nur Texte an, etwa das Protokoll und die Modliste. Bild und Spielstand bleiben weg.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Eine GitHub-Seite wurde geöffnet, und dein Bericht enthält schon einen Link zu den Dateien.\n\nKlicke auf der Seite auf „Create“.\n\nDafür brauchst du ein GitHub-Konto, und jeder kann den Bericht sehen.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Die Steam-Seite der Mod wurde geöffnet und der Text deines Berichts kopiert. Er enthält einen Link zu den Dateien.\n\n1. Starte eine neue Diskussion.\n2. Klicke in das Textfeld und drücke Strg+V.\n\nJeder kann den Bericht sehen.</TellTheModder_DiscussionLinked>
+  <TellTheModder_GitHubUnsure>Dieser GitHub-Link wurde automatisch gefunden. Die Seite gehört vielleicht nicht dem Autor dieser Mod.</TellTheModder_GitHubUnsure>
+  <TellTheModder_GitHubAbandoned>Diese GitHub-Seite wirkt verlassen.</TellTheModder_GitHubAbandoned>
+  <TellTheModder_GitHubClosed>Diese GitHub-Seite nimmt keine Berichte an.</TellTheModder_GitHubClosed>
+  <TellTheModder_GitHubState>Letzte Änderung: {0}. Offene Issues und Pull Requests: {1}.</TellTheModder_GitHubState>
 </LanguageData>

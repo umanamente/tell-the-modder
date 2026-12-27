@@ -54,7 +54,8 @@ internal static class ReportMods
     private static ReportConfig Unconnected(ModMetaData meta, ModDatabase database)
     {
         var (steam, package) = (ReportMod.SteamNumber(meta), meta.PackageIdNonUnique);
-        return database.Find(steam, package) is { Reports: false } ? null : ReportConfig.Unconnected(database.Repository(steam, package, meta.Url));
+        var (repository, sure) = database.Repository(steam, package, meta.Url);
+        return database.Find(steam, package) is { Reports: false } ? null : ReportConfig.Unconnected(repository, sure);
     }
 
     internal static ReportMod Of(Thing thing) => thing.def.modContentPack is { } content ? All.Find(mod => mod.Content == content) : null;

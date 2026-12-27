@@ -48,4 +48,8 @@
   <TellTheModder_UploadTexts>{0} accetta solo testi, come il registro e l’elenco delle mod. L’immagine e il salvataggio restano fuori.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Si è aperta una pagina di GitHub e la segnalazione contiene già un link ai file.\n\nPremi "Create" nella pagina.\n\nServe un account GitHub e tutti possono vedere la segnalazione.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Si è aperta la pagina Steam della mod e il testo della segnalazione è stato copiato. Contiene un link ai file.\n\n1. Avvia una nuova discussione.\n2. Fai clic nel campo di testo e premi Ctrl+V.\n\nTutti possono vedere la segnalazione.</TellTheModder_DiscussionLinked>
+  <TellTheModder_GitHubUnsure>Questo link a GitHub è stato trovato automaticamente. La pagina potrebbe non appartenere all'autore di questa mod.</TellTheModder_GitHubUnsure>
+  <TellTheModder_GitHubAbandoned>Questa pagina GitHub sembra abbandonata.</TellTheModder_GitHubAbandoned>
+  <TellTheModder_GitHubClosed>Questa pagina GitHub non accetta segnalazioni.</TellTheModder_GitHubClosed>
+  <TellTheModder_GitHubState>Ultima modifica: {0}. Issue e pull request aperte: {1}.</TellTheModder_GitHubState>
 </LanguageData>

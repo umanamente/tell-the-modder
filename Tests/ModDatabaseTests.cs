@@ -16,6 +16,7 @@ public sealed class ModDatabaseTests
               <mod steam="10" package="A.First" github="first/mod" />
               <mod steam="20" package="b.copy" github="wrong/mod" />
               <mod steam="30" package="c" github="quiet/mod" issues="closed" />
+              <mod steam="50" package="e" github="copy/mod" sure="no" />
             </mods>
             """);
         return database;
@@ -34,7 +35,14 @@ public sealed class ModDatabaseTests
     [InlineData("99", "x", "https://steamcommunity.com/?u=github.com/a/b", null)]
     [InlineData("99", "x", null, null)]
     public void Finds_the_repository(string steam, string package, string url, string expected) =>
-        Assert.Equal(expected, Sample().Repository(steam, package, url));
+        Assert.Equal(expected, Sample().Repository(steam, package, url).Name);
+
+    [Theory]
+    [InlineData("10", "a.first", null, true)]
+    [InlineData("50", "e", null, false)]
+    [InlineData("99", "x", "https://github.com/own/repo", false)]                    // often the page of the first author
+    public void Tells_whether_the_repository_is_sure(string steam, string package, string url, bool expected) =>
+        Assert.Equal(expected, Sample().Repository(steam, package, url).Sure);
 
     [Fact]
     public void An_author_can_refuse_reports()

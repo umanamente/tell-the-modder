@@ -48,4 +48,8 @@
   <TellTheModder_UploadTexts>{0} принимает только тексты: журнал, список модов и подобное. Снимок и сохранение не попадут в отчёт.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Открылась страница GitHub, ссылка на файлы уже есть в отчёте.\n\nНажмите на странице «Create».\n\nНужен аккаунт GitHub, и отчёт увидят все.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Открылась страница мода в Steam, текст отчёта скопирован. В нём есть ссылка на файлы.\n\n1. Нажмите «Начать новое обсуждение».\n2. Щёлкните по полю для текста и нажмите Ctrl+V.\n\nОтчёт увидят все.</TellTheModder_DiscussionLinked>
+  <TellTheModder_GitHubUnsure>Ссылка на GitHub найдена автоматически. Возможно, страница не принадлежит автору этого мода.</TellTheModder_GitHubUnsure>
+  <TellTheModder_GitHubAbandoned>Похоже, эта страница GitHub заброшена.</TellTheModder_GitHubAbandoned>
+  <TellTheModder_GitHubClosed>Эта страница GitHub не принимает отчёты.</TellTheModder_GitHubClosed>
+  <TellTheModder_GitHubState>Последнее изменение: {0}. Открытых issues и pull requests: {1}.</TellTheModder_GitHubState>
 </LanguageData>

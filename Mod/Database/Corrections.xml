@@ -4,6 +4,7 @@
   steam    number of the Workshop page
   package  package id, for a mod without a Workshop page
   github   owner/repository, or empty if the mod has none
+  sure     "no" if the repository may not belong to the author
   reports  "no" if the author wants no reports from this mod
 -->
 <mods>

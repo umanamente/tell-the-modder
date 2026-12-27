@@ -48,4 +48,8 @@
   <TellTheModder_UploadTexts>{0} приймає лише тексти: журнал, список модів тощо. Знімок і збереження не потраплять до звіту.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Відкрилася сторінка GitHub, посилання на файли вже є у звіті.\n\nНатисніть на сторінці «Create».\n\nПотрібен обліковий запис GitHub, і звіт побачать усі.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Відкрилася сторінка мода у Steam, текст звіту скопійовано. У ньому є посилання на файли.\n\n1. Почніть нове обговорення.\n2. Клацніть поле для тексту й натисніть Ctrl+V.\n\nЗвіт побачать усі.</TellTheModder_DiscussionLinked>
+  <TellTheModder_GitHubUnsure>Посилання на GitHub знайдено автоматично. Можливо, сторінка не належить автору цього мода.</TellTheModder_GitHubUnsure>
+  <TellTheModder_GitHubAbandoned>Схоже, ця сторінка GitHub покинута.</TellTheModder_GitHubAbandoned>
+  <TellTheModder_GitHubClosed>Ця сторінка GitHub не приймає звіти.</TellTheModder_GitHubClosed>
+  <TellTheModder_GitHubState>Остання зміна: {0}. Відкритих issues і pull requests: {1}.</TellTheModder_GitHubState>
 </LanguageData>

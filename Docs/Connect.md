@@ -6,6 +6,13 @@ Players who have Tell the Modder can then report a problem with your mod from in
 
 Players can report a problem with your mod even if you do nothing. The text then goes to your GitHub issues or your Steam discussions, and the player sends it with their own account. The Steam page comes from the game. The repository comes from [our list](../Mod/Database/Found.xml), which is made from the links on Workshop pages and the files `About/PublishedFileId.txt` on GitHub, or from `<url>` in your `About.xml`.
 
+Before a player reports on a repository that you did not name yourself, the game asks GitHub how alive it is. The button turns amber and says why if:
+
+- the link is not proven, for example because it comes from `<url>` or the repository could be a copy
+- the last commit is older than 18 months and at least 5 issues and pull requests are open
+
+The button is off if the repository is gone, archived or takes no issues. A repository from your own file, described below, is never checked.
+
 If the repository is wrong or missing, add a line to [Corrections.xml](../Mod/Database/Corrections.xml) or connect your mod. If you want no reports from this mod, add the file below with `<off />` as its only line.
 
 ## Add one file
