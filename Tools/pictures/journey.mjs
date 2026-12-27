@@ -8,7 +8,7 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { siCloudflare, siDiscord, siDocker, siDropbox, siGithub, siGoogledrive, siNodedotjs, siSteam, siTelegram } from 'simple-icons';
+import { siDiscord, siDropbox, siGithub, siGoogledrive, siSteam, siTelegram } from 'simple-icons';
 import { bar, bug, color, cursor, info, json, languages, machine, read, tick, write } from './parts.mjs';
 
 const width = 1000, height = 1180;
@@ -57,7 +57,7 @@ const parcel = (label = '') => path('M0 30 24 0H196L220 30V122H0Z', ink, 3, '#d9
   + label;
 const sticker = rect(80, 48, 60, 60, white, 6, edge(ink, 2.5)) + at(87, 54, bug.replaceAll(yellow, ink), .46);
 
-// The two roads
+// The two ways
 
 /** The sign of a service in its own colour. The signs belong to their owners and only name the services. */
 const sign = ({ hex, path }, x, y, size) => at(x, y, `<path fill="#${hex}" d="${path}"/>`, +(size / 24).toFixed(3));
@@ -70,14 +70,18 @@ const browser = () => rect(0, 0, 290, 138, card, 8, edge()) + path('M0 8Q0 0 8 0
   + bar(16, 38, 130, 10, ink) + rect(16, 58, 258, 44, '#f4f7f7', 4, edge('#a9b7b8', 1.5)) + [236, 210].map((w, i) => bar(26, 69 + 14 * i, w, 6, '#8b979c')).join('')
   + rect(194, 110, 80, 20, '#2f8f5b', 5) + bar(212, 117, 44, 6, white) + at(248, 118, cursor, 1.3);
 
-const rack = [0, 1, 2].map(i => rect(0, 34 * i, 128, 30, dark, 5, edge(ink, 2.5)) + [0, 1, 2].map(j => bar(12 + 20 * j, 34 * i + 12, 14, 6)).join('')
-  + `<circle cx="100" cy="${34 * i + 15}" r="4.500" fill="${mint}"/><circle cx="114" cy="${34 * i + 15}" r="4.500" fill="${i === 1 ? yellow : mint}"/>`).join('');
+/** The window of the mod with its one button. */
+const sending = rect(0, 0, 150, 98, dark, 6, edge(ink, 2.5)) + bar(14, 14, 70, 8, white) + bar(14, 32, 118, 6) + bar(14, 46, 96, 6) + rect(14, 64, 122, 22, yellow, 5) + bar(50, 72, 50, 6, ink) + at(112, 74, cursor, 1.35)
+  + path('M160 50H184M176 41l9 9-9 9', ink, 4);
 
 const channels = {
   GitHub: sign(siGithub, 5, 5, 34), Telegram: sign(siTelegram, 5, 5, 34), Discord: sign(siDiscord, 5, 5, 34),
   mail: rect(7, 11, 30, 22, 'none', 3, edge(ink, 2.8)) + path('M8 13 22 24 36 13', ink, 2.8),
   webhook: path('M17 11C10 12 13 21 8 22 13 23 10 32 17 33M27 11C34 12 31 21 36 22 31 23 34 32 27 33', ink, 2.8),
 };
+
+// The author of the picture takes these three.
+const picked = ['Telegram', 'Discord', 'mail'];
 
 /** The author reads the report and mends the mod. */
 const desk = () => rect(0, 128, 330, 14, '#8a5a34', 4, edge(ink, 3)) + path('M24 142V168M306 142V168', ink, 6)
@@ -95,8 +99,6 @@ function picture(language) {
     + say(key, x + 50, y, 21, limit - 50, { weight: 800, rows: 2 });
   const arrow = (d, stroke = ink) => `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="6" stroke-linejoin="round" marker-end="url(#${stroke === ink ? 'to' : 'back'})"/>`;
   const head = (id, fill) => `<marker id="${id}" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10Z" fill="${fill}"/></marker>`;
-  const host = (name, icon, x) => rect(x, 584, 74, 66, pale, 10, edge(ink, 2)) + sign(icon, x + 21, 589, 32)
-    + write(name, 'english', { x: x + 37, y: 635, size: 12, least: 9, width: 68, weight: 700, fill: ink, center: true });
   const item = (drawing, key, x, y, middle, more) => at(x, y, drawing) + say(key, middle, 208, 14.5, 98, { center: true, rows: 2, weight: 700, ...more });
 
   const play = plate(30, 30, 450, 330, '#8d9465') + `<g clip-path="url(#ground)">${at(30, 30, colony())}</g>` + at(252, 178, panel())
@@ -107,12 +109,11 @@ function picture(language) {
   const any = plate(30, 440, 370, 380) + step(3, 'any', 46, 474, 340) + at(70, 510, browser())
     + sign(siGithub, 48, 666, 26) + sign(siSteam, 48, 700, 26) + say('page', 90, 696, 16, 300, { rows: 3, weight: 700 })
     + sign(siGoogledrive, 48, 742, 26) + sign(siDropbox, 48, 776, 26) + say('storage', 90, 772, 14.5, 296, { rows: 3, fill: soft });
-  const own = plate(440, 440, 530, 380) + step(3, 'server', 456, 474, 500) + at(462, 520, rack)
-    + at(610, 528, mailbox, .92) + say('button', 726, 532, 16, 230, { rows: 2, weight: 700 }) + say('runs', 726, 567, 14, 230, { rows: 1 })
-    + host('Cloudflare', siCloudflare, 726) + host('Docker', siDocker, 804) + host('Node.js', siNodedotjs, 882)
-    + say('channels', 462, 679, 16, 490, { rows: 1, weight: 700 })
-    + Object.entries(channels).map(([name, drawing], i) => rect(462 + 100 * i, 702, 88, 96, card, 12, edge(ink, 2.5)) + at(484 + 100 * i, 711, drawing)
-      + (texts[`journey.${name}`] ? say(name, 506 + 100 * i, 779, 14, 80, { center: true, weight: 700 }) : write(name === 'webhook' ? 'Webhook' : name, 'english', { x: 506 + 100 * i, y: 779, size: 14, least: 10, width: 80, weight: 700, fill: ink, center: true }))).join('');
+  const own = plate(440, 440, 530, 380) + step(3, 'own', 456, 474, 500) + at(462, 522, sending) + at(660, 526, mailbox) + say('button', 786, 572, 17, 172, { rows: 3, weight: 700 })
+    + say('channels', 462, 662, 16, 490, { rows: 2, weight: 700 })
+    + Object.entries(channels).map(([name, drawing], i) => rect(462 + 100 * i, 696, 88, 102, card, 12, edge(ink, 2.5)) + at(480 + 100 * i, 708, drawing, 1.18)
+      + (texts[`journey.${name}`] ? say(name, 506 + 100 * i, 780, 14, 80, { center: true, weight: 700 }) : write(name === 'webhook' ? 'Webhook' : name, 'english', { x: 506 + 100 * i, y: 780, size: 14, least: 10, width: 80, weight: 700, fill: ink, center: true }))
+      + (picked.includes(name) ? `<circle cx="${545 + 100 * i}" cy="701" r="11" fill="${mint}"${edge(ink, 2)}/>` + tick(539.5 + 100 * i, 701, 11.5, ink) : '')).join('');
   const mend = plate(30, 900, 450, 250) + at(90, 912, desk()) + step(4, 'mend', 46, 1113, 420);
   const reply = plate(520, 900, 450, 250, dark) + rect(560, 922, 370, 128, color.field, 8, edge(line, 2))
     + spokenLabel(label('Reply').replace('{0}', '12'), 580, 946, 18, 330, { weight: 800 })

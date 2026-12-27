@@ -50,12 +50,11 @@
   "journey.any": "Any mod: the right page opens",
   "journey.page": "GitHub or Steam, with your text ready. You only send it.",
   "journey.storage": "The files go to your own Google Drive or Dropbox, and the link is already in the report.",
-  "journey.server": "Some authors run a report server",
+  "journey.own": "Some mod authors set up their own channels",
   "journey.button": "One button, no account",
-  "journey.runs": "The server runs on",
-  "journey.channels": "It brings reports where the author likes to read",
+  "journey.channels": "The author chooses one or several places for the reports",
   "journey.mail": "E-mail",
   "journey.mend": "The author sees what broke and can fix it",
-  "journey.answer": "With a report server, the answer comes into your game",
+  "journey.answer": "The answer can come right into your game",
   "journey.or": "or"
 }

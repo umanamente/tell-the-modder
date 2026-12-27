@@ -51,14 +51,13 @@
     "journey.any": "Любой мод: откроется нужная страница",
     "journey.page": "GitHub или Steam, текст уже готов. Вам остаётся отправить.",
     "journey.storage": "Файлы попадают на ваш Google Drive или Dropbox, а ссылка уже в отчёте.",
-    "journey.server": "У некоторых авторов свой сервер отчётов",
     "journey.button": "Одна кнопка, без учётной записи",
-    "journey.runs": "Сервер работает на",
-    "journey.channels": "Он приносит отчёты туда, где удобно автору",
+    "journey.channels": "Автор сам выбирает, куда приходят отчёты: в одно место или в несколько",
     "journey.mail": "Почта",
     "journey.mend": "Автор видит, что сломалось, и может исправить",
-    "journey.answer": "Если есть сервер, ответ придёт прямо в игру",
-    "journey.or": "или"
+    "journey.answer": "Ответ может прийти прямо в игру",
+    "journey.or": "или",
+    "journey.own": "Некоторые авторы модов настраивают свои каналы"
   },
   "from": {
     "tagline": "5c8b0aab",
@@ -112,13 +111,12 @@
     "journey.any": "7ce21cf4",
     "journey.page": "40fef6e7",
     "journey.storage": "d39b3970",
-    "journey.server": "48f3fc09",
     "journey.button": "057d64fe",
-    "journey.runs": "15b17fcb",
-    "journey.channels": "c239754a",
+    "journey.channels": "6d86eaba",
     "journey.mail": "2550d962",
     "journey.mend": "ec20fe39",
-    "journey.answer": "37572f2c",
-    "journey.or": "7175517a"
+    "journey.answer": "0103d78a",
+    "journey.or": "7175517a",
+    "journey.own": "9451c7c5"
   }
 }
