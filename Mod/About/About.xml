@@ -6,7 +6,7 @@
     <li>1.7</li>
   </supportedVersions>
   <packageId>umanamente.tellthemodder</packageId>
-  <modVersion>0.1.0</modVersion>
+  <modVersion>1.0.0</modVersion>
   <description>Report a problem to the author of a mod without leaving the game.
 
 Click the bug next to the information button of a building, or "Report a problem" in the menu. Write what went wrong and send it. The game adds the log, the mod list and a screenshot. If the author runs a report server, the answer appears in the main menu.
