@@ -40,10 +40,12 @@
   <TellTheModder_Choose>Which mod has the problem?</TellTheModder_Choose>
   <TellTheModder_Errors>Errors in the log: {0}</TellTheModder_Errors>
   <TellTheModder_NoMods>None of your mods takes reports this way.</TellTheModder_NoMods>
-  <TellTheModder_Drive>Upload the files to my Google Drive. Everyone with the link can open them</TellTheModder_Drive>
-  <TellTheModder_DriveWait>Your browser has opened. Allow access to Google Drive there. Tell the Modder sees only the files that it creates itself.</TellTheModder_DriveWait>
-  <TellTheModder_DriveDone>Done. You can close this page and return to the game.</TellTheModder_DriveDone>
-  <TellTheModder_DriveFailed>The files could not be uploaded to Google Drive. Try again, or send the report without Google Drive.</TellTheModder_DriveFailed>
+  <TellTheModder_Upload>Upload the files. Everyone with the link can open them</TellTheModder_Upload>
+  <TellTheModder_UploadWait>Your browser has opened. Allow access to {0} there. Tell the Modder sees only the files that it creates itself.</TellTheModder_UploadWait>
+  <TellTheModder_UploadCode>Your browser has opened. Enter the code {1} on {0}, it is already copied. GitHub gives access to all your gists, but Tell the Modder only adds a new one.</TellTheModder_UploadCode>
+  <TellTheModder_UploadDone>Done. You can close this page and return to the game.</TellTheModder_UploadDone>
+  <TellTheModder_UploadFailed>The files could not be uploaded to {0}. Try again, or send the report without the upload.</TellTheModder_UploadFailed>
+  <TellTheModder_UploadTexts>{0} takes only texts, such as the log and the mod list. The picture and the save are left out.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>A GitHub page has opened, and your report already has a link to the files.\n\nPress "Create" on the page.\n\nThis needs a GitHub account, and everyone can see the report.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>The Steam page of the mod has opened, and the text of your report was copied. It has a link to the files.\n\n1. Press "Start a New Discussion".\n2. Click the text field and press Ctrl+V.\n\nEveryone can see the report.</TellTheModder_DiscussionLinked>
 </LanguageData>

@@ -40,10 +40,12 @@
   <TellTheModder_Choose>Quel mod pose problème ?</TellTheModder_Choose>
   <TellTheModder_Errors>Erreurs dans le journal : {0}</TellTheModder_Errors>
   <TellTheModder_NoMods>Aucun de vos mods ne reçoit de rapports de cette façon.</TellTheModder_NoMods>
-  <TellTheModder_Drive>Envoyer les fichiers sur mon Google Drive. Toute personne ayant le lien peut les ouvrir</TellTheModder_Drive>
-  <TellTheModder_DriveWait>Votre navigateur s’est ouvert. Autorisez-y l’accès à Google Drive. Tell the Modder ne voit que les fichiers qu’il crée lui-même.</TellTheModder_DriveWait>
-  <TellTheModder_DriveDone>C’est fait. Vous pouvez fermer cette page et revenir au jeu.</TellTheModder_DriveDone>
-  <TellTheModder_DriveFailed>Les fichiers n’ont pas pu être envoyés sur Google Drive. Réessayez ou envoyez le rapport sans Google Drive.</TellTheModder_DriveFailed>
+  <TellTheModder_Upload>Mettre les fichiers en ligne. Toute personne ayant le lien peut les ouvrir</TellTheModder_Upload>
+  <TellTheModder_UploadWait>Votre navigateur s’est ouvert. Autorisez-y l’accès à {0}. Tell the Modder ne voit que les fichiers qu’il crée lui-même.</TellTheModder_UploadWait>
+  <TellTheModder_UploadCode>Votre navigateur s’est ouvert. Saisissez le code {1} sur {0}, il est déjà copié. GitHub donne accès à tous vos gists, mais Tell the Modder ne fait qu’en ajouter un.</TellTheModder_UploadCode>
+  <TellTheModder_UploadDone>C’est fait. Vous pouvez fermer cette page et revenir au jeu.</TellTheModder_UploadDone>
+  <TellTheModder_UploadFailed>Les fichiers n’ont pas pu être envoyés sur {0}. Réessayez ou envoyez le rapport sans mise en ligne.</TellTheModder_UploadFailed>
+  <TellTheModder_UploadTexts>{0} n’accepte que des textes, comme le journal et la liste des mods. L’image et la sauvegarde ne sont pas envoyées.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Une page GitHub s’est ouverte, et votre rapport contient déjà un lien vers les fichiers.\n\nCliquez sur « Create » sur la page.\n\nIl faut un compte GitHub, et tout le monde peut voir le rapport.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>La page Steam du mod s’est ouverte et le texte de votre rapport a été copié. Il contient un lien vers les fichiers.\n\n1. Lancez une nouvelle discussion.\n2. Cliquez dans le champ de texte et appuyez sur Ctrl+V.\n\nTout le monde peut voir le rapport.</TellTheModder_DiscussionLinked>
 </LanguageData>

@@ -40,10 +40,12 @@
   <TellTheModder_Choose>¿Qué mod tiene el problema?</TellTheModder_Choose>
   <TellTheModder_Errors>Errores en el registro: {0}</TellTheModder_Errors>
   <TellTheModder_NoMods>Ninguno de tus mods recibe reportes de esta forma.</TellTheModder_NoMods>
-  <TellTheModder_Drive>Subir los archivos a mi Google Drive. Cualquiera con el enlace puede abrirlos</TellTheModder_Drive>
-  <TellTheModder_DriveWait>Se abrió el navegador. Permite ahí el acceso a Google Drive. Tell the Modder solo ve los archivos que crea él mismo.</TellTheModder_DriveWait>
-  <TellTheModder_DriveDone>Listo. Puedes cerrar esta página y volver al juego.</TellTheModder_DriveDone>
-  <TellTheModder_DriveFailed>No se pudieron subir los archivos a Google Drive. Inténtalo de nuevo o envía el reporte sin Google Drive.</TellTheModder_DriveFailed>
+  <TellTheModder_Upload>Subir los archivos. Cualquiera con el enlace puede abrirlos</TellTheModder_Upload>
+  <TellTheModder_UploadWait>Se abrió el navegador. Permite ahí el acceso a {0}. Tell the Modder solo ve los archivos que crea él mismo.</TellTheModder_UploadWait>
+  <TellTheModder_UploadCode>Se abrió el navegador. Ingresa el código {1} en {0}, ya está copiado. GitHub da acceso a todos tus gists, pero Tell the Modder solo agrega uno nuevo.</TellTheModder_UploadCode>
+  <TellTheModder_UploadDone>Listo. Puedes cerrar esta página y volver al juego.</TellTheModder_UploadDone>
+  <TellTheModder_UploadFailed>No se pudieron subir los archivos a {0}. Inténtalo de nuevo o envía el reporte sin subirlos.</TellTheModder_UploadFailed>
+  <TellTheModder_UploadTexts>{0} solo acepta textos, como el registro y la lista de mods. La imagen y la partida guardada no se incluyen.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Se abrió una página de GitHub y tu reporte ya tiene un enlace a los archivos.\n\nPresiona "Create" en la página.\n\nNecesitas una cuenta de GitHub, y todos pueden ver el reporte.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Se abrió la página de Steam del mod y se copió el texto de tu reporte. Tiene un enlace a los archivos.\n\n1. Inicia una nueva discusión.\n2. Haz clic en el campo de texto y presiona Ctrl+V.\n\nTodos pueden ver el reporte.</TellTheModder_DiscussionLinked>
 </LanguageData>

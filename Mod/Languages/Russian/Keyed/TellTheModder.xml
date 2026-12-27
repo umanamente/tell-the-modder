@@ -40,10 +40,12 @@
   <TellTheModder_Choose>С каким модом проблема?</TellTheModder_Choose>
   <TellTheModder_Errors>Ошибок в журнале: {0}</TellTheModder_Errors>
   <TellTheModder_NoMods>Ни один из ваших модов не принимает отчёты этим способом.</TellTheModder_NoMods>
-  <TellTheModder_Drive>Загрузить файлы на мой Google Drive. Их откроет любой, у кого есть ссылка</TellTheModder_Drive>
-  <TellTheModder_DriveWait>Открылся браузер. Разрешите в нём доступ к Google Drive. Tell the Modder видит только те файлы, которые создаёт сам.</TellTheModder_DriveWait>
-  <TellTheModder_DriveDone>Готово. Эту страницу можно закрыть и вернуться в игру.</TellTheModder_DriveDone>
-  <TellTheModder_DriveFailed>Не удалось загрузить файлы на Google Drive. Попробуйте ещё раз или отправьте отчёт без Google Drive.</TellTheModder_DriveFailed>
+  <TellTheModder_Upload>Загрузить файлы. Их откроет любой, у кого есть ссылка</TellTheModder_Upload>
+  <TellTheModder_UploadWait>Открылся браузер. Разрешите в нём доступ к {0}. Tell the Modder видит только те файлы, которые создаёт сам.</TellTheModder_UploadWait>
+  <TellTheModder_UploadCode>Открылся браузер. Введите код {1} на {0}, он уже скопирован. GitHub даёт доступ ко всем вашим gist, но Tell the Modder только добавляет новый.</TellTheModder_UploadCode>
+  <TellTheModder_UploadDone>Готово. Эту страницу можно закрыть и вернуться в игру.</TellTheModder_UploadDone>
+  <TellTheModder_UploadFailed>Не удалось загрузить файлы на {0}. Попробуйте ещё раз или отправьте отчёт без загрузки.</TellTheModder_UploadFailed>
+  <TellTheModder_UploadTexts>{0} принимает только тексты: журнал, список модов и подобное. Снимок и сохранение не попадут в отчёт.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Открылась страница GitHub, ссылка на файлы уже есть в отчёте.\n\nНажмите на странице «Create».\n\nНужен аккаунт GitHub, и отчёт увидят все.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Открылась страница мода в Steam, текст отчёта скопирован. В нём есть ссылка на файлы.\n\n1. Нажмите «Начать новое обсуждение».\n2. Щёлкните по полю для текста и нажмите Ctrl+V.\n\nОтчёт увидят все.</TellTheModder_DiscussionLinked>
 </LanguageData>

@@ -13,10 +13,12 @@
     <Version>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/../Mod/About/About.xml')), '(?&lt;=&lt;modVersion&gt;)[\d.]+').Value)</Version>
   </PropertyGroup>
 
-  <!-- The numbers of the Google app, see Docs/GoogleDrive.md. A build without them has no upload to Google Drive. -->
-  <ItemGroup Condition="'$(GoogleClientId)' != ''">
+  <!-- The numbers of the registered apps, see Docs/Storages.md. A build without one of them has no upload to that storage. -->
+  <ItemGroup>
     <AssemblyMetadata Include="GoogleClientId" Value="$(GoogleClientId)" />
     <AssemblyMetadata Include="GoogleClientSecret" Value="$(GoogleClientSecret)" />
+    <AssemblyMetadata Include="DropboxClientId" Value="$(DropboxClientId)" />
+    <AssemblyMetadata Include="GitHubClientId" Value="$(GitHubClientId)" />
   </ItemGroup>
 
   <ItemGroup>

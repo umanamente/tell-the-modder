@@ -40,10 +40,12 @@
   <TellTheModder_Choose>¿Qué mod tiene el problema?</TellTheModder_Choose>
   <TellTheModder_Errors>Errores en el registro: {0}</TellTheModder_Errors>
   <TellTheModder_NoMods>Ninguno de tus mods recibe informes de esta forma.</TellTheModder_NoMods>
-  <TellTheModder_Drive>Subir los archivos a mi Google Drive. Cualquiera con el enlace puede abrirlos</TellTheModder_Drive>
-  <TellTheModder_DriveWait>Se ha abierto el navegador. Permite allí el acceso a Google Drive. Tell the Modder solo ve los archivos que crea él mismo.</TellTheModder_DriveWait>
-  <TellTheModder_DriveDone>Listo. Puedes cerrar esta página y volver al juego.</TellTheModder_DriveDone>
-  <TellTheModder_DriveFailed>No se han podido subir los archivos a Google Drive. Inténtalo de nuevo o envía el informe sin Google Drive.</TellTheModder_DriveFailed>
+  <TellTheModder_Upload>Subir los archivos. Cualquiera con el enlace puede abrirlos</TellTheModder_Upload>
+  <TellTheModder_UploadWait>Se ha abierto el navegador. Permite allí el acceso a {0}. Tell the Modder solo ve los archivos que crea él mismo.</TellTheModder_UploadWait>
+  <TellTheModder_UploadCode>Se ha abierto el navegador. Introduce el código {1} en {0}, ya está copiado. GitHub da acceso a todos tus gists, pero Tell the Modder solo añade uno nuevo.</TellTheModder_UploadCode>
+  <TellTheModder_UploadDone>Listo. Puedes cerrar esta página y volver al juego.</TellTheModder_UploadDone>
+  <TellTheModder_UploadFailed>No se han podido subir los archivos a {0}. Inténtalo de nuevo o envía el informe sin subirlos.</TellTheModder_UploadFailed>
+  <TellTheModder_UploadTexts>{0} solo acepta textos, como el registro y la lista de mods. La imagen y la partida guardada no se incluyen.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Se ha abierto una página de GitHub y tu informe ya tiene un enlace a los archivos.\n\nPulsa «Create» en la página.\n\nNecesitas una cuenta de GitHub, y todos pueden ver el informe.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Se ha abierto la página de Steam del mod y se ha copiado el texto de tu informe. Tiene un enlace a los archivos.\n\n1. Inicia una nueva discusión.\n2. Haz clic en el campo de texto y pulsa Ctrl+V.\n\nTodos pueden ver el informe.</TellTheModder_DiscussionLinked>
 </LanguageData>

@@ -40,10 +40,12 @@
   <TellTheModder_Choose>Welche Mod hat das Problem?</TellTheModder_Choose>
   <TellTheModder_Errors>Fehler im Protokoll: {0}</TellTheModder_Errors>
   <TellTheModder_NoMods>Keine deiner Mods nimmt auf diesem Weg Berichte an.</TellTheModder_NoMods>
-  <TellTheModder_Drive>Dateien auf mein Google Drive hochladen. Jeder mit dem Link kann sie öffnen</TellTheModder_Drive>
-  <TellTheModder_DriveWait>Dein Browser wurde geöffnet. Erlaube dort den Zugriff auf Google Drive. Tell the Modder sieht nur die Dateien, die es selbst erstellt.</TellTheModder_DriveWait>
-  <TellTheModder_DriveDone>Fertig. Du kannst diese Seite schließen und zum Spiel zurückkehren.</TellTheModder_DriveDone>
-  <TellTheModder_DriveFailed>Die Dateien konnten nicht auf Google Drive hochgeladen werden. Versuche es erneut oder sende den Bericht ohne Google Drive.</TellTheModder_DriveFailed>
+  <TellTheModder_Upload>Dateien hochladen. Jeder mit dem Link kann sie öffnen</TellTheModder_Upload>
+  <TellTheModder_UploadWait>Dein Browser wurde geöffnet. Erlaube dort den Zugriff auf {0}. Tell the Modder sieht nur die Dateien, die es selbst erstellt.</TellTheModder_UploadWait>
+  <TellTheModder_UploadCode>Dein Browser wurde geöffnet. Gib auf {0} den Code {1} ein, er ist schon kopiert. GitHub gibt Zugriff auf alle deine Gists, aber Tell the Modder fügt nur ein neues hinzu.</TellTheModder_UploadCode>
+  <TellTheModder_UploadDone>Fertig. Du kannst diese Seite schließen und zum Spiel zurückkehren.</TellTheModder_UploadDone>
+  <TellTheModder_UploadFailed>Die Dateien konnten nicht auf {0} hochgeladen werden. Versuche es erneut oder sende den Bericht ohne Hochladen.</TellTheModder_UploadFailed>
+  <TellTheModder_UploadTexts>{0} nimmt nur Texte an, etwa das Protokoll und die Modliste. Bild und Spielstand bleiben weg.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Eine GitHub-Seite wurde geöffnet, und dein Bericht enthält schon einen Link zu den Dateien.\n\nKlicke auf der Seite auf „Create“.\n\nDafür brauchst du ein GitHub-Konto, und jeder kann den Bericht sehen.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Die Steam-Seite der Mod wurde geöffnet und der Text deines Berichts kopiert. Er enthält einen Link zu den Dateien.\n\n1. Starte eine neue Diskussion.\n2. Klicke in das Textfeld und drücke Strg+V.\n\nJeder kann den Bericht sehen.</TellTheModder_DiscussionLinked>
 </LanguageData>

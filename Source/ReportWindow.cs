@@ -31,13 +31,16 @@ internal sealed class ReportWindow : Window
     private int frame;
     private State state;
     private string what = "", contact = "", message = "";
-    private bool withPicture, withSave, withSteam, withDrive;
+    private bool withPicture, withSave, withSteam, withUpload;
+    // The next report starts with the same storage.
+    private static Storage storage;
     private readonly Task<bool> accepted;
-    /// <summary>The question about Google Drive that waits in the browser, or null.</summary>
-    private volatile GoogleDrive.Question question;
+    /// <summary>The page that waits for a permission in the browser, or null.</summary>
+    private volatile SignInPage page;
+    private SignInPage shown;
     private Task<Action> work;
 
-    private sealed class DriveException(Exception inner) : Exception(inner.Message, inner) { }
+    private sealed class UploadException(Exception inner) : Exception(inner.Message, inner) { }
 
     internal ReportWindow(ReportMod mod)
     {
@@ -45,6 +48,7 @@ internal sealed class ReportWindow : Window
         pictureFile = Path.Combine(mod.Folder, "screen.png");
         hasError = mod.Errors().Any();
         var token = cancel.Token;
+        storage ??= Storage.All.Count > 0 ? Storage.All[0] : null;
         accepted = Task.Run(() => ReportServer.Accepts(mod, token));
         withPicture = inColony;
         frame = inColony ? 0 : FirstFrame;
@@ -97,6 +101,12 @@ internal sealed class ReportWindow : Window
             if (done.IsCompletedSuccessfully) done.Result();
             else Fail(done.Exception?.InnerException);
         }
+        if (page is { } asked && asked != shown)
+        {
+            shown = asked;
+            if (asked.Code != null) GUIUtility.systemCopyBuffer = asked.Code;
+            Browse(asked.Address);
+        }
         Label(new Rect(0, 0, inRect.width - 30, 34), Tr("Title") + ": " + mod.Name, Paper, GameFont.Medium);
         var body = new Rect(0, 42, inRect.width, inRect.height - 42);
         if (state is State.Writing or State.Working) DrawForm(body);
@@ -112,8 +122,8 @@ internal sealed class ReportWindow : Window
         y += 26;
         // Only a server passes the address and the profile on. The other ways are public.
         bool server = mod.Config.Server != null, other = accepted.IsCompleted && !(accepted is { IsCompletedSuccessfully: true, Result: true });
-        bool drive = other && GoogleDrive.Current != null && (mod.Config.Issues != null || mod.Discussions != null);
-        float below = (server ? 34 + row + buttons + 8 : 0) + row * (drive ? 3 : 2) + 80 + buttons + 12;
+        bool upload = other && storage != null && (mod.Config.Issues != null || mod.Discussions != null);
+        float below = (server ? 34 + row + buttons + 8 : 0) + row * (upload ? 3 : 2) + 80 + buttons + 12;
         var area = new Rect(r.x, y, r.width, Math.Max(60, r.yMax - y - below));
         string typed = Widgets.TextArea(area, what, busy);
         if (!busy) what = typed.Length > MaxText ? typed[..MaxText] : typed;
@@ -131,12 +141,15 @@ internal sealed class ReportWindow : Window
         y += row;
         if (save != null) Option(new Rect(r.x, y, r.width, row), Tr("Save", Path.GetFileNameWithoutExtension(save.Name)), ref withSave, busy);
         y += row;
-        if (drive)
+        if (upload)
         {
-            Option(new Rect(r.x, y, r.width, row), Tr("Drive"), ref withDrive, busy);
+            Option(new Rect(r.x, y, r.width - 138, row), Tr("Upload"), ref withUpload, busy);
+            if (Button(new Rect(r.xMax - 130, y + 1, 130, row - 2), storage.Name + (Storage.All.Count > 1 ? " ▾" : ""), false, !busy && Storage.All.Count > 1))
+                Find.WindowStack.Add(new FloatMenu(Storage.All.Select(one => new FloatMenuOption(one.Name, () => (storage, withUpload) = (one, true))).ToList()));
             y += row;
         }
-        Label(new Rect(r.x, y, r.width, 80), busy && question != null ? Tr("DriveWait") : Content(), busy && question != null ? Amber : Dim, GameFont.Tiny, TextAnchor.UpperLeft, true);
+        bool waits = busy && page != null, leaves = !busy && upload && withUpload && storage.OnlyTexts && (withPicture || withSave);
+        Label(new Rect(r.x, y, r.width, 80), waits ? Wait(page) : leaves ? Tr("UploadTexts", storage.Name) : Content(), waits || leaves ? Amber : Dim, GameFont.Tiny, TextAnchor.UpperLeft, true);
 
         bool ready = !busy && (what.Trim().Length > 0 || hasError);
         y = r.yMax - buttons - (server ? buttons + 8 : 0);
@@ -159,6 +172,8 @@ internal sealed class ReportWindow : Window
             if (Button(new Rect(r.x + (width + 8) * i, y, width, buttons), Tr(ways[i].Label), !file && ready && other, file ? !busy : ready)) Start(ways[i].Next);
         }
     }
+
+    private static string Wait(SignInPage page) => page?.Code == null ? Tr("UploadWait", storage.Name) : Tr("UploadCode", storage.Name, page.Code);
 
     // The player must know who receives the log before pressing the button.
     private string Content() => (mod.Config.Server == null ? "" : Tr("SentTo", mod.Name, new Uri(mod.Config.Server).Host) + " ") + Tr("Content");
@@ -189,29 +204,20 @@ internal sealed class ReportWindow : Window
         var data = ReportData.Collect(mod, what, contact, withSteam, withPicture ? Picture() : null, withSave);
         state = State.Working;
         var token = cancel.Token;
-        var drive = withDrive && (next == OpenGitHub || next == OpenDiscussions) ? GoogleDrive.Current : null;
-        string back = Tr("DriveDone");
-        if (drive is { SignedIn: false })
-        {
-            question = drive.Ask();
-            Browse(question.Address);
-        }
+        var target = withUpload && (next == OpenGitHub || next == OpenDiscussions) ? storage : null;
+        string back = Tr("UploadDone");
         work = Task.Run(async () =>
         {
             bool complete = data.Pack();
-            if (drive != null)
+            if (target != null)
             {
                 try
                 {
-                    if (question != null) await drive.SignIn(question, back, token).ConfigureAwait(false);
-                    data.Link = await drive.Upload(mod.Archive, $"{mod.Id} {DateTime.Now:yyyy-MM-dd HH-mm}.zip", token).ConfigureAwait(false);
+                    if (!target.SignedIn) await target.SignIn(asked => page = asked, back, token).ConfigureAwait(false);
+                    data.Link = await target.Upload(mod.Archive, $"{mod.Id} {DateTime.Now:yyyy-MM-dd HH-mm}.zip", token).ConfigureAwait(false);
                 }
-                catch (Exception e) when (!token.IsCancellationRequested) { throw new DriveException(e); }
-                finally
-                {
-                    question?.Dispose();
-                    question = null;
-                }
+                catch (Exception e) when (!token.IsCancellationRequested) { throw new UploadException(e); }
+                finally { page = null; }
             }
             if (next != null) return () => next(data);
             var receipt = await ReportServer.Send(data, token).ConfigureAwait(false);
@@ -231,10 +237,10 @@ internal sealed class ReportWindow : Window
         Finish(State.Failed, Tr(e switch
         {
             ReportServer.LimitException => "Limit",
-            DriveException => "DriveFailed",
+            UploadException => "UploadFailed",
             IOException or UnauthorizedAccessException => "NotCreated",
             _ => "Failed"
-        }));
+        }, storage?.Name));
         if (e != null) Log.Message($"{ReportMods.Prefix}The report was not finished. {e.GetType().Name}: {e.Message}");
     }
 

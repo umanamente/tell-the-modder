@@ -40,10 +40,12 @@
   <TellTheModder_Choose>어떤 모드에 문제가 있나요?</TellTheModder_Choose>
   <TellTheModder_Errors>로그의 오류: {0}</TellTheModder_Errors>
   <TellTheModder_NoMods>이 방식으로 신고를 받는 모드가 없습니다.</TellTheModder_NoMods>
-  <TellTheModder_Drive>파일을 내 Google Drive에 업로드합니다. 링크가 있는 사람은 누구나 열 수 있습니다</TellTheModder_Drive>
-  <TellTheModder_DriveWait>브라우저가 열렸습니다. 거기에서 Google Drive 접근을 허용하세요. Tell the Modder는 직접 만든 파일만 볼 수 있습니다.</TellTheModder_DriveWait>
-  <TellTheModder_DriveDone>완료되었습니다. 이 페이지를 닫고 게임으로 돌아가세요.</TellTheModder_DriveDone>
-  <TellTheModder_DriveFailed>파일을 Google Drive에 업로드하지 못했습니다. 다시 시도하거나 Google Drive 없이 신고를 보내세요.</TellTheModder_DriveFailed>
+  <TellTheModder_Upload>파일을 업로드합니다. 링크가 있는 사람은 누구나 열 수 있습니다</TellTheModder_Upload>
+  <TellTheModder_UploadWait>브라우저가 열렸습니다. 거기에서 {0} 접근을 허용하세요. Tell the Modder는 직접 만든 파일만 볼 수 있습니다.</TellTheModder_UploadWait>
+  <TellTheModder_UploadCode>브라우저가 열렸습니다. {0}에서 코드 {1}을(를) 입력하세요. 코드는 이미 복사되었습니다. GitHub는 모든 gist에 대한 접근을 허용하지만, Tell the Modder는 새 gist를 추가하기만 합니다.</TellTheModder_UploadCode>
+  <TellTheModder_UploadDone>완료되었습니다. 이 페이지를 닫고 게임으로 돌아가세요.</TellTheModder_UploadDone>
+  <TellTheModder_UploadFailed>파일을 {0}에 업로드하지 못했습니다. 다시 시도하거나 업로드 없이 신고를 보내세요.</TellTheModder_UploadFailed>
+  <TellTheModder_UploadTexts>{0}에는 로그와 모드 목록 같은 텍스트만 올릴 수 있습니다. 스크린샷과 저장 파일은 제외됩니다.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>GitHub 페이지가 열렸으며, 신고에 이미 파일 링크가 있습니다.\n\n페이지에서 "Create"를 누르세요.\n\nGitHub 계정이 필요하며, 누구나 신고를 볼 수 있습니다.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>모드의 Steam 페이지가 열렸고 신고 내용이 복사되었습니다. 내용에 파일 링크가 있습니다.\n\n1. 새 토론을 시작하세요.\n2. 텍스트 입력란을 클릭하고 Ctrl+V를 누르세요.\n\n누구나 신고를 볼 수 있습니다.</TellTheModder_DiscussionLinked>
 </LanguageData>

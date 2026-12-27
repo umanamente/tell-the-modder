@@ -40,10 +40,12 @@
   <TellTheModder_Choose>З яким модом проблема?</TellTheModder_Choose>
   <TellTheModder_Errors>Помилок у журналі: {0}</TellTheModder_Errors>
   <TellTheModder_NoMods>Жоден із ваших модів не приймає звіти в такий спосіб.</TellTheModder_NoMods>
-  <TellTheModder_Drive>Завантажити файли на мій Google Drive. Їх відкриє кожен, хто має посилання</TellTheModder_Drive>
-  <TellTheModder_DriveWait>Відкрився браузер. Дозвольте в ньому доступ до Google Drive. Tell the Modder бачить лише ті файли, які створює сам.</TellTheModder_DriveWait>
-  <TellTheModder_DriveDone>Готово. Цю сторінку можна закрити й повернутися до гри.</TellTheModder_DriveDone>
-  <TellTheModder_DriveFailed>Не вдалося завантажити файли на Google Drive. Спробуйте ще раз або надішліть звіт без Google Drive.</TellTheModder_DriveFailed>
+  <TellTheModder_Upload>Завантажити файли. Їх відкриє кожен, хто має посилання</TellTheModder_Upload>
+  <TellTheModder_UploadWait>Відкрився браузер. Дозвольте в ньому доступ до {0}. Tell the Modder бачить лише ті файли, які створює сам.</TellTheModder_UploadWait>
+  <TellTheModder_UploadCode>Відкрився браузер. Введіть код {1} на {0}, він уже скопійований. GitHub дає доступ до всіх ваших gist, але Tell the Modder лише додає новий.</TellTheModder_UploadCode>
+  <TellTheModder_UploadDone>Готово. Цю сторінку можна закрити й повернутися до гри.</TellTheModder_UploadDone>
+  <TellTheModder_UploadFailed>Не вдалося завантажити файли на {0}. Спробуйте ще раз або надішліть звіт без завантаження.</TellTheModder_UploadFailed>
+  <TellTheModder_UploadTexts>{0} приймає лише тексти: журнал, список модів тощо. Знімок і збереження не потраплять до звіту.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Відкрилася сторінка GitHub, посилання на файли вже є у звіті.\n\nНатисніть на сторінці «Create».\n\nПотрібен обліковий запис GitHub, і звіт побачать усі.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Відкрилася сторінка мода у Steam, текст звіту скопійовано. У ньому є посилання на файли.\n\n1. Почніть нове обговорення.\n2. Клацніть поле для тексту й натисніть Ctrl+V.\n\nЗвіт побачать усі.</TellTheModder_DiscussionLinked>
 </LanguageData>

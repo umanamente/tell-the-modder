@@ -40,10 +40,12 @@
   <TellTheModder_Choose>Quale mod ha il problema?</TellTheModder_Choose>
   <TellTheModder_Errors>Errori nel registro: {0}</TellTheModder_Errors>
   <TellTheModder_NoMods>Nessuna delle tue mod riceve segnalazioni in questo modo.</TellTheModder_NoMods>
-  <TellTheModder_Drive>Carica i file sul mio Google Drive. Chiunque abbia il link può aprirli</TellTheModder_Drive>
-  <TellTheModder_DriveWait>Si è aperto il browser. Consenti lì l’accesso a Google Drive. Tell the Modder vede solo i file che crea da sé.</TellTheModder_DriveWait>
-  <TellTheModder_DriveDone>Fatto. Puoi chiudere questa pagina e tornare al gioco.</TellTheModder_DriveDone>
-  <TellTheModder_DriveFailed>Impossibile caricare i file su Google Drive. Riprova o invia la segnalazione senza Google Drive.</TellTheModder_DriveFailed>
+  <TellTheModder_Upload>Carica i file. Chiunque abbia il link può aprirli</TellTheModder_Upload>
+  <TellTheModder_UploadWait>Si è aperto il browser. Consenti lì l’accesso a {0}. Tell the Modder vede solo i file che crea da sé.</TellTheModder_UploadWait>
+  <TellTheModder_UploadCode>Si è aperto il browser. Inserisci il codice {1} su {0}, è già copiato. GitHub dà accesso a tutti i tuoi gist, ma Tell the Modder ne aggiunge soltanto uno nuovo.</TellTheModder_UploadCode>
+  <TellTheModder_UploadDone>Fatto. Puoi chiudere questa pagina e tornare al gioco.</TellTheModder_UploadDone>
+  <TellTheModder_UploadFailed>Impossibile caricare i file su {0}. Riprova o invia la segnalazione senza caricarli.</TellTheModder_UploadFailed>
+  <TellTheModder_UploadTexts>{0} accetta solo testi, come il registro e l’elenco delle mod. L’immagine e il salvataggio restano fuori.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Si è aperta una pagina di GitHub e la segnalazione contiene già un link ai file.\n\nPremi "Create" nella pagina.\n\nServe un account GitHub e tutti possono vedere la segnalazione.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Si è aperta la pagina Steam della mod e il testo della segnalazione è stato copiato. Contiene un link ai file.\n\n1. Avvia una nuova discussione.\n2. Fai clic nel campo di testo e premi Ctrl+V.\n\nTutti possono vedere la segnalazione.</TellTheModder_DiscussionLinked>
 </LanguageData>

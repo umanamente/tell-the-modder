@@ -40,10 +40,12 @@
   <TellTheModder_Choose>Qual mod está com o problema?</TellTheModder_Choose>
   <TellTheModder_Errors>Erros no registro: {0}</TellTheModder_Errors>
   <TellTheModder_NoMods>Nenhum dos seus mods recebe relatos desta forma.</TellTheModder_NoMods>
-  <TellTheModder_Drive>Enviar os arquivos para o meu Google Drive. Qualquer pessoa com o link pode abri-los</TellTheModder_Drive>
-  <TellTheModder_DriveWait>Seu navegador foi aberto. Permita nele o acesso ao Google Drive. O Tell the Modder só vê os arquivos que ele mesmo cria.</TellTheModder_DriveWait>
-  <TellTheModder_DriveDone>Pronto. Você pode fechar esta página e voltar ao jogo.</TellTheModder_DriveDone>
-  <TellTheModder_DriveFailed>Não foi possível enviar os arquivos para o Google Drive. Tente de novo ou envie o relato sem o Google Drive.</TellTheModder_DriveFailed>
+  <TellTheModder_Upload>Enviar os arquivos para a nuvem. Qualquer pessoa com o link pode abri-los</TellTheModder_Upload>
+  <TellTheModder_UploadWait>Seu navegador foi aberto. Permita nele o acesso ao {0}. O Tell the Modder só vê os arquivos que ele mesmo cria.</TellTheModder_UploadWait>
+  <TellTheModder_UploadCode>Seu navegador foi aberto. Digite o código {1} no {0}, ele já foi copiado. O GitHub dá acesso a todos os seus gists, mas o Tell the Modder só adiciona um novo.</TellTheModder_UploadCode>
+  <TellTheModder_UploadDone>Pronto. Você pode fechar esta página e voltar ao jogo.</TellTheModder_UploadDone>
+  <TellTheModder_UploadFailed>Não foi possível enviar os arquivos para o {0}. Tente de novo ou envie o relato sem os arquivos.</TellTheModder_UploadFailed>
+  <TellTheModder_UploadTexts>O {0} só aceita textos, como o registro e a lista de mods. A imagem e o jogo salvo ficam de fora.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Uma página do GitHub foi aberta, e o seu relato já tem um link para os arquivos.\n\nClique em "Create" na página.\n\nÉ preciso ter uma conta do GitHub, e todos podem ver o relato.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>A página do mod no Steam foi aberta, e o texto do seu relato foi copiado. Ele tem um link para os arquivos.\n\n1. Inicie uma nova discussão.\n2. Clique no campo de texto e pressione Ctrl+V.\n\nTodos podem ver o relato.</TellTheModder_DiscussionLinked>
 </LanguageData>

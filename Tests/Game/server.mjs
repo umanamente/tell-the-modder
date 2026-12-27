@@ -15,13 +15,15 @@ globalThis.fetch = async (url, options) => {
   return Response.json({ number: 7 });
 };
 const relay = createRelay({ reports: new MemoryReports(), files, settings: { repository: 'o/r', githubToken: 't', perSenderDaily: 50, totalDaily: 200, archiveBytes: 10485760, archiveDays: 90 } });
-// A pretended Google Drive.
-const google = {
+// A pretended Google Drive and GitHub.
+const storages = {
   'POST /google/token': { access_token: 'key', expires_in: 3600 }, 'GET /google/drive/v3/files': { files: [] }, 'POST /google/drive/v3/files': { id: 'folder' },
-  'POST /google/upload/drive/v3/files': {}, 'PUT /google/place': { id: 'file' }, 'POST /google/drive/v3/files/file/permissions': {}
+  'POST /google/upload/drive/v3/files': {}, 'PUT /google/place': { id: 'file' }, 'POST /google/drive/v3/files/file/permissions': {},
+  'POST /github/login/device/code': { device_code: 'd', user_code: 'AB12-CD34', verification_uri: 'https://github.invalid/login/device', interval: 3 },
+  'POST /github/login/oauth/access_token': { access_token: 'key' }, 'POST /github/gists': { html_url: 'https://gist.github.com/test' }
 };
 createServer(async (req, res) => {
-  const known = google[req.method + ' ' + req.url.split('?')[0]];
+  const known = storages[req.method + ' ' + req.url.split('?')[0]];
   if (known) {
     let size = 0; for await (const c of req) size += c.length;
     appendFileSync(log, `## ${req.method} ${req.url} ${size} bytes\n`);

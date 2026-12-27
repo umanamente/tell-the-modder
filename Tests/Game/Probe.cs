@@ -115,16 +115,19 @@ public sealed class Probe : GameComponent
         // The report of a mod whose author did nothing, with the files on a pretended Google Drive.
         var opened = new List<string>();
         ReportUi.Browse = opened.Add;
-        GoogleDrive.Current = new GoogleDrive("id", "", "https://google.invalid/auth", "http://127.0.0.1:8799/google/token", "http://127.0.0.1:8799/google");
+        Storage.All = [new GoogleDrive("id", "", "https://google.invalid/auth", "http://127.0.0.1:8799/google/token", "http://127.0.0.1:8799/google"),
+            new Dropbox("id"), new GitHubGist("id", "http://127.0.0.1:8799/github", "http://127.0.0.1:8799/github")];
+        AccessTools.Field(typeof(ReportWindow), "storage").SetValue(null, null);
         ReportWindow.Open(quiet);
         yield return 30;
         var other = Open("ReportWindow");
         AccessTools.Field(typeof(ReportWindow), "what").SetValue(other, "The block is invisible.");
-        AccessTools.Field(typeof(ReportWindow), "withDrive").SetValue(other, true);
+        AccessTools.Field(typeof(ReportWindow), "withUpload").SetValue(other, true);
         yield return 5;
         Shot("window-drive");
         yield return 5;
         AccessTools.Method(typeof(ReportWindow), "Start").Invoke(other, [AccessTools.MethodDelegate<Action<ReportData>>(AccessTools.Method(typeof(ReportWindow), "OpenGitHub"), other)]);
+        for (int i = 0; i < 600 && opened.Count == 0; i++) yield return 1;
         yield return 10;
         Shot("drive-wait");
         yield return 5;
@@ -133,13 +136,35 @@ public sealed class Probe : GameComponent
         {
             var page = browser.GetStringAsync($"{asked["redirect_uri"]}/?state={asked["state"]}&code=1");
             while (!page.IsCompleted) yield return 1;
-            Check("allowed", page.Result.Contains("return to the game"));
+            Check("allowed", page.Result.Contains(System.Net.WebUtility.HtmlEncode(ReportUi.Tr("UploadDone"))));
         }
         for (int i = 0; i < 1200 && Field<object>(other, "state").ToString() == "Working"; i++) yield return 1;
         yield return 5;
         Check("drive", opened.Count == 2 && Uri.UnescapeDataString(opened[1]).Contains("https://drive.google.com/file/d/file/view"), Field<string>(other, "message").Replace('\n', ' '));
         Shot("drive-done");
         yield return 5;
+        other.Close(false);
+        yield return 5;
+
+        // The same with GitHub, which takes only texts and wants a code.
+        opened.Clear();
+        AccessTools.Field(typeof(ReportWindow), "storage").SetValue(null, Storage.All[2]);
+        ReportWindow.Open(quiet);
+        yield return 30;
+        other = Open("ReportWindow");
+        AccessTools.Field(typeof(ReportWindow), "what").SetValue(other, "The block is invisible.");
+        AccessTools.Field(typeof(ReportWindow), "withUpload").SetValue(other, true);
+        yield return 5;
+        Shot("window-github");
+        yield return 5;
+        AccessTools.Method(typeof(ReportWindow), "Start").Invoke(other, [AccessTools.MethodDelegate<Action<ReportData>>(AccessTools.Method(typeof(ReportWindow), "OpenGitHub"), other)]);
+        for (int i = 0; i < 600 && opened.Count == 0; i++) yield return 1;
+        yield return 10;
+        Check("code", GUIUtility.systemCopyBuffer == "AB12-CD34", opened.FirstOrDefault());
+        Shot("github-wait");
+        for (int i = 0; i < 1800 && Field<object>(other, "state").ToString() == "Working"; i++) yield return 1;
+        yield return 5;
+        Check("gist", opened.Count == 2 && Uri.UnescapeDataString(opened[1]).Contains("https://gist.github.com/test"), Field<string>(other, "message").Replace('\n', ' '));
         other.Close(false);
         yield return 5;
 

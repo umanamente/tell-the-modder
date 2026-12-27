@@ -40,10 +40,12 @@
   <TellTheModder_Choose>Missä modissa ongelma on?</TellTheModder_Choose>
   <TellTheModder_Errors>Virheitä lokissa: {0}</TellTheModder_Errors>
   <TellTheModder_NoMods>Mikään modeistasi ei ota ilmoituksia vastaan tällä tavalla.</TellTheModder_NoMods>
-  <TellTheModder_Drive>Lähetä tiedostot Google Driveeni. Kaikki, joilla on linkki, voivat avata ne</TellTheModder_Drive>
-  <TellTheModder_DriveWait>Selain avautui. Salli siellä pääsy Google Driveen. Tell the Modder näkee vain itse luomansa tiedostot.</TellTheModder_DriveWait>
-  <TellTheModder_DriveDone>Valmis. Voit sulkea tämän sivun ja palata peliin.</TellTheModder_DriveDone>
-  <TellTheModder_DriveFailed>Tiedostoja ei voitu lähettää Google Driveen. Yritä uudelleen tai lähetä ilmoitus ilman Google Drivea.</TellTheModder_DriveFailed>
+  <TellTheModder_Upload>Lähetä tiedostot verkkoon. Kaikki, joilla on linkki, voivat avata ne</TellTheModder_Upload>
+  <TellTheModder_UploadWait>Selain avautui. Salli siellä palvelun {0} käyttö. Tell the Modder näkee vain itse luomansa tiedostot.</TellTheModder_UploadWait>
+  <TellTheModder_UploadCode>Selain avautui. Anna koodi {1} palvelussa {0}, se on jo kopioitu. GitHub antaa pääsyn kaikkiin gisteihisi, mutta Tell the Modder vain lisää uuden.</TellTheModder_UploadCode>
+  <TellTheModder_UploadDone>Valmis. Voit sulkea tämän sivun ja palata peliin.</TellTheModder_UploadDone>
+  <TellTheModder_UploadFailed>Tiedostoja ei voitu lähettää palveluun {0}. Yritä uudelleen tai lähetä ilmoitus ilman tiedostoja.</TellTheModder_UploadFailed>
+  <TellTheModder_UploadTexts>{0} ottaa vastaan vain tekstejä, kuten lokin ja modiluettelon. Kuva ja tallennus jäävät pois.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>GitHub-sivu avautui, ja ilmoituksessasi on jo linkki tiedostoihin.\n\nPaina sivulla ”Create”.\n\nTarvitset GitHub-tilin, ja kaikki voivat nähdä ilmoituksen.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Modin Steam-sivu avautui, ja ilmoituksesi teksti kopioitiin. Siinä on linkki tiedostoihin.\n\n1. Aloita uusi keskustelu.\n2. Napsauta tekstikenttää ja paina Ctrl+V.\n\nKaikki voivat nähdä ilmoituksen.</TellTheModder_DiscussionLinked>
 </LanguageData>

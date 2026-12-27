@@ -40,10 +40,12 @@
   <TellTheModder_Choose>哪个模组有问题？</TellTheModder_Choose>
   <TellTheModder_Errors>日志中的错误：{0}</TellTheModder_Errors>
   <TellTheModder_NoMods>您的模组都不支持以这种方式接收报告。</TellTheModder_NoMods>
-  <TellTheModder_Drive>将文件上传到我的 Google Drive。任何有链接的人都能打开</TellTheModder_Drive>
-  <TellTheModder_DriveWait>浏览器已打开。请在其中允许访问 Google Drive。Tell the Modder 只能看到它自己创建的文件。</TellTheModder_DriveWait>
-  <TellTheModder_DriveDone>完成。您可以关闭此页面并返回游戏。</TellTheModder_DriveDone>
-  <TellTheModder_DriveFailed>文件未能上传到 Google Drive。请重试，或不使用 Google Drive 发送报告。</TellTheModder_DriveFailed>
+  <TellTheModder_Upload>上传文件。任何有链接的人都能打开</TellTheModder_Upload>
+  <TellTheModder_UploadWait>浏览器已打开。请在其中允许访问 {0}。Tell the Modder 只能看到它自己创建的文件。</TellTheModder_UploadWait>
+  <TellTheModder_UploadCode>浏览器已打开。请在 {0} 上输入代码 {1}，代码已复制。GitHub 会授予对您所有 gist 的访问权限，但 Tell the Modder 只会添加一个新的。</TellTheModder_UploadCode>
+  <TellTheModder_UploadDone>完成。您可以关闭此页面并返回游戏。</TellTheModder_UploadDone>
+  <TellTheModder_UploadFailed>文件未能上传到 {0}。请重试，或不上传文件直接发送报告。</TellTheModder_UploadFailed>
+  <TellTheModder_UploadTexts>{0} 只接受文本，例如日志和模组列表。截图和存档不会上传。</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>GitHub 页面已打开，报告中已有文件链接。\n\n请在页面上点击“Create”。\n\n这需要 GitHub 账号，并且所有人都能看到报告。</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>模组的 Steam 页面已打开，报告内容已复制，其中有文件链接。\n\n1. 发起新讨论。\n2. 点击文本框并按 Ctrl+V。\n\n所有人都能看到报告。</TellTheModder_DiscussionLinked>
 </LanguageData>
