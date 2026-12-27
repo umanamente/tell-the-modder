@@ -26,7 +26,7 @@ A player can put the files of a report into their own Google Drive, Dropbox or G
 1. [Create an app](https://www.dropbox.com/developers/apps/create) with "Scoped access" and "App folder".
 2. Under "Permissions" switch on `files.content.write` and `sharing.write`.
 3. Under "Settings" add the redirect addresses `http://127.0.0.1:47811`, `http://127.0.0.1:47812` and `http://127.0.0.1:47813`. The mod takes the first free one. Allow public clients. Keep the app key. The secret is not used.
-4. Under "Settings" enable more users, otherwise only your own account can sign in. Up to 500 players can use the app then. When 50 have used it, Dropbox gives two weeks to apply for production.
+4. Under "Settings" enable more users, otherwise only your own account can sign in. Up to 500 players can use the app then. When 50 have used it, Dropbox gives two weeks to apply for production. While few people use the app, Dropbox first asks each player whether they trust its developer.
 
 ## GitHub
 
