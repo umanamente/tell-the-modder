@@ -6,3 +6,6 @@
 /.vs/
 /.idea/
 About/PublishedFileId.txt
+node_modules/
+.wrangler/
+.dev.vars

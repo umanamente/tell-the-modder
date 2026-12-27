@@ -18,7 +18,7 @@ Every line is optional, but a report needs at least one place to go:
 
 | Line | Meaning |
 |---|---|
-| `server` | Address of a report server. The player sends the report with one button and needs no account |
+| `server` | Address of [your report server](Server.md). The player sends the report with one button and needs no account |
 | `statuses` | Public copy of the server's file with the states of all reports. It saves requests to the server |
 | `github` | Your repository. The game opens a new issue with the text filled in and shows the zip file to drag onto the page |
 | `discussions` | Page for discussions. A mod from the Workshop has its Steam discussions without this line |

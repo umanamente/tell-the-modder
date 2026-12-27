@@ -1,0 +1,126 @@
+// Every backend must pass these tests. Add a new one to the list.
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import { test } from 'node:test';
+import { D1Reports, KvFiles, schema } from '../cloudflare/storage.js';
+import { MemoryFiles, MemoryReports } from './memory.js';
+
+// D1 is SQLite, so its queries run on the SQLite of Node.
+function d1() {
+  const db = new DatabaseSync(':memory:');
+  for (const statement of schema) db.exec(statement);
+  const prepare = (sql, values = []) => ({
+    bind: (...next) => prepare(sql, next),
+    first: async () => db.prepare(sql).get(...values) ?? null,
+    all: async () => ({ results: db.prepare(sql).all(...values) }),
+    run: async () => { db.prepare(sql).run(...values); },
+  });
+  return { prepare };
+}
+
+function kv() {
+  const values = new Map();
+  return {
+    async put(key, stream, { expirationTtl }) {
+      assert.equal(expirationTtl, 90 * 86400);
+      values.set(key, new Uint8Array(await new Response(stream).arrayBuffer()));
+    },
+    async get(key) { return values.get(key) ?? null; },
+  };
+}
+
+const backends = {
+  memory: () => ({ reports: new MemoryReports(), files: new MemoryFiles() }),
+  cloudflare: () => ({ reports: new D1Reports(d1()), files: new KvFiles(kv()) }),
+};
+
+const limits = { perSender: 2, total: 3 };
+const report = (changes = {}) => ({ day: '2026-12-26', sender: 'a', fingerprint: null, body: 'text', uploadKey: 'key', key: 'secret', ...changes });
+
+for (const [name, create] of Object.entries(backends)) {
+  test(`${name}: limits hold for one sender, for all senders and for one day`, async () => {
+    const { reports } = create();
+    assert.equal(await reports.add(report(), limits), 1);
+    assert.equal(await reports.add(report(), limits), 2);
+    assert.equal(await reports.add(report(), limits), null);
+    assert.equal(await reports.add(report({ sender: 'b' }), limits), 3);
+    assert.equal(await reports.add(report({ sender: 'c' }), limits), null);
+    assert.equal(await reports.add(report({ day: '2026-12-27' }), limits), 4);
+  });
+
+  test(`${name}: a delivered report leaves the queue and its issue is found by the error`, async () => {
+    const { reports } = create();
+    const id = await reports.add(report({ fingerprint: 'ab' }), limits);
+    assert.equal(await reports.findIssue('ab'), null);
+    assert.deepEqual((await reports.unsent(5)).map(row => ({ ...row })), [{ id, body: 'text' }]);
+    await reports.setIssue(id, 7);
+    assert.deepEqual(await reports.unsent(5), []);
+    assert.deepEqual({ ...await reports.findIssue('ab') }, { issue: 7, reports: 1 });
+  });
+
+  test(`${name}: an upload key works once and only for recent reports`, async () => {
+    const { reports } = create();
+    const id = await reports.add(report(), limits);
+    assert.equal(await reports.takeUploadKey(id, 'wrong', '2026-12-25'), false);
+    assert.equal(await reports.takeUploadKey(id, 'key', '2026-12-27'), false);
+    assert.equal(await reports.takeUploadKey(id, 'key', '2026-12-25'), true);
+    assert.equal(await reports.takeUploadKey(id, 'key', '2026-12-25'), false);
+    await reports.returnUploadKey(id, 'key');
+    assert.equal(await reports.takeUploadKey(id, 'key', '2026-12-25'), true);
+  });
+
+  test(`${name}: forgotten senders no longer count`, async () => {
+    const { reports } = create();
+    await reports.add(report(), limits);
+    await reports.add(report(), limits);
+    await reports.forgetSenders('2026-12-26');
+    assert.equal(await reports.add(report(), limits), null);
+    await reports.forgetSenders('2026-12-27');
+    assert.equal(await reports.add(report(), limits), 3);
+  });
+
+  test(`${name}: the check before a report agrees with the limits`, async () => {
+    const { reports } = create();
+    assert.equal(await reports.accepts('2026-12-26', 'a', limits), true);
+    await reports.add(report(), limits);
+    await reports.add(report(), limits);
+    assert.equal(await reports.accepts('2026-12-26', 'a', limits), false);
+    assert.equal(await reports.accepts('2026-12-26', 'b', limits), true);
+    await reports.add(report({ sender: 'b' }), limits);
+    assert.equal(await reports.accepts('2026-12-26', 'c', limits), false);
+    assert.equal(await reports.accepts('2026-12-27', 'c', limits), true);
+  });
+
+  test(`${name}: answers are counted and a report is found by its number`, async () => {
+    const { reports } = create();
+    const id = await reports.add(report(), limits);
+    assert.deepEqual({ issue: null, key: 'secret' }, (({ issue, key }) => ({ issue, key }))(await reports.find(id)));
+    assert.equal(await reports.find(id + 1), null);
+    assert.equal(await reports.countAnswer(id, 2), true);
+    assert.equal(await reports.countAnswer(id, 2), true);
+    assert.equal(await reports.countAnswer(id, 2), false);
+  });
+
+  test(`${name}: recent reports have an issue, and named texts are kept`, async () => {
+    const { reports } = create();
+    await reports.add(report({ day: '2026-12-25' }), limits);
+    const id = await reports.add(report(), limits);
+    await reports.add(report(), limits);
+    await reports.setIssue(1, 7);
+    await reports.setIssue(id, 7);
+    assert.deepEqual((await reports.recent('2026-12-26')).map(row => ({ ...row })), [{ id, issue: 7, key: 'secret' }]);
+    assert.equal(await reports.load('a'), null);
+    await reports.save('a', 'old');
+    await reports.save('a', 'new');
+    assert.equal(await reports.load('a'), 'new');
+    assert.equal(await reports.keep('a', 'later'), 'new');
+    assert.equal(await reports.keep('b', 'first'), 'first');
+  });
+
+  test(`${name}: files are returned unchanged`, async () => {
+    const { files } = create();
+    await files.put(1, new Response(new Uint8Array([1, 2, 3])).body, 90);
+    assert.deepEqual([...new Uint8Array(await new Response(await files.get(1)).arrayBuffer())], [1, 2, 3]);
+    assert.equal(await files.get(2), null);
+  });
+}
