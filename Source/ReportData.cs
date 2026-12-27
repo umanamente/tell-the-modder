@@ -173,22 +173,31 @@ internal sealed class ReportData
     }
 
     // RimWorld 1.7 writes a zip for each crash. Its memory dump can contain anything, so only two texts are taken.
+    // All copies of the game share this folder, and a crash of another copy says nothing about this one.
     private void AddCrash()
     {
         if (!Directory.Exists(crashes)) return;
-        var latest = new DirectoryInfo(crashes).GetFiles("*.zip").MaxBy(f => f.LastWriteTimeUtc);
-        if (latest == null || latest.LastWriteTimeUtc < DateTime.UtcNow.AddDays(-2)) return;
-        try
+        var recent = new DirectoryInfo(crashes).GetFiles("*.zip").Where(file => file.LastWriteTimeUtc > DateTime.UtcNow.AddDays(-2));
+        foreach (var file in recent.OrderByDescending(file => file.LastWriteTimeUtc).Take(10))
         {
-            using var zip = ZipFile.OpenRead(latest.FullName);
-            foreach (string name in new[] { "summary.txt", "Player.log" })
+            try
             {
-                if (zip.GetEntry(name) is not { } entry) continue;
-                using var reader = new StreamReader(entry.Open());
-                texts["crash/" + name] = Clean(ReportText.Shorten(reader.ReadToEnd(), 1_000_000, 1_000_000));
+                using var zip = ZipFile.OpenRead(file.FullName);
+                string Read(string name)
+                {
+                    if (zip.GetEntry(name) is not { } entry) return "";
+                    using var reader = new StreamReader(entry.Open());
+                    return Clean(ReportText.Shorten(reader.ReadToEnd(), 1_000_000, 1_000_000));
+                }
+                string written = Read("Player.log");
+                if (!ReportText.SameGame(written, texts.GetValueOrDefault("Player.log"))) continue;
+                double hours = (DateTime.UtcNow - file.LastWriteTimeUtc).TotalHours;
+                texts["crash/summary.txt"] = FormattableString.Invariant($"The game crashed {hours:0.0} hours before this report.\n\n{Read("summary.txt")}");
+                if (written.Length > 0) texts["crash/Player.log"] = written;
+                return;
             }
+            catch (Exception e) when (e is IOException or InvalidDataException) { texts["crash/error.txt"] = Clean(e.Message); }
         }
-        catch (Exception e) when (e is IOException or InvalidDataException) { texts["crash/error.txt"] = Clean(e.Message); }
     }
 
     private void Write(string save)

@@ -24,6 +24,18 @@ internal static class ReportText
         return Replace(text, machine, "<computer>");
     }
 
+    /// <summary>Whether two logs come from the same copy of the game with the same saves. A log that does not tell counts as the same.</summary>
+    internal static bool SameGame(string log, string other) => Copy(log) is not { } copy || Copy(other) is not { } current || string.Equals(copy, current, StringComparison.OrdinalIgnoreCase);
+
+    // The head of a log of RimWorld 1.7 has the line "Command:   C:\Games\RimWorld\RimWorld.dll -savedatafolder=D:\Saves -quicktest".
+    private static string Copy(string log)
+    {
+        var line = Regex.Match(log == null ? "" : log[..Math.Min(log.Length, 5000)], @"^Command:\s+(.+?\.(?:dll|exe))(?=[\s""]|$)(.*)$", RegexOptions.Multiline | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        if (!line.Success) return null;
+        var saves = Regex.Match(line.Groups[2].Value, @"-savedatafolder=(.*?)(?=\s+-|\s*$)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        return line.Groups[1].Value + "|" + saves.Groups[1].Value.Trim('"');
+    }
+
     private static string Replace(string text, string name, string mark) => name is not { Length: >= 4 } ? text
         : Regex.Replace(text, $@"(?<![\p{{L}}\p{{N}}_]){Regex.Escape(name)}(?![\p{{L}}\p{{N}}_])", mark,
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);

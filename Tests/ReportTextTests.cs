@@ -111,6 +111,20 @@ public sealed class ReportTextTests
     public void AnErrorBelongsToTheModWithItsNamespace(string text, bool expected) =>
         Assert.Equal(expected, ReportText.Mentions(text, ["Farm"]));
 
+    [Theory]
+    [InlineData(@"C:\Games\RimWorld\RimWorld.dll", true)]
+    [InlineData(@"c:\games\rimworld\RimWorld.dll -quicktest", true)]
+    [InlineData(@"D:\Copy of the game\RimWorld.dll", false)]
+    [InlineData(@"C:\Games\RimWorld\RimWorld.dll -savedatafolder=D:\My saves -quicktest", false)]
+    [InlineData(null, true)]
+    public void ACrashOfAnotherCopyOfTheGameIsNotTaken(string command, bool expected)
+    {
+        static string Log(string command) => "=== Waylith log ===\r\nVersion:   1.7\r\n" + (command == null ? "" : $"Command:   {command}\r\n") + "\r\nStarted";
+        Assert.Equal(expected, ReportText.SameGame(Log(command), Log(@"C:\Games\RimWorld\RimWorld.dll")));
+        Assert.True(ReportText.SameGame(Log(command), Log(command + " -NoCrashDialog")));
+        Assert.True(ReportText.SameGame(Log(command), null));
+    }
+
     [Fact]
     public void NamespacesOfTheGameAndLibrariesAreLeftOut() =>
         Assert.Equal(["Farm", "FarmTools.Core"], ReportText.Roots(["Farm.Fields", "Farm", null, "", "Verse", "System.Runtime.CompilerServices",
