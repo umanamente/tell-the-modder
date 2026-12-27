@@ -9,9 +9,9 @@ using Steamworks;
 using UnityEngine;
 using Verse;
 using Verse.Steam;
-using static ModReports.ReportUi;
+using static RimBugReports.ReportUi;
 
-namespace ModReports;
+namespace RimBugReports;
 
 internal sealed class ReportWindow : Window
 {
@@ -31,9 +31,13 @@ internal sealed class ReportWindow : Window
     private int frame;
     private State state;
     private string what = "", contact = "", message = "";
-    private bool withPicture, withSave, withSteam;
+    private bool withPicture, withSave, withSteam, withDrive;
     private readonly Task<bool> accepted;
+    /// <summary>The question about Google Drive that waits in the browser, or null.</summary>
+    private volatile GoogleDrive.Question question;
     private Task<Action> work;
+
+    private sealed class DriveException(Exception inner) : Exception(inner.Message, inner) { }
 
     internal ReportWindow(ReportMod mod)
     {
@@ -106,31 +110,44 @@ internal sealed class ReportWindow : Window
         float y = r.y;
         Label(new Rect(r.x, y, r.width, 24), Tr("What"), Paper);
         y += 26;
-        float below = 34 + row * 3 + 80 + buttons * 2 + 20;
+        // Only a server passes the address and the profile on. The other ways are public.
+        bool server = mod.Config.Server != null, other = accepted.IsCompleted && !(accepted is { IsCompletedSuccessfully: true, Result: true });
+        bool drive = other && GoogleDrive.Current != null && (mod.Config.Issues != null || mod.Discussions != null);
+        float below = (server ? 34 + row + buttons + 8 : 0) + row * (drive ? 3 : 2) + 80 + buttons + 12;
         var area = new Rect(r.x, y, r.width, Math.Max(60, r.yMax - y - below));
         string typed = Widgets.TextArea(area, what, busy);
         if (!busy) what = typed.Length > MaxText ? typed[..MaxText] : typed;
         y = area.yMax + 6;
-        Label(new Rect(r.x, y, r.width * .5f, 28), Tr("Contact"), Dim);
-        string name = Widgets.TextField(new Rect(r.x + r.width * .5f, y, r.width * .5f, 28), contact, 100);
-        if (!busy) contact = name;
-        y += 34;
-        if (steamName != null) Option(new Rect(r.x, y, r.width, row), Tr("Steam", steamName), ref withSteam, busy);
-        y += row;
+        if (server)
+        {
+            Label(new Rect(r.x, y, r.width * .5f, 28), Tr("Contact"), Dim);
+            string name = Widgets.TextField(new Rect(r.x + r.width * .5f, y, r.width * .5f, 28), contact, 100);
+            if (!busy) contact = name;
+            y += 34;
+            if (steamName != null) Option(new Rect(r.x, y, r.width, row), Tr("Steam", steamName), ref withSteam, busy);
+            y += row;
+        }
         if (inColony) Option(new Rect(r.x, y, r.width, row), Tr("Picture"), ref withPicture, busy);
         y += row;
         if (save != null) Option(new Rect(r.x, y, r.width, row), Tr("Save", Path.GetFileNameWithoutExtension(save.Name)), ref withSave, busy);
         y += row;
-        Label(new Rect(r.x, y, r.width, 80), Content(), Dim, GameFont.Tiny, TextAnchor.UpperLeft, true);
+        if (drive)
+        {
+            Option(new Rect(r.x, y, r.width, row), Tr("Drive"), ref withDrive, busy);
+            y += row;
+        }
+        Label(new Rect(r.x, y, r.width, 80), busy && question != null ? Tr("DriveWait") : Content(), busy && question != null ? Amber : Dim, GameFont.Tiny, TextAnchor.UpperLeft, true);
 
         bool ready = !busy && (what.Trim().Length > 0 || hasError);
-        y = r.yMax - buttons * 2 - 8;
+        y = r.yMax - buttons - (server ? buttons + 8 : 0);
         bool accepts = accepted is { IsCompletedSuccessfully: true, Result: true };
         string label = busy ? "Working" : !accepted.IsCompleted ? "Checking" : accepts ? "Send" : "Unavailable";
-        bool other = accepted.IsCompleted && !accepts;
         // A mod without a server has only the other ways, so it shows no button that never works.
-        if (mod.Config.Server != null && Button(new Rect(r.x, y, r.width, buttons), Tr(label), ready && accepts, ready && accepts)) Start(null);
-        y += buttons + 8;
+        if (server)
+        {
+            if (Button(new Rect(r.x, y, r.width, buttons), Tr(label), ready && accepts, ready && accepts)) Start(null);
+            y += buttons + 8;
+        }
         var ways = new List<(string Label, Action<ReportData> Next)>();
         if (mod.Config.Issues != null) ways.Add(("GitHub", OpenGitHub));
         if (mod.Discussions != null) ways.Add(("Discussions", OpenDiscussions));
@@ -172,9 +189,30 @@ internal sealed class ReportWindow : Window
         var data = ReportData.Collect(mod, what, contact, withSteam, withPicture ? Picture() : null, withSave);
         state = State.Working;
         var token = cancel.Token;
+        var drive = withDrive && (next == OpenGitHub || next == OpenDiscussions) ? GoogleDrive.Current : null;
+        string back = Tr("DriveDone");
+        if (drive is { SignedIn: false })
+        {
+            question = drive.Ask();
+            Browse(question.Address);
+        }
         work = Task.Run(async () =>
         {
             bool complete = data.Pack();
+            if (drive != null)
+            {
+                try
+                {
+                    if (question != null) await drive.SignIn(question, back, token).ConfigureAwait(false);
+                    data.Link = await drive.Upload(mod.Archive, $"{mod.Id} {DateTime.Now:yyyy-MM-dd HH-mm}.zip", token).ConfigureAwait(false);
+                }
+                catch (Exception e) when (!token.IsCancellationRequested) { throw new DriveException(e); }
+                finally
+                {
+                    question?.Dispose();
+                    question = null;
+                }
+            }
             if (next != null) return () => next(data);
             var receipt = await ReportServer.Send(data, token).ConfigureAwait(false);
             return (Action)(() =>
@@ -193,6 +231,7 @@ internal sealed class ReportWindow : Window
         Finish(State.Failed, Tr(e switch
         {
             ReportServer.LimitException => "Limit",
+            DriveException => "DriveFailed",
             IOException or UnauthorizedAccessException => "NotCreated",
             _ => "Failed"
         }));
@@ -201,21 +240,21 @@ internal sealed class ReportWindow : Window
 
     private void OpenGitHub(ReportData data)
     {
-        Application.OpenURL(mod.Folder);
-        Application.OpenURL(ReportText.IssueAddress(mod.Config.Issues, Path.GetFileName(mod.Archive), data.What, data.Facts, data.FirstError));
-        Finish(State.Saved, Tr("GitHubSteps", Path.GetFileName(mod.Archive)));
+        if (data.Link == null) Browse(mod.Folder);
+        Browse(ReportText.IssueAddress(mod.Config.Issues, Path.GetFileName(mod.Archive), data.What, data.Facts, data.FirstError, data.Link));
+        Finish(State.Saved, data.Link == null ? Tr("GitHubSteps", Path.GetFileName(mod.Archive)) : Tr("GitHubLinked"));
     }
 
     private void OpenDiscussions(ReportData data)
     {
-        GUIUtility.systemCopyBuffer = ReportText.Discussion(data.What, data.Facts, data.FirstError);
+        GUIUtility.systemCopyBuffer = ReportText.Discussion(data.What, data.Facts, data.FirstError, data.Link);
         SteamUtility.OpenUrl(mod.Discussions);
-        Finish(State.Saved, Tr("DiscussionSteps"));
+        Finish(State.Saved, Tr(data.Link == null ? "DiscussionSteps" : "DiscussionLinked"));
     }
 
     private void ShowFiles(ReportData data)
     {
-        Application.OpenURL(mod.Folder);
+        Browse(mod.Folder);
         Finish(State.Saved, Tr("FileSaved", mod.Archive));
     }
 

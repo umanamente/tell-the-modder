@@ -10,7 +10,7 @@ using Steamworks;
 using UnityEngine;
 using Verse;
 
-namespace ModReports;
+namespace RimBugReports;
 
 /// <summary>
 /// Everything a report contains. <see cref="Collect"/> reads the game on the main thread.
@@ -36,6 +36,8 @@ internal sealed class ReportData
     internal string Fingerprint { get; private set; }
     internal string Summary { get; private set; }
     internal string SavePath { get; private set; }
+    /// <summary>Address of the uploaded files, or null.</summary>
+    internal string Link { get; set; }
     private byte[] picture;
     private readonly Dictionary<string, string> texts = [];
     private string log, settings, crashes;

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RimBugReports_Title>Informar de un problema</RimBugReports_Title>
+  <RimBugReports_What>¿Qué ha fallado?</RimBugReports_What>
+  <RimBugReports_Contact>Correo o Discord (opcional)</RimBugReports_Contact>
+  <RimBugReports_Steam>Adjuntar mi perfil de Steam ({0})</RimBugReports_Steam>
+  <RimBugReports_Picture>Adjuntar una captura de pantalla</RimBugReports_Picture>
+  <RimBugReports_Save>Adjuntar la última partida guardada ({0})</RimBugReports_Save>
+  <RimBugReports_Content>El informe incluye el registro del juego, la lista de mods, los ajustes de este mod y los datos de los objetos seleccionados. El nombre de tu cuenta y el de tu ordenador se eliminan del registro. No se envía nada hasta que pulses un botón.</RimBugReports_Content>
+  <RimBugReports_Send>Enviar informe</RimBugReports_Send>
+  <RimBugReports_Working>Espera, por favor...</RimBugReports_Working>
+  <RimBugReports_GitHub>Informar en GitHub</RimBugReports_GitHub>
+  <RimBugReports_Files>Mostrar el archivo del informe</RimBugReports_Files>
+  <RimBugReports_Sent>¡Gracias! Se ha enviado el informe {0}.</RimBugReports_Sent>
+  <RimBugReports_NoFiles>La descripción ha llegado, pero los archivos adjuntos no.</RimBugReports_NoFiles>
+  <RimBugReports_SaveTooLarge>La partida guardada era demasiado grande para enviarla.</RimBugReports_SaveTooLarge>
+  <RimBugReports_Failed>No se ha podido enviar el informe. Comprueba tu conexión a internet e inténtalo de nuevo.</RimBugReports_Failed>
+  <RimBugReports_Limit>El servidor no acepta más informes hoy. Inténtalo mañana.</RimBugReports_Limit>
+  <RimBugReports_NotCreated>No se ha podido crear el archivo del informe. Comprueba que haya espacio libre en el disco.</RimBugReports_NotCreated>
+  <RimBugReports_Again>Reintentar</RimBugReports_Again>
+  <RimBugReports_GitHubSteps>Se han abierto una página de GitHub y una carpeta.\n\n1. Arrastra el archivo {0} de la carpeta a la página.\n2. Pulsa «Create» en la página.\n\nSe necesita una cuenta de GitHub y cualquiera puede ver el informe.</RimBugReports_GitHubSteps>
+  <RimBugReports_FileSaved>El archivo del informe está aquí:\n{0}</RimBugReports_FileSaved>
+  <RimBugReports_SentHint>Si el desarrollador responde, lo verás en el menú principal del juego.</RimBugReports_SentHint>
+  <RimBugReports_Checking>Comprobando la conexión...</RimBugReports_Checking>
+  <RimBugReports_Unavailable>El envío directo no funciona ahora</RimBugReports_Unavailable>
+  <RimBugReports_Discussions>Informar en Steam</RimBugReports_Discussions>
+  <RimBugReports_DiscussionSteps>Se ha abierto la página de Steam del mod y se ha copiado el texto de tu informe.\n\n1. Inicia una nueva discusión.\n2. Haz clic en el campo de texto y pulsa Ctrl+V.\n\nCualquiera puede ver el informe. Steam no admite archivos.</RimBugReports_DiscussionSteps>
+  <RimBugReports_Reply>Tu informe {0}</RimBugReports_Reply>
+  <RimBugReports_State_accepted>El problema está confirmado.</RimBugReports_State_accepted>
+  <RimBugReports_State_question>El desarrollador necesita tu respuesta.</RimBugReports_State_question>
+  <RimBugReports_State_fixed>El problema está corregido.</RimBugReports_State_fixed>
+  <RimBugReports_State_fixedIn>El problema está corregido en la versión {0} del mod.</RimBugReports_State_fixedIn>
+  <RimBugReports_State_declined>El desarrollador ha decidido no cambiar nada aquí.</RimBugReports_State_declined>
+  <RimBugReports_State_duplicate>Ya se había informado de este problema.</RimBugReports_State_duplicate>
+  <RimBugReports_Answer>Tu respuesta (opcional)</RimBugReports_Answer>
+  <RimBugReports_SendAnswer>Enviar respuesta</RimBugReports_SendAnswer>
+  <RimBugReports_AnswerSent>¡Gracias! Se ha enviado tu respuesta.</RimBugReports_AnswerSent>
+  <RimBugReports_AnswerFailed>No se ha podido enviar la respuesta. Inténtalo más tarde.</RimBugReports_AnswerFailed>
+  <RimBugReports_SentTo>El informe se envía al servidor {1}, elegido por el desarrollador de {0}.</RimBugReports_SentTo>
+  <RimBugReports_Choose>¿Qué mod tiene el problema?</RimBugReports_Choose>
+  <RimBugReports_Errors>Errores en el registro: {0}</RimBugReports_Errors>
+  <RimBugReports_NoMods>Ninguno de tus mods recibe informes de esta forma.</RimBugReports_NoMods>
+  <RimBugReports_Drive>Subir los archivos a mi Google Drive. Cualquiera con el enlace puede abrirlos</RimBugReports_Drive>
+  <RimBugReports_DriveWait>Se ha abierto el navegador. Permite allí el acceso a Google Drive. Rim Bug Reports solo ve los archivos que crea él mismo.</RimBugReports_DriveWait>
+  <RimBugReports_DriveDone>Listo. Puedes cerrar esta página y volver al juego.</RimBugReports_DriveDone>
+  <RimBugReports_DriveFailed>No se han podido subir los archivos a Google Drive. Inténtalo de nuevo o envía el informe sin Google Drive.</RimBugReports_DriveFailed>
+  <RimBugReports_GitHubLinked>Se ha abierto una página de GitHub y tu informe ya tiene un enlace a los archivos.\n\nPulsa «Create» en la página.\n\nNecesitas una cuenta de GitHub, y todos pueden ver el informe.</RimBugReports_GitHubLinked>
+  <RimBugReports_DiscussionLinked>Se ha abierto la página de Steam del mod y se ha copiado el texto de tu informe. Tiene un enlace a los archivos.\n\n1. Inicia una nueva discusión.\n2. Haz clic en el campo de texto y pulsa Ctrl+V.\n\nTodos pueden ver el informe.</RimBugReports_DiscussionLinked>
+</LanguageData>

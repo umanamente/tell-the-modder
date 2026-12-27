@@ -9,9 +9,9 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace ModReports.Probe;
+namespace RimBugReports.Probe;
 
-/// <summary>What the author of a connected mod writes. These methods use nothing from Mod Reports.</summary>
+/// <summary>What the author of a connected mod writes. These methods use nothing from Rim Bug Reports.</summary>
 public static class Farm
 {
     internal static bool Problem;
@@ -65,19 +65,23 @@ public sealed class Probe : GameComponent
     private IEnumerable<int> Scenario()
     {
         Find.TickManager.Pause();
-        Check("mods", string.Join(", ", ReportMods.All.Select(mod => mod.Name)) == "Test Farm, Test Lamp", string.Join(", ", ReportMods.All.Select(mod => mod.Name)));
+        Check("mods", string.Join(", ", ReportMods.All.Select(mod => mod.Name)) == "Harmony, Test Farm, Test Lamp, Test Quiet", string.Join(", ", ReportMods.All.Select(mod => mod.Name)));
         Check("mistakes", Log.Messages.Count(m => m.text.StartsWith(ReportMods.Prefix) && m.text.Contains("Test Broken")) == 2);
-        var (farm, lamp) = (ReportMods.All[0], ReportMods.All[1]);
-        Check("namespaces", farm.Namespaces.SequenceEqual(["ModReports.Probe"]) && lamp.Namespaces.Length == 0, string.Join(", ", farm.Namespaces));
+        ReportMod Named(string name) => ReportMods.All.Find(mod => mod.Name == name);
+        var (farm, lamp, quiet) = (Named("Test Farm"), Named("Test Lamp"), Named("Test Quiet"));
+        Check("links", quiet.Config.Issues == "https://github.com/test-owner/quiet-mod/issues/new" && quiet.Discussions.EndsWith("/discussions/1234567890"), quiet.Config.Issues + " " + quiet.Discussions);
+        Check("harmony", Named("Harmony").Config.Issues != null, Named("Harmony").Config.Issues);
+        Check("namespaces", farm.Namespaces.SequenceEqual(["RimBugReports.Probe"]) && lamp.Namespaces.Length == 0, string.Join(", ", farm.Namespaces));
         Check("version", farm.Version == "2.3.4", farm.Version);
         Farm.Fail();
         Check("errors", farm.Errors().Count() == 1 && !lamp.Errors().Any());
 
         var machine = Place("TestFarm_Machine", 0);
         var block = Place("TestLamp_Block", 5);
+        var stone = Place("TestQuiet_Block", 9);
         var wall = Place("Table2x2c", -5);
         Find.CameraDriver.JumpToCurrentMapLoc(machine.Position);
-        foreach (var (thing, name) in new[] { (machine, "farm"), (block, "lamp"), (wall, "vanilla") })
+        foreach (var (thing, name) in new[] { (machine, "farm"), (block, "lamp"), (stone, "quiet"), (wall, "vanilla") })
         {
             AccessTools.PropertySetter(typeof(ReportButton), "Place").Invoke(null, [Rect.zero]);
             Farm.Problem = name == "farm";
@@ -106,6 +110,37 @@ public sealed class Probe : GameComponent
         Shot("window-without-server");
         yield return 5;
         Open("ReportWindow").Close(false);
+        yield return 5;
+
+        // The report of a mod whose author did nothing, with the files on a pretended Google Drive.
+        var opened = new List<string>();
+        ReportUi.Browse = opened.Add;
+        GoogleDrive.Current = new GoogleDrive("id", "", "https://google.invalid/auth", "http://127.0.0.1:8799/google/token", "http://127.0.0.1:8799/google");
+        ReportWindow.Open(quiet);
+        yield return 30;
+        var other = Open("ReportWindow");
+        AccessTools.Field(typeof(ReportWindow), "what").SetValue(other, "The block is invisible.");
+        AccessTools.Field(typeof(ReportWindow), "withDrive").SetValue(other, true);
+        yield return 5;
+        Shot("window-drive");
+        yield return 5;
+        AccessTools.Method(typeof(ReportWindow), "Start").Invoke(other, [AccessTools.MethodDelegate<Action<ReportData>>(AccessTools.Method(typeof(ReportWindow), "OpenGitHub"), other)]);
+        yield return 10;
+        Shot("drive-wait");
+        yield return 5;
+        var asked = opened[0].Split('?', '&').Select(part => part.Split('=')).Where(part => part.Length == 2).ToDictionary(part => part[0], part => Uri.UnescapeDataString(part[1]));
+        using (var browser = new System.Net.Http.HttpClient())
+        {
+            var page = browser.GetStringAsync($"{asked["redirect_uri"]}/?state={asked["state"]}&code=1");
+            while (!page.IsCompleted) yield return 1;
+            Check("allowed", page.Result.Contains("return to the game"));
+        }
+        for (int i = 0; i < 1200 && Field<object>(other, "state").ToString() == "Working"; i++) yield return 1;
+        yield return 5;
+        Check("drive", opened.Count == 2 && Uri.UnescapeDataString(opened[1]).Contains("https://drive.google.com/file/d/file/view"), Field<string>(other, "message").Replace('\n', ' '));
+        Shot("drive-done");
+        yield return 5;
+        other.Close(false);
         yield return 5;
 
         Find.Selector.ClearSelection();

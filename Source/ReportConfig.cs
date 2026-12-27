@@ -5,16 +5,18 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
-namespace ModReports;
+namespace RimBugReports;
 
 /// <summary>
-/// The file About/ModReports.xml of a mod that takes reports. It needs no game, so the unit tests can run it.
+/// The file About/RimBugReports.xml of a mod that takes reports. It needs no game, so the unit tests can run it.
 /// A mod without this file is never touched. Docs/Connect.md describes the file for authors.
 /// </summary>
 internal sealed class ReportConfig
 {
-    internal const string FileName = "ModReports.xml";
+    internal const string FileName = "RimBugReports.xml";
 
+    /// <summary>Whether the author wants no reports from this mod.</summary>
+    internal bool Off { get; private set; }
     /// <summary>Address of the report server, or null. Then the player sends the report on GitHub or Steam.</summary>
     internal string Server { get; private set; }
     /// <summary>Public copy of the file with the states of all reports, or null.</summary>
@@ -29,6 +31,9 @@ internal sealed class ReportConfig
     internal string Facts { get; private set; }
     /// <summary>Static method "Type:Method" that tells whether a thing has a problem now, or null.</summary>
     internal string Warns { get; private set; }
+
+    /// <summary>For a mod without the file. The repository is "owner/name" or null.</summary>
+    internal static ReportConfig Unconnected(string repository) => new() { Issues = repository == null ? null : NewIssue("https://github.com/" + repository) };
 
     /// <summary>Reads the file. Mistakes are returned as texts for the author, and the wrong line is ignored.</summary>
     internal static ReportConfig Parse(string xml, List<string> mistakes)
@@ -55,6 +60,7 @@ internal sealed class ReportConfig
                 case "statuses": config.Statuses = Take(Https(value), "must be an https address"); break;
                 case "github": config.Issues = Take(NewIssue(value), "must look like https://github.com/owner/repository"); break;
                 case "discussions": config.Discussions = Take(Https(value), "must be an https address"); break;
+                case "off": config.Off = true; break;
                 case "facts": config.Facts = Take(Method(value), "must look like Namespace.Type:Method"); break;
                 case "warns": config.Warns = Take(Method(value), "must look like Namespace.Type:Method"); break;
                 case "namespaces": config.Namespaces = [.. line.Elements("li").Select(li => li.Value.Trim()).Where(li => li.Length > 0)]; break;

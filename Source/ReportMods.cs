@@ -6,28 +6,34 @@ using HarmonyLib;
 using UnityEngine;
 using Verse;
 
-namespace ModReports;
+namespace RimBugReports;
 
-/// <summary>All running mods that take reports.</summary>
+/// <summary>All running mods that a player can report a problem of.</summary>
 [StaticConstructorOnStartup]
 internal static class ReportMods
 {
-    internal const string Prefix = "[Mod Reports] ";
+    internal const string Prefix = "[Rim Bug Reports] ";
     internal static List<ReportMod> All { get; } = [];
-    internal static string Folder => Path.Combine(GenFilePaths.SaveDataFolderPath, "ModReports");
+    internal static string Folder => Path.Combine(GenFilePaths.SaveDataFolderPath, "RimBugReports");
 
     // The assemblies of all mods are loaded by now.
     static ReportMods()
     {
+        var database = ReadDatabase();
         foreach (var content in LoadedModManager.RunningModsListForReading)
         {
+            if (content.IsOfficialMod) continue;
             string file = Path.Combine(content.RootDir, "About", ReportConfig.FileName);
-            if (!File.Exists(file)) continue;
             var mistakes = new List<string>();
             // A mistake of one author must not take the reports of the other mods away.
             try
             {
-                var mod = new ReportMod(content, ReportConfig.Parse(File.ReadAllText(file), mistakes), mistakes);
+                bool connected = File.Exists(file);
+                var config = connected ? ReportConfig.Parse(File.ReadAllText(file), mistakes) : Unconnected(content.ModMetaData, database);
+                if (config is null or { Off: true }) continue;
+                var mod = new ReportMod(content, config, mistakes);
+                // Without the file it is not the author's mistake that reports have nowhere to go.
+                if (!connected) mistakes.Clear();
                 if (mod.Config.Server != null || mod.Config.Issues != null || mod.Discussions != null) All.Add(mod);
             }
             catch (Exception e) { mistakes.Add(e.ToString()); }
@@ -36,13 +42,31 @@ internal static class ReportMods
         All.SortBy(mod => mod.Name);
     }
 
+    private static ReportConfig Unconnected(ModMetaData meta, ModDatabase database)
+    {
+        var (steam, package) = (ReportMod.SteamNumber(meta), meta.PackageIdNonUnique);
+        return database.Find(steam, package) is { Reports: false } ? null : ReportConfig.Unconnected(database.Repository(steam, package, meta.Url));
+    }
+
+    private static ModDatabase ReadDatabase()
+    {
+        var database = new ModDatabase();
+        string folder = Path.Combine(LoadedModManager.GetMod<RimBugReportsMod>().Content.RootDir, "Database");
+        foreach (string name in new[] { "Corrections.xml", "Found.xml" })
+        {
+            try { database.Add(File.ReadAllText(Path.Combine(folder, name))); }
+            catch (Exception e) { Log.Warning($"{Prefix}{name} could not be read, so some mods have no link to GitHub. {e.Message}"); }
+        }
+        return database;
+    }
+
     internal static ReportMod Of(Thing thing) => thing.def.modContentPack is { } content ? All.Find(mod => mod.Content == content) : null;
 }
 
 /// <summary>Starts the mod. Its settings page is one of the places where a player finds the reports.</summary>
-public sealed class ModReportsMod : Mod
+public sealed class RimBugReportsMod : Mod
 {
-    public ModReportsMod(ModContentPack content) : base(content) => new Harmony("umanamente.modreports").PatchAll(typeof(ModReportsMod).Assembly);
+    public RimBugReportsMod(ModContentPack content) : base(content) => new Harmony("umanamente.rimbugreports").PatchAll(typeof(RimBugReportsMod).Assembly);
 
     public override string SettingsCategory() => Content.Name;
 

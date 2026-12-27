@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RimBugReports_Title>Report a problem</RimBugReports_Title>
+  <RimBugReports_What>What went wrong?</RimBugReports_What>
+  <RimBugReports_Contact>E-mail or Discord (optional)</RimBugReports_Contact>
+  <RimBugReports_Steam>Attach my Steam profile ({0})</RimBugReports_Steam>
+  <RimBugReports_Picture>Attach a screenshot</RimBugReports_Picture>
+  <RimBugReports_Save>Attach the latest saved game ({0})</RimBugReports_Save>
+  <RimBugReports_Content>The report includes the game log, the mod list, the settings of this mod and data about the selected objects. Your account name and computer name are removed from the log. Nothing is sent until you press a button.</RimBugReports_Content>
+  <RimBugReports_Send>Send report</RimBugReports_Send>
+  <RimBugReports_Working>Please wait...</RimBugReports_Working>
+  <RimBugReports_GitHub>Report on GitHub</RimBugReports_GitHub>
+  <RimBugReports_Files>Show the report file</RimBugReports_Files>
+  <RimBugReports_Sent>Thank you! Report {0} was sent.</RimBugReports_Sent>
+  <RimBugReports_NoFiles>The description arrived, but the attached files did not.</RimBugReports_NoFiles>
+  <RimBugReports_SaveTooLarge>The saved game was too large to send.</RimBugReports_SaveTooLarge>
+  <RimBugReports_Failed>The report could not be sent. Check your internet connection and try again.</RimBugReports_Failed>
+  <RimBugReports_Limit>The server accepts no more reports today. Try again tomorrow.</RimBugReports_Limit>
+  <RimBugReports_NotCreated>The report file could not be created. Check that the disk has free space.</RimBugReports_NotCreated>
+  <RimBugReports_Again>Try again</RimBugReports_Again>
+  <RimBugReports_GitHubSteps>A GitHub page and a folder have opened.\n\n1. Drag the file {0} from the folder onto the page.\n2. Press "Create" on the page.\n\nThis needs a GitHub account, and everyone can see the report.</RimBugReports_GitHubSteps>
+  <RimBugReports_FileSaved>The report file is here:\n{0}</RimBugReports_FileSaved>
+  <RimBugReports_SentHint>If the developer answers, you will see it in the main menu of the game.</RimBugReports_SentHint>
+  <RimBugReports_Checking>Checking the connection...</RimBugReports_Checking>
+  <RimBugReports_Unavailable>Direct sending does not work now</RimBugReports_Unavailable>
+  <RimBugReports_Discussions>Report on Steam</RimBugReports_Discussions>
+  <RimBugReports_DiscussionSteps>The Steam page of the mod has opened, and the text of your report was copied.\n\n1. Press "Start a New Discussion".\n2. Click the text field and press Ctrl+V.\n\nEveryone can see the report. Steam takes no files.</RimBugReports_DiscussionSteps>
+  <RimBugReports_Reply>Your report {0}</RimBugReports_Reply>
+  <RimBugReports_State_accepted>The problem is confirmed.</RimBugReports_State_accepted>
+  <RimBugReports_State_question>The developer needs your answer.</RimBugReports_State_question>
+  <RimBugReports_State_fixed>The problem is fixed.</RimBugReports_State_fixed>
+  <RimBugReports_State_fixedIn>The problem is fixed in version {0} of the mod.</RimBugReports_State_fixedIn>
+  <RimBugReports_State_declined>The developer decided to change nothing here.</RimBugReports_State_declined>
+  <RimBugReports_State_duplicate>This problem was already reported.</RimBugReports_State_duplicate>
+  <RimBugReports_Answer>Your answer (optional)</RimBugReports_Answer>
+  <RimBugReports_SendAnswer>Send answer</RimBugReports_SendAnswer>
+  <RimBugReports_AnswerSent>Thank you! Your answer was sent.</RimBugReports_AnswerSent>
+  <RimBugReports_AnswerFailed>The answer could not be sent. Please try again later.</RimBugReports_AnswerFailed>
+  <RimBugReports_SentTo>The report goes to the server {1}, chosen by the developer of {0}.</RimBugReports_SentTo>
+  <RimBugReports_Choose>Which mod has the problem?</RimBugReports_Choose>
+  <RimBugReports_Errors>Errors in the log: {0}</RimBugReports_Errors>
+  <RimBugReports_NoMods>None of your mods takes reports this way.</RimBugReports_NoMods>
+  <RimBugReports_Drive>Upload the files to my Google Drive. Everyone with the link can open them</RimBugReports_Drive>
+  <RimBugReports_DriveWait>Your browser has opened. Allow access to Google Drive there. Rim Bug Reports sees only the files that it creates itself.</RimBugReports_DriveWait>
+  <RimBugReports_DriveDone>Done. You can close this page and return to the game.</RimBugReports_DriveDone>
+  <RimBugReports_DriveFailed>The files could not be uploaded to Google Drive. Try again, or send the report without Google Drive.</RimBugReports_DriveFailed>
+  <RimBugReports_GitHubLinked>A GitHub page has opened, and your report already has a link to the files.\n\nPress "Create" on the page.\n\nThis needs a GitHub account, and everyone can see the report.</RimBugReports_GitHubLinked>
+  <RimBugReports_DiscussionLinked>The Steam page of the mod has opened, and the text of your report was copied. It has a link to the files.\n\n1. Press "Start a New Discussion".\n2. Click the text field and press Ctrl+V.\n\nEveryone can see the report.</RimBugReports_DiscussionLinked>
+</LanguageData>

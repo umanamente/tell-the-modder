@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Links that Tools/find-mods.mjs cannot find or gets wrong. A line here wins over Found.xml.
+  steam    number of the Workshop page
+  package  package id, for a mod without a Workshop page
+  github   owner/repository, or empty if the mod has none
+  reports  "no" if the author wants no reports from this mod
+-->
+<mods>
+  <mod steam="1508850027" package="Jaxe.RimHUD" github="" name="RimHUD" />
+  <mod steam="3658588582" package="MemeGoddess.MedicalTab" github="" name="Medical Tab - Continued" />
+</mods>

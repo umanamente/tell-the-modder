@@ -1,15 +1,21 @@
 # Connect your mod
 
-Players who have Mod Reports can then report a problem with your mod from inside the game. Players without it notice nothing: your mod needs no dependency, no code and no reference to this mod.
+Players who have Rim Bug Reports can then report a problem with your mod from inside the game. Players without it notice nothing: your mod needs no dependency, no code and no reference to this mod.
+
+## Without the file
+
+Players can report a problem with your mod even if you do nothing. The text then goes to your GitHub issues or your Steam discussions, and the player sends it with their own account. The Steam page comes from the game. The repository comes from [our list](../Mod/Database/Found.xml), which is made from the files `About/PublishedFileId.txt` on GitHub, or from `<url>` in your `About.xml`.
+
+If the repository is wrong or missing, add a line to [Corrections.xml](../Mod/Database/Corrections.xml) or connect your mod. If you want no reports from this mod, add the file below with `<off />` as its only line.
 
 ## Add one file
 
-Create `About/ModReports.xml` in your mod:
+Create `About/RimBugReports.xml` in your mod:
 
 ```xml
-<ModReports>
+<RimBugReports>
   <github>https://github.com/owner/repository</github>
-</ModReports>
+</RimBugReports>
 ```
 
 That is enough. Start the game, select a building of your mod and click the bug next to the information button.
@@ -18,6 +24,7 @@ Every line is optional, but a report needs at least one place to go:
 
 | Line | Meaning |
 |---|---|
+| `off` | No reports for this mod. Write it as `<off />` |
 | `server` | Address of [your report server](Server.md). The player sends the report with one button and needs no account |
 | `statuses` | Public copy of the server's file with the states of all reports. It saves requests to the server |
 | `github` | Your repository. The game opens a new issue with the text filled in and shows the zip file to drag onto the page |
@@ -26,17 +33,17 @@ Every line is optional, but a report needs at least one place to go:
 | `facts` | Your static method that returns more text for the report |
 | `warns` | Your static method that tells whether a thing has a problem now. The bug turns amber |
 
-If a line is wrong, the game log names it in a warning that starts with `[Mod Reports]`.
+If a line is wrong, the game log names it in a warning that starts with `[Rim Bug Reports]`.
 
 ## Add facts from your code
 
 ```xml
-<ModReports>
+<RimBugReports>
   <server>https://reports.example.dev</server>
   <github>https://github.com/owner/repository</github>
   <facts>MyMod.Reports:Facts</facts>
   <warns>MyMod.Reports:HasProblem</warns>
-</ModReports>
+</RimBugReports>
 ```
 
 ```csharp

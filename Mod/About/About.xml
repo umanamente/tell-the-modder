@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>Mod Reports</name>
+  <name>Rim Bug Reports</name>
   <author>Umanamente</author>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <packageId>umanamente.modreports</packageId>
+  <packageId>umanamente.rimbugreports</packageId>
   <modVersion>0.1.0</modVersion>
   <description>Report a problem to the author of a mod without leaving the game.
 
-Click the bug next to the information button of a building, or "Report a problem" in the menu. Write what went wrong and send it. The game adds the log, the mod list and a screenshot. The author's answer appears in the main menu.
+Click the bug next to the information button of a building, or "Report a problem" in the menu. Write what went wrong and send it. The game adds the log, the mod list and a screenshot. If the author runs a report server, the answer appears in the main menu.
 
-It works for every mod whose author added one small file. Authors need no code and no dependency.
+It works for every mod with a page on Steam or GitHub. Authors can add one small file to receive reports directly. They need no code and no dependency.
 
 Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.</description>
   <modDependencies>

@@ -1,0 +1,44 @@
+using System;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
+using System.Xml.Linq;
+
+namespace RimBugReports;
+
+/// <summary>
+/// Repositories of mods whose authors did not connect their mod. It needs no game, so the unit tests can run it.
+/// The Steam page of a mod is not here, because the game knows it.
+/// </summary>
+internal sealed class ModDatabase
+{
+    internal sealed record Entry(string Steam, string Package, string GitHub, bool Issues, bool Reports);
+
+    private readonly Dictionary<string, Entry> bySteam = [], byPackage = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> repositories = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Adds a file. Lines that were added before win.</summary>
+    internal void Add(string xml)
+    {
+        foreach (var line in XDocument.Parse(xml).Root.Elements("mod"))
+        {
+            string Read(string name) => line.Attribute(name)?.Value.Trim() ?? "";
+            var entry = new Entry(Read("steam"), Read("package"), Read("github"), Read("issues") != "closed", Read("reports") != "no");
+            if (entry.Steam.Length > 0) bySteam.TryAdd(entry.Steam, entry);
+            if (entry.Package.Length > 0) byPackage.TryAdd(entry.Package, entry);
+            if (entry.GitHub.Length > 0) repositories.Add(entry.GitHub);
+        }
+    }
+
+    /// <summary>The line of a mod, or null. The Workshop number is exact, while a copy often keeps the package id of the original.</summary>
+    internal Entry Find(string steam, string package) =>
+        steam.Length > 0 ? bySteam.GetValueOrDefault(steam) : byPackage.GetValueOrDefault(package);
+
+    /// <summary>Repository "owner/name" of a mod, or null.</summary>
+    internal string Repository(string steam, string package, string url)
+    {
+        if (Find(steam, package) is { } entry) return entry.GitHub.Length > 0 && entry.Issues ? entry.GitHub : null;
+        // The page of a continued mod often names the repository of the first author, who must not get its reports.
+        var match = Regex.Match(url ?? "", @"^https?://(?:www\.)?github\.com/([\w-]+/[\w.-]+?)(?:\.git)?(?:[/?#].*)?$", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
+        return match.Success && !repositories.Contains(match.Groups[1].Value) ? match.Groups[1].Value : null;
+    }
+}

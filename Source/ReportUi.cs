@@ -1,7 +1,8 @@
+using System;
 using UnityEngine;
 using Verse;
 
-namespace ModReports;
+namespace RimBugReports;
 
 /// <summary>The few controls of the report windows.</summary>
 internal static class ReportUi
@@ -10,7 +11,10 @@ internal static class ReportUi
     internal static readonly Color Ink = Tone(0x10181E), Paper = Tone(0xF0F4F5), Dim = Tone(0xA0B3BD), Amber = Tone(0xEFCB83), Slate = Tone(0x21323B), Hover = Tone(0x30464F);
     private static readonly Color Panel = Tone(0x19262E), Border = Tone(0x344851), Accent = Tone(0x83DECA);
 
-    internal static string Tr(string key, params NamedArgument[] args) => ("ModReports_" + key).Translate(args);
+    /// <summary>Opens a page or a folder outside the game. The check inside the game replaces it.</summary>
+    internal static Action<string> Browse { get; set; } = Application.OpenURL;
+
+    internal static string Tr(string key, params NamedArgument[] args) => ("RimBugReports_" + key).Translate(args);
 
     internal static void Box(Rect rect, Color fill) => Widgets.DrawBoxSolidWithOutline(rect, fill, Border);
 

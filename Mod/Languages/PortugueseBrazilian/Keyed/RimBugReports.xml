@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RimBugReports_Title>Relatar um problema</RimBugReports_Title>
+  <RimBugReports_What>O que deu errado?</RimBugReports_What>
+  <RimBugReports_Contact>E-mail ou Discord (opcional)</RimBugReports_Contact>
+  <RimBugReports_Steam>Anexar meu perfil Steam ({0})</RimBugReports_Steam>
+  <RimBugReports_Picture>Anexar uma captura de tela</RimBugReports_Picture>
+  <RimBugReports_Save>Anexar o último jogo salvo ({0})</RimBugReports_Save>
+  <RimBugReports_Content>O relato inclui o registro do jogo, a lista de mods, as configurações deste mod e os dados dos objetos selecionados. O nome da sua conta e o do seu computador são removidos do registro. Nada é enviado até você apertar um botão.</RimBugReports_Content>
+  <RimBugReports_Send>Enviar relato</RimBugReports_Send>
+  <RimBugReports_Working>Aguarde...</RimBugReports_Working>
+  <RimBugReports_GitHub>Relatar no GitHub</RimBugReports_GitHub>
+  <RimBugReports_Files>Mostrar o arquivo do relato</RimBugReports_Files>
+  <RimBugReports_Sent>Obrigado! O relato {0} foi enviado.</RimBugReports_Sent>
+  <RimBugReports_NoFiles>A descrição chegou, mas os arquivos anexados não.</RimBugReports_NoFiles>
+  <RimBugReports_SaveTooLarge>O jogo salvo era grande demais para enviar.</RimBugReports_SaveTooLarge>
+  <RimBugReports_Failed>Não foi possível enviar o relato. Verifique sua conexão com a internet e tente de novo.</RimBugReports_Failed>
+  <RimBugReports_Limit>O servidor não aceita mais relatos hoje. Tente amanhã.</RimBugReports_Limit>
+  <RimBugReports_NotCreated>Não foi possível criar o arquivo do relato. Verifique se há espaço livre no disco.</RimBugReports_NotCreated>
+  <RimBugReports_Again>Tentar de novo</RimBugReports_Again>
+  <RimBugReports_GitHubSteps>Uma página do GitHub e uma pasta foram abertas.\n\n1. Arraste o arquivo {0} da pasta para a página.\n2. Aperte "Create" na página.\n\nÉ preciso ter uma conta no GitHub, e todos podem ver o relato.</RimBugReports_GitHubSteps>
+  <RimBugReports_FileSaved>O arquivo do relato está aqui:\n{0}</RimBugReports_FileSaved>
+  <RimBugReports_SentHint>Se o desenvolvedor responder, você verá a resposta no menu principal do jogo.</RimBugReports_SentHint>
+  <RimBugReports_Checking>Verificando a conexão...</RimBugReports_Checking>
+  <RimBugReports_Unavailable>O envio direto não está funcionando agora</RimBugReports_Unavailable>
+  <RimBugReports_Discussions>Relatar na Steam</RimBugReports_Discussions>
+  <RimBugReports_DiscussionSteps>A página do mod na Steam foi aberta e o texto do seu relato foi copiado.\n\n1. Inicie uma nova discussão.\n2. Clique no campo de texto e aperte Ctrl+V.\n\nTodos podem ver o relato. A Steam não aceita arquivos.</RimBugReports_DiscussionSteps>
+  <RimBugReports_Reply>Seu relato {0}</RimBugReports_Reply>
+  <RimBugReports_State_accepted>O problema foi confirmado.</RimBugReports_State_accepted>
+  <RimBugReports_State_question>O desenvolvedor precisa da sua resposta.</RimBugReports_State_question>
+  <RimBugReports_State_fixed>O problema foi corrigido.</RimBugReports_State_fixed>
+  <RimBugReports_State_fixedIn>O problema foi corrigido na versão {0} do mod.</RimBugReports_State_fixedIn>
+  <RimBugReports_State_declined>O desenvolvedor decidiu não mudar nada aqui.</RimBugReports_State_declined>
+  <RimBugReports_State_duplicate>Este problema já tinha sido relatado.</RimBugReports_State_duplicate>
+  <RimBugReports_Answer>Sua resposta (opcional)</RimBugReports_Answer>
+  <RimBugReports_SendAnswer>Enviar resposta</RimBugReports_SendAnswer>
+  <RimBugReports_AnswerSent>Obrigado! Sua resposta foi enviada.</RimBugReports_AnswerSent>
+  <RimBugReports_AnswerFailed>Não foi possível enviar a resposta. Tente de novo mais tarde.</RimBugReports_AnswerFailed>
+  <RimBugReports_SentTo>O relato vai para o servidor {1}, escolhido pelo desenvolvedor de {0}.</RimBugReports_SentTo>
+  <RimBugReports_Choose>Qual mod está com o problema?</RimBugReports_Choose>
+  <RimBugReports_Errors>Erros no registro: {0}</RimBugReports_Errors>
+  <RimBugReports_NoMods>Nenhum dos seus mods recebe relatos desta forma.</RimBugReports_NoMods>
+  <RimBugReports_Drive>Enviar os arquivos para o meu Google Drive. Qualquer pessoa com o link pode abri-los</RimBugReports_Drive>
+  <RimBugReports_DriveWait>Seu navegador foi aberto. Permita nele o acesso ao Google Drive. O Rim Bug Reports só vê os arquivos que ele mesmo cria.</RimBugReports_DriveWait>
+  <RimBugReports_DriveDone>Pronto. Você pode fechar esta página e voltar ao jogo.</RimBugReports_DriveDone>
+  <RimBugReports_DriveFailed>Não foi possível enviar os arquivos para o Google Drive. Tente de novo ou envie o relato sem o Google Drive.</RimBugReports_DriveFailed>
+  <RimBugReports_GitHubLinked>Uma página do GitHub foi aberta, e o seu relato já tem um link para os arquivos.\n\nClique em "Create" na página.\n\nÉ preciso ter uma conta do GitHub, e todos podem ver o relato.</RimBugReports_GitHubLinked>
+  <RimBugReports_DiscussionLinked>A página do mod no Steam foi aberta, e o texto do seu relato foi copiado. Ele tem um link para os arquivos.\n\n1. Inicie uma nova discussão.\n2. Clique no campo de texto e pressione Ctrl+V.\n\nTodos podem ver o relato.</RimBugReports_DiscussionLinked>
+</LanguageData>

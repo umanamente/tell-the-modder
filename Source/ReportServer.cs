@@ -8,7 +8,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace ModReports;
+namespace RimBugReports;
 
 /// <summary>Sends a report. Called only after the player pressed the button.</summary>
 internal static class ReportServer
@@ -62,7 +62,7 @@ internal static class ReportServer
     private static HttpClient CreateClient()
     {
         var client = new HttpClient { Timeout = TimeSpan.FromMinutes(3) };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("RimWorldModReports/1");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("RimBugReports/1");
         return client;
     }
 

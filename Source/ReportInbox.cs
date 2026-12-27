@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using HarmonyLib;
 using Verse;
 
-namespace ModReports;
+namespace RimBugReports;
 
 /// <summary>
 /// Remembers the reports of this player and shows news about them in the main menu.

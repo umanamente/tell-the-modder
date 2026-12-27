@@ -9,6 +9,6 @@
   <ItemGroup>
     <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5028" />
     <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.11" PrivateAssets="All" ExcludeAssets="runtime" />
-    <ProjectReference Include="../../Source/ModReports.csproj" Private="false" />
+    <ProjectReference Include="../../Source/RimBugReports.csproj" Private="false" />
   </ItemGroup>
 </Project>

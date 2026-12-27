@@ -5,7 +5,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace ModReports;
+namespace RimBugReports;
 
 /// <summary>Text of a problem report. It needs no game, so the unit tests can run it.</summary>
 internal static class ReportText
@@ -68,14 +68,14 @@ internal static class ReportText
         : string.Concat(text.AsSpan(0, head), $"\n\n... {text.Length - head - tail} characters left out ...\n\n", text.AsSpan(text.Length - tail));
 
     /// <summary>Address of a new GitHub issue with the text already filled in.</summary>
-    internal static string IssueAddress(string issues, string archive, string what, string facts, string error)
+    internal static string IssueAddress(string issues, string archive, string what, string facts, string error, string link = null)
     {
         string title = what.Split('\n')[0].Trim();
         if (title.Length > 80) title = title[..80];
         string start = $"{issues}?title={Uri.EscapeDataString(title)}&body=";
         var body = new StringBuilder("### What happened\n\n").Append(what).Append("\n\n### Game\n\n").Append(facts);
         if (error.Length > 0) body.Append("\n\n### First error\n\n```\n").Append(error).Append("\n```");
-        string files = $"\n\n### Files\n\nDrag the file {archive} here.\n";
+        string files = $"\n\n### Files\n\n{link ?? $"Drag the file {archive} here."}\n";
         string end = Uri.EscapeDataString(files);
 
         // Letters outside English take up to nine characters each, so the limit applies to the finished address.
@@ -90,8 +90,8 @@ internal static class ReportText
     }
 
     /// <summary>Text for a Steam discussion, which takes no files.</summary>
-    internal static string Discussion(string what, string facts, string error) =>
-        Shorten(what, 3000, 0) + "\n\n" + facts + (error.Length > 0 ? "\n\n[code]" + Shorten(error, 3000, 0) + "[/code]" : "");
+    internal static string Discussion(string what, string facts, string error, string link = null) =>
+        Shorten(what, 3000, 0) + "\n\n" + facts + (link == null ? "" : "\n\nLog and other files: " + link) + (error.Length > 0 ? "\n\n[code]" + Shorten(error, 3000, 0) + "[/code]" : "");
 
     /// <summary>Address of the server without a slash at the end, or null if reports would not be encrypted.</summary>
     internal static string ServerAddress(string address) =>

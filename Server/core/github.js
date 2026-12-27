@@ -48,7 +48,7 @@ function request(settings, path, options = {}) {
       authorization: `Bearer ${settings.githubToken}`,
       accept: 'application/vnd.github+json',
       'content-type': 'application/json',
-      'user-agent': 'mod-reports-server',
+      'user-agent': 'rim-bug-reports-server',
     },
   });
 }

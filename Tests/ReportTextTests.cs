@@ -2,7 +2,7 @@ using System;
 using System.Text.Json;
 using Xunit;
 
-namespace ModReports.Tests;
+namespace RimBugReports.Tests;
 
 public sealed class ReportTextTests
 {
@@ -41,6 +41,15 @@ public sealed class ReportTextTests
         Assert.NotEqual(Fingerprint(Error), Fingerprint(Error.Replace("PlaceThingUtility", "PlaceOther")));
         Assert.Equal("", Fingerprint(""));
         Assert.Equal("", Fingerprint("nothing useful"));
+    }
+
+    [Fact]
+    public void ALinkReplacesTheRequestToDragTheFile()
+    {
+        string address = Uri.UnescapeDataString(ReportText.IssueAddress("https://github.com/owner/mod/issues/new", "a.zip", "x", "facts", "", "https://drive.example/1"));
+        Assert.Contains("https://drive.example/1", address);
+        Assert.DoesNotContain("Drag", address);
+        Assert.Contains("https://drive.example/1", ReportText.Discussion("x", "facts", "", "https://drive.example/1"));
     }
 
     [Fact]

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Test Quiet</name>
+  <author>Test</author>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <packageId>test.quiet</packageId>
+  <modVersion>1.0</modVersion>
+  <url>https://github.com/test-owner/quiet-mod</url>
+  <description>Used only by the check inside the game.</description>
+</ModMetaData>

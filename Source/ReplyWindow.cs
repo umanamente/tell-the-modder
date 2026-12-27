@@ -4,9 +4,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 using Verse;
-using static ModReports.ReportUi;
+using static RimBugReports.ReportUi;
 
-namespace ModReports;
+namespace RimBugReports;
 
 /// <summary>Shows the state of a report and what the developer wrote. The player may answer.</summary>
 internal sealed class ReplyWindow : Window
@@ -33,7 +33,7 @@ internal sealed class ReplyWindow : Window
     // A state that a later server adds has no text here.
     private static string State(ReportStatus news) => news.State == "fixed" && news.Version != null
         ? Tr("State_fixedIn", news.Version)
-        : ("ModReports_State_" + news.State).CanTranslate() ? Tr("State_" + news.State) : "";
+        : ("RimBugReports_State_" + news.State).CanTranslate() ? Tr("State_" + news.State) : "";
 
     public override Vector2 InitialSize => new(Math.Min(620f, UI.screenWidth - 20f), Math.Min(500f, UI.screenHeight - 20f));
 

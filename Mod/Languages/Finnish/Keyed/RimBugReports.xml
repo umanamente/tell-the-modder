@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RimBugReports_Title>Ilmoita ongelmasta</RimBugReports_Title>
+  <RimBugReports_What>Mikä meni vikaan?</RimBugReports_What>
+  <RimBugReports_Contact>Sähköposti tai Discord (vapaaehtoinen)</RimBugReports_Contact>
+  <RimBugReports_Steam>Liitä Steam-profiilini ({0})</RimBugReports_Steam>
+  <RimBugReports_Picture>Liitä kuvakaappaus</RimBugReports_Picture>
+  <RimBugReports_Save>Liitä viimeisin tallennus ({0})</RimBugReports_Save>
+  <RimBugReports_Content>Ilmoitus sisältää pelin lokin, modiluettelon, tämän modin asetukset ja valittujen kohteiden tiedot. Käyttäjätilin ja tietokoneen nimet poistetaan lokista. Mitään ei lähetetä ennen kuin painat painiketta.</RimBugReports_Content>
+  <RimBugReports_Send>Lähetä ilmoitus</RimBugReports_Send>
+  <RimBugReports_Working>Odota hetki...</RimBugReports_Working>
+  <RimBugReports_GitHub>Ilmoita GitHubissa</RimBugReports_GitHub>
+  <RimBugReports_Files>Näytä ilmoitustiedosto</RimBugReports_Files>
+  <RimBugReports_Sent>Kiitos! Ilmoitus {0} on lähetetty.</RimBugReports_Sent>
+  <RimBugReports_NoFiles>Kuvaus saapui perille, mutta liitetiedostot eivät.</RimBugReports_NoFiles>
+  <RimBugReports_SaveTooLarge>Tallennus oli liian suuri lähetettäväksi.</RimBugReports_SaveTooLarge>
+  <RimBugReports_Failed>Ilmoitusta ei voitu lähettää. Tarkista internetyhteys ja yritä uudelleen.</RimBugReports_Failed>
+  <RimBugReports_Limit>Palvelin ei ota tänään vastaan enempää ilmoituksia. Yritä huomenna uudelleen.</RimBugReports_Limit>
+  <RimBugReports_NotCreated>Ilmoitustiedostoa ei voitu luoda. Tarkista, että levyllä on vapaata tilaa.</RimBugReports_NotCreated>
+  <RimBugReports_Again>Yritä uudelleen</RimBugReports_Again>
+  <RimBugReports_GitHubSteps>GitHub-sivu ja kansio on avattu.\n\n1. Vedä tiedosto {0} kansiosta sivulle.\n2. Paina sivulla ”Create”.\n\nTähän tarvitaan GitHub-tili, ja kaikki voivat nähdä ilmoituksen.</RimBugReports_GitHubSteps>
+  <RimBugReports_FileSaved>Ilmoitustiedosto on täällä:\n{0}</RimBugReports_FileSaved>
+  <RimBugReports_SentHint>Jos kehittäjä vastaa, näet vastauksen pelin päävalikossa.</RimBugReports_SentHint>
+  <RimBugReports_Checking>Tarkistetaan yhteyttä...</RimBugReports_Checking>
+  <RimBugReports_Unavailable>Suora lähetys ei toimi juuri nyt</RimBugReports_Unavailable>
+  <RimBugReports_Discussions>Ilmoita Steamissa</RimBugReports_Discussions>
+  <RimBugReports_DiscussionSteps>Modin Steam-sivu on avattu, ja ilmoituksen teksti on kopioitu.\n\n1. Aloita uusi keskustelu.\n2. Napsauta tekstikenttää ja paina Ctrl+V.\n\nKaikki voivat nähdä ilmoituksen. Steam ei ota vastaan tiedostoja.</RimBugReports_DiscussionSteps>
+  <RimBugReports_Reply>Ilmoituksesi {0}</RimBugReports_Reply>
+  <RimBugReports_State_accepted>Ongelma on vahvistettu.</RimBugReports_State_accepted>
+  <RimBugReports_State_question>Kehittäjä tarvitsee vastauksesi.</RimBugReports_State_question>
+  <RimBugReports_State_fixed>Ongelma on korjattu.</RimBugReports_State_fixed>
+  <RimBugReports_State_fixedIn>Ongelma on korjattu modin versiossa {0}.</RimBugReports_State_fixedIn>
+  <RimBugReports_State_declined>Kehittäjä päätti, ettei tähän tehdä muutosta.</RimBugReports_State_declined>
+  <RimBugReports_State_duplicate>Tästä ongelmasta on jo ilmoitettu.</RimBugReports_State_duplicate>
+  <RimBugReports_Answer>Vastauksesi (vapaaehtoinen)</RimBugReports_Answer>
+  <RimBugReports_SendAnswer>Lähetä vastaus</RimBugReports_SendAnswer>
+  <RimBugReports_AnswerSent>Kiitos! Vastauksesi on lähetetty.</RimBugReports_AnswerSent>
+  <RimBugReports_AnswerFailed>Vastausta ei voitu lähettää. Yritä myöhemmin uudelleen.</RimBugReports_AnswerFailed>
+  <RimBugReports_SentTo>Ilmoitus lähetetään palvelimelle {1}, jonka on valinnut modin {0} kehittäjä.</RimBugReports_SentTo>
+  <RimBugReports_Choose>Missä modissa ongelma on?</RimBugReports_Choose>
+  <RimBugReports_Errors>Virheitä lokissa: {0}</RimBugReports_Errors>
+  <RimBugReports_NoMods>Mikään modeistasi ei ota ilmoituksia vastaan tällä tavalla.</RimBugReports_NoMods>
+  <RimBugReports_Drive>Lähetä tiedostot Google Driveeni. Kaikki, joilla on linkki, voivat avata ne</RimBugReports_Drive>
+  <RimBugReports_DriveWait>Selain avautui. Salli siellä pääsy Google Driveen. Rim Bug Reports näkee vain itse luomansa tiedostot.</RimBugReports_DriveWait>
+  <RimBugReports_DriveDone>Valmis. Voit sulkea tämän sivun ja palata peliin.</RimBugReports_DriveDone>
+  <RimBugReports_DriveFailed>Tiedostoja ei voitu lähettää Google Driveen. Yritä uudelleen tai lähetä ilmoitus ilman Google Drivea.</RimBugReports_DriveFailed>
+  <RimBugReports_GitHubLinked>GitHub-sivu avautui, ja ilmoituksessasi on jo linkki tiedostoihin.\n\nPaina sivulla ”Create”.\n\nTarvitset GitHub-tilin, ja kaikki voivat nähdä ilmoituksen.</RimBugReports_GitHubLinked>
+  <RimBugReports_DiscussionLinked>Modin Steam-sivu avautui, ja ilmoituksesi teksti kopioitiin. Siinä on linkki tiedostoihin.\n\n1. Aloita uusi keskustelu.\n2. Napsauta tekstikenttää ja paina Ctrl+V.\n\nKaikki voivat nähdä ilmoituksen.</RimBugReports_DiscussionLinked>
+</LanguageData>

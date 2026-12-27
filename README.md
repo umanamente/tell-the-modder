@@ -1,16 +1,17 @@
-# Mod Reports
+# Rim Bug Reports
 
-A RimWorld 1.7 mod that lets players report a problem to the author of any connected mod without leaving the game.
+A RimWorld 1.7 mod that lets players report a problem with any mod from inside the game.
 
-- **Players** click the bug next to the information button, or "Report a problem" in the menu. The answer of the author appears in the main menu.
-- **Authors** add one small file to their mod. See [Connect your mod](Docs/Connect.md). Reports go to GitHub or Steam, or to [your own server](Docs/Server.md). There is no shared server.
+- **Players** click the bug next to the information button, or "Report a problem" in the menu. If the author runs a report server, the answer appears in the main menu.
+- **Any mod** works at once: the report opens on its GitHub or Steam page with the text ready. The log and other files can go to the player's Google Drive.
+- **Authors** can add one small file to their mod. See [Connect your mod](Docs/Connect.md). Reports go to GitHub or Steam, or to [your own server](Docs/Server.md). There is no shared server.
 
 ## Build
 
 You need .NET SDK 10.
 
 ```powershell
-dotnet build Source -c Release   # writes the mod to artifacts/ModReports
+dotnet build Source -c Release   # writes the mod to artifacts/RimBugReports
 dotnet test Tests
 cd Server; node --test            # the report server
 ```
@@ -20,6 +21,7 @@ cd Server; node --test            # the report server
 | `Source/` | The code |
 | `Mod/` | Everything else that goes into the game: About, translations, texture |
 | `Tests/` | Unit tests. `Tests/Game` holds the check inside the game |
+| `Mod/Database/` | GitHub repositories of other mods. `Found.xml` is written by `node Tools/find-mods.mjs` |
 | `Server/` | Report server that an author runs on Cloudflare |
 | `Docs/` | Guides for authors of other mods |
 

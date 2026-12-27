@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RimBugReports_Title>回報問題</RimBugReports_Title>
+  <RimBugReports_What>發生了什麼問題？</RimBugReports_What>
+  <RimBugReports_Contact>電子郵件或 Discord（選填）</RimBugReports_Contact>
+  <RimBugReports_Steam>附上我的 Steam 個人檔案（{0}）</RimBugReports_Steam>
+  <RimBugReports_Picture>附上螢幕截圖</RimBugReports_Picture>
+  <RimBugReports_Save>附上最近的存檔（{0}）</RimBugReports_Save>
+  <RimBugReports_Content>回報包含遊戲記錄檔、模組清單、本模組的設定以及所選物件的資料。記錄檔中的帳戶名稱和電腦名稱會被移除。在您按下按鈕之前，不會傳送任何內容。</RimBugReports_Content>
+  <RimBugReports_Send>傳送回報</RimBugReports_Send>
+  <RimBugReports_Working>請稍候……</RimBugReports_Working>
+  <RimBugReports_GitHub>在 GitHub 上回報</RimBugReports_GitHub>
+  <RimBugReports_Files>顯示回報檔案</RimBugReports_Files>
+  <RimBugReports_Sent>謝謝！回報 {0} 已傳送。</RimBugReports_Sent>
+  <RimBugReports_NoFiles>描述已送達，但附加檔案未能送達。</RimBugReports_NoFiles>
+  <RimBugReports_SaveTooLarge>存檔過大，無法傳送。</RimBugReports_SaveTooLarge>
+  <RimBugReports_Failed>回報未能傳送。請檢查網路連線後重試。</RimBugReports_Failed>
+  <RimBugReports_Limit>伺服器今天不再接收回報。請明天再試。</RimBugReports_Limit>
+  <RimBugReports_NotCreated>無法建立回報檔案。請檢查磁碟是否有可用空間。</RimBugReports_NotCreated>
+  <RimBugReports_Again>再試一次</RimBugReports_Again>
+  <RimBugReports_GitHubSteps>已開啟 GitHub 頁面和一個資料夾。\n\n1. 將資料夾中的 {0} 拖到頁面上。\n2. 在頁面上按「Create」。\n\n此方式需要 GitHub 帳戶，且所有人都能看到回報。</RimBugReports_GitHubSteps>
+  <RimBugReports_FileSaved>回報檔案位於：\n{0}</RimBugReports_FileSaved>
+  <RimBugReports_SentHint>如果開發者回覆，您會在遊戲主選單中看到。</RimBugReports_SentHint>
+  <RimBugReports_Checking>正在檢查連線……</RimBugReports_Checking>
+  <RimBugReports_Unavailable>目前無法直接傳送</RimBugReports_Unavailable>
+  <RimBugReports_Discussions>在 Steam 上回報</RimBugReports_Discussions>
+  <RimBugReports_DiscussionSteps>已開啟模組的 Steam 頁面，回報文字已複製。\n\n1. 按「發起新討論」。\n2. 點選文字欄位並按 Ctrl+V。\n\n所有人都能看到回報。Steam 不接收檔案。</RimBugReports_DiscussionSteps>
+  <RimBugReports_Reply>您的回報 {0}</RimBugReports_Reply>
+  <RimBugReports_State_accepted>問題已確認。</RimBugReports_State_accepted>
+  <RimBugReports_State_question>開發者需要您的回覆。</RimBugReports_State_question>
+  <RimBugReports_State_fixed>問題已修正。</RimBugReports_State_fixed>
+  <RimBugReports_State_fixedIn>問題已在模組 {0} 版中修正。</RimBugReports_State_fixedIn>
+  <RimBugReports_State_declined>開發者決定不對此作出變更。</RimBugReports_State_declined>
+  <RimBugReports_State_duplicate>此問題先前已有人回報。</RimBugReports_State_duplicate>
+  <RimBugReports_Answer>您的回覆（選填）</RimBugReports_Answer>
+  <RimBugReports_SendAnswer>傳送回覆</RimBugReports_SendAnswer>
+  <RimBugReports_AnswerSent>謝謝！您的回覆已傳送。</RimBugReports_AnswerSent>
+  <RimBugReports_AnswerFailed>回覆未能傳送。請稍後再試。</RimBugReports_AnswerFailed>
+  <RimBugReports_SentTo>回報將傳送到伺服器 {1}，該伺服器由 {0} 的開發者選擇。</RimBugReports_SentTo>
+  <RimBugReports_Choose>哪個模組有問題？</RimBugReports_Choose>
+  <RimBugReports_Errors>記錄檔中的錯誤：{0}</RimBugReports_Errors>
+  <RimBugReports_NoMods>您的模組都不支援以這種方式接收回報。</RimBugReports_NoMods>
+  <RimBugReports_Drive>將檔案上傳到我的 Google Drive。任何有連結的人都能開啟</RimBugReports_Drive>
+  <RimBugReports_DriveWait>瀏覽器已開啟。請在其中允許存取 Google Drive。Rim Bug Reports 只能看到它自己建立的檔案。</RimBugReports_DriveWait>
+  <RimBugReports_DriveDone>完成。您可以關閉此頁面並返回遊戲。</RimBugReports_DriveDone>
+  <RimBugReports_DriveFailed>檔案未能上傳到 Google Drive。請重試，或不使用 Google Drive 傳送回報。</RimBugReports_DriveFailed>
+  <RimBugReports_GitHubLinked>GitHub 頁面已開啟，回報中已有檔案連結。\n\n請在頁面上點擊「Create」。\n\n這需要 GitHub 帳號，而且所有人都能看到回報。</RimBugReports_GitHubLinked>
+  <RimBugReports_DiscussionLinked>模組的 Steam 頁面已開啟，回報內容已複製，其中有檔案連結。\n\n1. 發起新討論。\n2. 點擊文字欄位並按 Ctrl+V。\n\n所有人都能看到回報。</RimBugReports_DiscussionLinked>
+</LanguageData>

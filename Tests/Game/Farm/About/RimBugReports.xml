@@ -1,0 +1,6 @@
+<RimBugReports>
+  <server>http://127.0.0.1:8799</server>
+  <github>https://github.com/owner/farm</github>
+  <facts>RimBugReports.Probe.Farm:Facts</facts>
+  <warns>RimBugReports.Probe.Farm:HasProblem</warns>
+</RimBugReports>

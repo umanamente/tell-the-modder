@@ -3,15 +3,20 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using Steamworks;
 using Verse;
 
-namespace ModReports;
+namespace RimBugReports;
 
-/// <summary>A mod that takes reports. Everything the author did not write in the file comes from the mod itself.</summary>
+/// <summary>
+/// A mod that a player can report a problem of. Everything the author did not write in the file comes from the mod itself.
+/// For a mod without the file the links come from <see cref="ModDatabase"/> and from the game.
+/// </summary>
 internal sealed class ReportMod
 {
     private readonly Func<string> facts;
     private Func<Thing, bool> warns;
+    private string[] namespaces;
 
     internal ModContentPack Content { get; }
     internal ReportConfig Config { get; }
@@ -19,7 +24,9 @@ internal sealed class ReportMod
     internal string Name => Content.Name;
     internal string Version { get; }
     /// <summary>Names of the namespaces. An error with one of them belongs to this mod.</summary>
-    internal string[] Namespaces { get; }
+    // Reading the types of hundreds of mods takes time, and most of them never get a report.
+    internal string[] Namespaces => namespaces ??= Config.Namespaces.Length > 0 ? Config.Namespaces
+        : ReportText.Roots(Assemblies.SelectMany(Types).Select(type => type.Namespace));
     internal string Discussions { get; }
     internal List<Assembly> Assemblies => Content.assemblies.loadedAssemblies;
     /// <summary>Folder for the files of a report, inside the save data of the game.</summary>
@@ -32,13 +39,15 @@ internal sealed class ReportMod
         Config = config;
         var meta = content.ModMetaData;
         Version = !meta.ModVersion.NullOrEmpty() ? meta.ModVersion : Assemblies.FirstOrDefault()?.GetName().Version?.ToString() ?? "";
-        Namespaces = config.Namespaces.Length > 0 ? config.Namespaces : ReportText.Roots(Assemblies.SelectMany(Types).Select(type => type.Namespace));
-        Discussions = config.Discussions ?? (meta.OnSteamWorkshop ? "https://steamcommunity.com/sharedfiles/filedetails/discussions/" + meta.GetPublishedFileId() : null);
+        Discussions = config.Discussions ?? (SteamNumber(meta) is { Length: > 0 } number ? "https://steamcommunity.com/sharedfiles/filedetails/discussions/" + number : null);
         facts = Bind<Func<string>>(config.Facts, mistakes);
         warns = Bind<Func<Thing, bool>>(config.Warns, mistakes);
         if (config.Server == null && config.Issues == null && Discussions == null)
             mistakes.Add("Reports have nowhere to go. Add <server>, <github> or <discussions>");
     }
+
+    /// <summary>Number of the Workshop page, or an empty text. A local copy of a mod keeps it.</summary>
+    internal static string SteamNumber(ModMetaData meta) => meta.GetPublishedFileId() is var id && id != PublishedFileId_t.Invalid && id.m_PublishedFileId > 0 ? id.ToString() : "";
 
     // A missing optional dependency makes some types of a mod unreadable.
     private static IEnumerable<Type> Types(Assembly assembly)

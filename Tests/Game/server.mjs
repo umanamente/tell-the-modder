@@ -15,7 +15,18 @@ globalThis.fetch = async (url, options) => {
   return Response.json({ number: 7 });
 };
 const relay = createRelay({ reports: new MemoryReports(), files, settings: { repository: 'o/r', githubToken: 't', perSenderDaily: 50, totalDaily: 200, archiveBytes: 10485760, archiveDays: 90 } });
+// A pretended Google Drive.
+const google = {
+  'POST /google/token': { access_token: 'key', expires_in: 3600 }, 'GET /google/drive/v3/files': { files: [] }, 'POST /google/drive/v3/files': { id: 'folder' },
+  'POST /google/upload/drive/v3/files': {}, 'PUT /google/place': { id: 'file' }, 'POST /google/drive/v3/files/file/permissions': {}
+};
 createServer(async (req, res) => {
+  const known = google[req.method + ' ' + req.url.split('?')[0]];
+  if (known) {
+    let size = 0; for await (const c of req) size += c.length;
+    appendFileSync(log, `## ${req.method} ${req.url} ${size} bytes\n`);
+    res.writeHead(200, { location: 'http://127.0.0.1:8799/google/place' }); return res.end(JSON.stringify(known));
+  }
   if (req.url === '/hourly') { await relay.hourly(); return res.end(); }
   const chunks = []; for await (const c of req) chunks.push(c);
   const body = Buffer.concat(chunks);
