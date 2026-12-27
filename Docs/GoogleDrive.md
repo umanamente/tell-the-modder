@@ -12,7 +12,8 @@ A player can put the files of a report into their own Google Drive. Google allow
 4. Under "Data access" add the scope `.../auth/drive.file`. It covers only files that the app makes itself. Add no other scope.
 5. Under "Clients" create a client of the type "Desktop app". Keep its client ID and client secret.
 6. Test the upload while the app is in the state "Testing". Only accounts from the list of test users can sign in then.
-7. Under "Audience" press "Publish app".
+7. Under "Branding" add the home page and the privacy policy. Google allows the next step only then.
+8. Under "Audience" press "Publish app".
 
 ## Build with it
 
