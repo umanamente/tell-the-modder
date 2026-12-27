@@ -51,11 +51,12 @@
     "journey.any": "Mana-mana mod: halaman yang betul dibuka",
     "journey.page": "GitHub atau Steam, teks sudah sedia. Anda hanya perlu hantar.",
     "journey.storage": "Fail masuk ke Google Drive atau Dropbox anda, dan pautannya sudah ada dalam laporan.",
+    "journey.own": "Sesetengah pembuat mod ada saluran sendiri",
     "journey.button": "Satu butang, tanpa akaun",
-    "journey.channels": "Laporan sampai di tempat pilihan pembuat",
+    "journey.channels": "Pembuat memilih satu atau beberapa tempat untuk laporan",
     "journey.mail": "E-mel",
     "journey.mend": "Pembuat nampak apa yang rosak dan boleh membaikinya",
-    "journey.answer": "Dengan pelayan laporan, jawapan muncul dalam permainan anda",
+    "journey.answer": "Jawapan boleh terus masuk ke permainan anda",
     "journey.or": "atau"
   },
   "from": {
@@ -110,11 +111,12 @@
     "journey.any": "7ce21cf4",
     "journey.page": "40fef6e7",
     "journey.storage": "d39b3970",
+    "journey.own": "9451c7c5",
     "journey.button": "057d64fe",
-    "journey.channels": "c239754a",
+    "journey.channels": "6d86eaba",
     "journey.mail": "2550d962",
     "journey.mend": "ec20fe39",
-    "journey.answer": "37572f2c",
+    "journey.answer": "0103d78a",
     "journey.or": "7175517a"
   }
 }

@@ -51,11 +51,12 @@
     "journey.any": "Ogni mod: si apre la pagina giusta",
     "journey.page": "GitHub o Steam, con il testo già pronto. Devi solo inviarlo.",
     "journey.storage": "I file vanno sul tuo Google Drive o Dropbox e il link è già nella segnalazione.",
+    "journey.own": "Alcuni autori creano i propri canali",
     "journey.button": "Un pulsante, nessun account",
-    "journey.channels": "Porta le segnalazioni dove l’autore preferisce",
+    "journey.channels": "L’autore sceglie uno o più posti per le segnalazioni",
     "journey.mail": "E-mail",
     "journey.mend": "L’autore vede che cosa non va e può risolverlo",
-    "journey.answer": "Se l’autore ha un server, la risposta arriva nel gioco",
+    "journey.answer": "La risposta può arrivare nel tuo gioco",
     "journey.or": "o"
   },
   "from": {
@@ -110,11 +111,12 @@
     "journey.any": "7ce21cf4",
     "journey.page": "40fef6e7",
     "journey.storage": "d39b3970",
+    "journey.own": "9451c7c5",
     "journey.button": "057d64fe",
-    "journey.channels": "c239754a",
+    "journey.channels": "6d86eaba",
     "journey.mail": "2550d962",
     "journey.mend": "ec20fe39",
-    "journey.answer": "37572f2c",
+    "journey.answer": "0103d78a",
     "journey.or": "7175517a"
   }
 }

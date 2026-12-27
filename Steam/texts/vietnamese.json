@@ -51,11 +51,12 @@
     "journey.any": "Mod nào cũng được: mở đúng trang",
     "journey.page": "GitHub hoặc Steam, nội dung có sẵn. Bạn chỉ cần gửi.",
     "journey.storage": "Tệp được tải lên Google Drive hoặc Dropbox của bạn, liên kết có sẵn trong báo cáo.",
+    "journey.own": "Một số tác giả lập kênh riêng",
     "journey.button": "Một nút, không cần tài khoản",
-    "journey.channels": "Báo cáo đến nơi tác giả muốn đọc",
+    "journey.channels": "Tác giả chọn một hoặc nhiều nơi nhận báo cáo",
     "journey.mail": "E-mail",
     "journey.mend": "Tác giả thấy lỗi và có thể sửa",
-    "journey.answer": "Nếu có máy chủ, câu trả lời hiện ngay trong trò chơi",
+    "journey.answer": "Câu trả lời có thể hiện ngay trong trò chơi",
     "journey.or": "hoặc"
   },
   "from": {
@@ -110,11 +111,12 @@
     "journey.any": "7ce21cf4",
     "journey.page": "40fef6e7",
     "journey.storage": "d39b3970",
+    "journey.own": "9451c7c5",
     "journey.button": "057d64fe",
-    "journey.channels": "c239754a",
+    "journey.channels": "6d86eaba",
     "journey.mail": "2550d962",
     "journey.mend": "ec20fe39",
-    "journey.answer": "37572f2c",
+    "journey.answer": "0103d78a",
     "journey.or": "7175517a"
   }
 }

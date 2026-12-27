@@ -51,11 +51,12 @@
     "journey.any": "Qualquer mod: abre a página certa",
     "journey.page": "GitHub ou Steam, com o texto pronto. É só enviar.",
     "journey.storage": "Os arquivos vão para o seu Google Drive ou Dropbox, e o link já entra no relato.",
+    "journey.own": "Alguns autores criam seus próprios canais",
     "journey.button": "Um só botão, sem conta",
-    "journey.channels": "Os relatos chegam onde o autor prefere ler",
+    "journey.channels": "O autor escolhe um ou mais lugares para os relatos",
     "journey.mail": "E-mail",
     "journey.mend": "O autor vê o que deu errado e pode corrigir",
-    "journey.answer": "Com um servidor de relatos, a resposta chega no jogo",
+    "journey.answer": "A resposta pode chegar direto no jogo",
     "journey.or": "ou"
   },
   "from": {
@@ -110,11 +111,12 @@
     "journey.any": "7ce21cf4",
     "journey.page": "40fef6e7",
     "journey.storage": "d39b3970",
+    "journey.own": "9451c7c5",
     "journey.button": "057d64fe",
-    "journey.channels": "c239754a",
+    "journey.channels": "6d86eaba",
     "journey.mail": "2550d962",
     "journey.mend": "ec20fe39",
-    "journey.answer": "37572f2c",
+    "journey.answer": "0103d78a",
     "journey.or": "7175517a"
   }
 }

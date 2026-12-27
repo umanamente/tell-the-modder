@@ -51,11 +51,12 @@
     "journey.any": "Her mod: doğru sayfa açılır",
     "journey.page": "GitHub veya Steam, metnin hazır. Sen yalnızca gönderirsin.",
     "journey.storage": "Dosyalar kendi Google Drive veya Dropbox hesabına gider, bağlantı raporda hazırdır.",
+    "journey.own": "Bazı yapımcılar kendi kanallarını kurar",
     "journey.button": "Tek düğme, hesap gerekmez",
-    "journey.channels": "Raporlar yapımcının istediği yere gelir",
+    "journey.channels": "Raporların geleceği bir veya birkaç yeri yapımcı seçer",
     "journey.mail": "E-posta",
     "journey.mend": "Yapımcı neyin bozulduğunu görür ve düzeltebilir",
-    "journey.answer": "Rapor sunucusu varsa yanıt oyununa gelir",
+    "journey.answer": "Yanıt doğrudan oyununa gelebilir",
     "journey.or": "veya"
   },
   "from": {
@@ -110,11 +111,12 @@
     "journey.any": "7ce21cf4",
     "journey.page": "40fef6e7",
     "journey.storage": "d39b3970",
+    "journey.own": "9451c7c5",
     "journey.button": "057d64fe",
-    "journey.channels": "c239754a",
+    "journey.channels": "6d86eaba",
     "journey.mail": "2550d962",
     "journey.mend": "ec20fe39",
-    "journey.answer": "37572f2c",
+    "journey.answer": "0103d78a",
     "journey.or": "7175517a"
   }
 }

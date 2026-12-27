@@ -51,11 +51,12 @@
     "journey.any": "Jede Mod: Die richtige Seite geht auf",
     "journey.page": "GitHub oder Steam, dein Text ist fertig. Du sendest ihn nur noch ab.",
     "journey.storage": "Die Dateien landen in deinem Google Drive oder deiner Dropbox, der Link steht schon im Bericht.",
+    "journey.own": "Manche Mod-Autoren richten eigene Kanäle ein",
     "journey.button": "Ein Klick, kein Konto",
-    "journey.channels": "Er bringt Berichte dorthin, wo der Autor sie gern liest",
+    "journey.channels": "Der Autor wählt einen oder mehrere Orte für die Berichte",
     "journey.mail": "E-Mail",
     "journey.mend": "Der Autor sieht den Fehler und kann ihn beheben",
-    "journey.answer": "Mit Berichtsserver kommt die Antwort direkt ins Spiel",
+    "journey.answer": "Die Antwort kann direkt ins Spiel kommen",
     "journey.or": "oder"
   },
   "from": {
@@ -110,11 +111,12 @@
     "journey.any": "7ce21cf4",
     "journey.page": "40fef6e7",
     "journey.storage": "d39b3970",
+    "journey.own": "9451c7c5",
     "journey.button": "057d64fe",
-    "journey.channels": "c239754a",
+    "journey.channels": "6d86eaba",
     "journey.mail": "2550d962",
     "journey.mend": "ec20fe39",
-    "journey.answer": "37572f2c",
+    "journey.answer": "0103d78a",
     "journey.or": "7175517a"
   }
 }

@@ -51,11 +51,12 @@
     "journey.any": "どの MOD でも、正しいページが開く",
     "journey.page": "GitHub か Steam に、用意された文章を送るだけです。",
     "journey.storage": "ファイルはあなたの Google Drive か Dropbox に入り、リンクは報告に記入済みです。",
+    "journey.own": "独自の窓口を用意している作者もいます",
     "journey.button": "ボタンひとつ、アカウント不要",
-    "journey.channels": "報告は作者の読みやすい場所に届きます",
+    "journey.channels": "報告の届く場所は、作者が1つでも複数でも選べます",
     "journey.mail": "メール",
     "journey.mend": "作者が原因を知り、修正できる",
-    "journey.answer": "報告サーバーがあれば、返事がゲーム内に届きます",
+    "journey.answer": "返事がゲーム内に直接届くこともあります",
     "journey.or": "または"
   },
   "from": {
@@ -110,11 +111,12 @@
     "journey.any": "7ce21cf4",
     "journey.page": "40fef6e7",
     "journey.storage": "d39b3970",
+    "journey.own": "9451c7c5",
     "journey.button": "057d64fe",
-    "journey.channels": "c239754a",
+    "journey.channels": "6d86eaba",
     "journey.mail": "2550d962",
     "journey.mend": "ec20fe39",
-    "journey.answer": "37572f2c",
+    "journey.answer": "0103d78a",
     "journey.or": "7175517a"
   }
 }

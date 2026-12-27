@@ -51,11 +51,12 @@
     "journey.any": "За всеки мод: отваря се точната страница",
     "journey.page": "GitHub или Steam, с готов текст. Ти само го изпращаш.",
     "journey.storage": "Файловете отиват в твоя Google Drive или Dropbox, а връзката вече е в доклада.",
+    "journey.own": "Някои автори си правят свои канали",
     "journey.button": "Един бутон, без акаунт",
-    "journey.channels": "Праща докладите там, където авторът ги чете",
+    "journey.channels": "Авторът избира едно или няколко места за докладите",
     "journey.mail": "Имейл",
     "journey.mend": "Авторът вижда какво се е счупило и може да го поправи",
-    "journey.answer": "При сървър за доклади отговорът идва в играта ти",
+    "journey.answer": "Отговорът може да дойде право в играта ти",
     "journey.or": "или"
   },
   "from": {
@@ -110,11 +111,12 @@
     "journey.any": "7ce21cf4",
     "journey.page": "40fef6e7",
     "journey.storage": "d39b3970",
+    "journey.own": "9451c7c5",
     "journey.button": "057d64fe",
-    "journey.channels": "c239754a",
+    "journey.channels": "6d86eaba",
     "journey.mail": "2550d962",
     "journey.mend": "ec20fe39",
-    "journey.answer": "37572f2c",
+    "journey.answer": "0103d78a",
     "journey.or": "7175517a"
   }
 }

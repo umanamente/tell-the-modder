@@ -51,11 +51,12 @@
     "journey.any": "Mod apa pun: halaman yang tepat terbuka",
     "journey.page": "GitHub atau Steam, teksmu sudah siap. Kamu tinggal mengirim.",
     "journey.storage": "Berkas masuk ke Google Drive atau Dropbox milikmu, dan tautannya sudah ada di laporan.",
+    "journey.own": "Sebagian pembuat mod punya saluran sendiri",
     "journey.button": "Satu tombol, tanpa akun",
-    "journey.channels": "Laporan masuk ke tempat pilihan pembuat mod",
+    "journey.channels": "Pembuat mod memilih satu atau beberapa tempat untuk laporan",
     "journey.mail": "Email",
     "journey.mend": "Pembuat mod melihat apa yang rusak dan bisa memperbaikinya",
-    "journey.answer": "Dengan server laporan, jawabannya muncul di game-mu",
+    "journey.answer": "Jawabannya bisa langsung muncul di game-mu",
     "journey.or": "atau"
   },
   "from": {
@@ -110,11 +111,12 @@
     "journey.any": "7ce21cf4",
     "journey.page": "40fef6e7",
     "journey.storage": "d39b3970",
+    "journey.own": "9451c7c5",
     "journey.button": "057d64fe",
-    "journey.channels": "c239754a",
+    "journey.channels": "6d86eaba",
     "journey.mail": "2550d962",
     "journey.mend": "ec20fe39",
-    "journey.answer": "37572f2c",
+    "journey.answer": "0103d78a",
     "journey.or": "7175517a"
   }
 }

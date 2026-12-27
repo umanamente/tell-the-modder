@@ -51,11 +51,12 @@
     "journey.any": "Alle mods: den rette side åbnes",
     "journey.page": "GitHub eller Steam, med teksten klar. Du skal bare sende den.",
     "journey.storage": "Filerne havner i dit eget Google Drive eller din Dropbox, og linket er allerede i rapporten.",
+    "journey.own": "Nogle udviklere har deres egne kanaler",
     "journey.button": "Én knap, ingen konto",
-    "journey.channels": "Den sender rapporter derhen, hvor udvikleren vil læse dem",
+    "journey.channels": "Udvikleren vælger et eller flere steder til rapporterne",
     "journey.mail": "E-mail",
     "journey.mend": "Udvikleren ser fejlen og kan rette den",
-    "journey.answer": "Med en rapportserver kommer svaret ind i dit spil",
+    "journey.answer": "Svaret kan komme direkte ind i dit spil",
     "journey.or": "eller"
   },
   "from": {
@@ -110,11 +111,12 @@
     "journey.any": "7ce21cf4",
     "journey.page": "40fef6e7",
     "journey.storage": "d39b3970",
+    "journey.own": "9451c7c5",
     "journey.button": "057d64fe",
-    "journey.channels": "c239754a",
+    "journey.channels": "6d86eaba",
     "journey.mail": "2550d962",
     "journey.mend": "ec20fe39",
-    "journey.answer": "37572f2c",
+    "journey.answer": "0103d78a",
     "journey.or": "7175517a"
   }
 }

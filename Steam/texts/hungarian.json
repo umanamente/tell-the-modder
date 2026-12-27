@@ -51,11 +51,12 @@
     "journey.any": "Bármelyik mod: a jó oldal nyílik meg",
     "journey.page": "GitHub vagy Steam, kész szöveggel. Neked csak el kell küldened.",
     "journey.storage": "A fájlok a saját Google Drive- vagy Dropbox-tárhelyedre kerülnek, a link már a jelentésben van.",
+    "journey.own": "Van, aki saját csatornákat állít be",
     "journey.button": "Egy gomb, fiók nélkül",
-    "journey.channels": "Oda viszi a jelentést, ahol a készítő olvasná",
+    "journey.channels": "A készítő dönti el, hová menjenek a jelentések: egy vagy több helyre",
     "journey.mail": "E-mail",
     "journey.mend": "A készítő látja a hibát, és kijavíthatja",
-    "journey.answer": "Jelentésszerverrel a válasz a játékba érkezik",
+    "journey.answer": "A válasz akár a játékba is megérkezhet",
     "journey.or": "vagy"
   },
   "from": {
@@ -110,11 +111,12 @@
     "journey.any": "7ce21cf4",
     "journey.page": "40fef6e7",
     "journey.storage": "d39b3970",
+    "journey.own": "9451c7c5",
     "journey.button": "057d64fe",
-    "journey.channels": "c239754a",
+    "journey.channels": "6d86eaba",
     "journey.mail": "2550d962",
     "journey.mend": "ec20fe39",
-    "journey.answer": "37572f2c",
+    "journey.answer": "0103d78a",
     "journey.or": "7175517a"
   }
 }

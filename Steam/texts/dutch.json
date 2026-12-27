@@ -51,11 +51,12 @@
     "journey.any": "Elke mod: de juiste pagina opent",
     "journey.page": "GitHub of Steam, met je tekst klaar. Jij hoeft alleen te versturen.",
     "journey.storage": "De bestanden gaan naar je eigen Google Drive of Dropbox, en de link staat al in de melding.",
+    "journey.own": "Sommige makers hebben eigen kanalen",
     "journey.button": "Eén knop, geen account",
-    "journey.channels": "Meldingen komen waar de maker ze graag leest",
+    "journey.channels": "De maker kiest waar meldingen aankomen: op één of meer plekken",
     "journey.mail": "E-mail",
     "journey.mend": "De maker ziet wat er misging en kan het oplossen",
-    "journey.answer": "Met een meldingenserver komt het antwoord in je spel",
+    "journey.answer": "Het antwoord kan direct in je spel komen",
     "journey.or": "of"
   },
   "from": {
@@ -110,11 +111,12 @@
     "journey.any": "7ce21cf4",
     "journey.page": "40fef6e7",
     "journey.storage": "d39b3970",
+    "journey.own": "9451c7c5",
     "journey.button": "057d64fe",
-    "journey.channels": "c239754a",
+    "journey.channels": "6d86eaba",
     "journey.mail": "2550d962",
     "journey.mend": "ec20fe39",
-    "journey.answer": "37572f2c",
+    "journey.answer": "0103d78a",
     "journey.or": "7175517a"
   }
 }

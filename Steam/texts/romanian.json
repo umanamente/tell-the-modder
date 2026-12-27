@@ -51,11 +51,12 @@
     "journey.any": "Orice mod: se deschide pagina potrivită",
     "journey.page": "GitHub sau Steam, cu textul gata pregătit. Tu doar îl trimiți.",
     "journey.storage": "Fișierele ajung în contul tău Google Drive sau Dropbox, iar linkul e deja în raport.",
+    "journey.own": "Unii autori își fac propriile canale",
     "journey.button": "Un buton, fără cont",
-    "journey.channels": "Aduce rapoartele acolo unde autorul le citește cu plăcere",
+    "journey.channels": "Autorul alege unul sau mai multe locuri pentru rapoarte",
     "journey.mail": "E-mail",
     "journey.mend": "Autorul vede ce s-a stricat și poate repara",
-    "journey.answer": "Cu un server de rapoarte, răspunsul îți vine în joc",
+    "journey.answer": "Răspunsul poate veni direct în joc",
     "journey.or": "sau"
   },
   "from": {
@@ -110,11 +111,12 @@
     "journey.any": "7ce21cf4",
     "journey.page": "40fef6e7",
     "journey.storage": "d39b3970",
+    "journey.own": "9451c7c5",
     "journey.button": "057d64fe",
-    "journey.channels": "c239754a",
+    "journey.channels": "6d86eaba",
     "journey.mail": "2550d962",
     "journey.mend": "ec20fe39",
-    "journey.answer": "37572f2c",
+    "journey.answer": "0103d78a",
     "journey.or": "7175517a"
   }
 }

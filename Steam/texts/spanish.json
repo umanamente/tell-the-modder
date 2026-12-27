@@ -51,11 +51,12 @@
     "journey.any": "Cualquier mod: se abre su página",
     "journey.page": "GitHub o Steam, con el texto listo. Tú solo lo envías.",
     "journey.storage": "Los archivos van a tu Google Drive o Dropbox, y el enlace ya está en el informe.",
+    "journey.own": "Algunos autores crean sus propios canales",
     "journey.button": "Un botón, sin cuenta",
-    "journey.channels": "Lleva los informes adonde el autor prefiera",
+    "journey.channels": "El autor elige uno o varios sitios para los informes",
     "journey.mail": "Correo",
     "journey.mend": "El autor ve qué falla y puede corregirlo",
-    "journey.answer": "Con servidor de informes, la respuesta llega a tu juego",
+    "journey.answer": "La respuesta puede llegar a tu juego",
     "journey.or": "o"
   },
   "from": {
@@ -110,11 +111,12 @@
     "journey.any": "7ce21cf4",
     "journey.page": "40fef6e7",
     "journey.storage": "d39b3970",
+    "journey.own": "9451c7c5",
     "journey.button": "057d64fe",
-    "journey.channels": "c239754a",
+    "journey.channels": "6d86eaba",
     "journey.mail": "2550d962",
     "journey.mend": "ec20fe39",
-    "journey.answer": "37572f2c",
+    "journey.answer": "0103d78a",
     "journey.or": "7175517a"
   }
 }
