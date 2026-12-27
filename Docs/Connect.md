@@ -4,7 +4,7 @@ Players who have Tell the Modder can then report a problem with your mod from in
 
 ## Without the file
 
-Players can report a problem with your mod even if you do nothing. The text then goes to your GitHub issues or your Steam discussions, and the player sends it with their own account. The Steam page comes from the game. The repository comes from [our list](../Mod/Database/Found.xml), which is made from the files `About/PublishedFileId.txt` on GitHub, or from `<url>` in your `About.xml`.
+Players can report a problem with your mod even if you do nothing. The text then goes to your GitHub issues or your Steam discussions, and the player sends it with their own account. The Steam page comes from the game. The repository comes from [our list](../Mod/Database/Found.xml), which is made from the links on Workshop pages and the files `About/PublishedFileId.txt` on GitHub, or from `<url>` in your `About.xml`.
 
 If the repository is wrong or missing, add a line to [Corrections.xml](../Mod/Database/Corrections.xml) or connect your mod. If you want no reports from this mod, add the file below with `<off />` as its only line.
 

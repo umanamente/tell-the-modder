@@ -57,5 +57,7 @@ public sealed class ModDatabaseTests
         var numbers = lines.Select(line => line.Attribute("steam")?.Value).Where(number => number != null).ToList();
         Assert.Equal(numbers.Count, numbers.Distinct().Count());
         Assert.All(numbers, number => Assert.Matches("^\\d{6,12}$", number));
+        // Almost every mod names Harmony among its dependencies, which is not its own package id.
+        Assert.All(lines.Where(line => line.Attribute("package")?.Value == "brrainz.harmony"), line => Assert.Equal("2009463077", line.Attribute("steam").Value));
     }
 }

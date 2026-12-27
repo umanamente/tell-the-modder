@@ -7,7 +7,8 @@
   reports  "no" if the author wants no reports from this mod
 -->
 <mods>
-  <mod steam="1508850027" package="Jaxe.RimHUD" github="" name="RimHUD" />
-  <mod steam="3658588582" package="MemeGoddess.MedicalTab" github="" name="Medical Tab - Continued" />
+  <mod steam="761219125" package="UnlimitedHugs.DefensivePositions" github="UnlimitedHugs/RimworldDefensivePositions" name="Defensive Positions" />
+  <mod steam="761421485" package="UnlimitedHugs.AllowTool" github="UnlimitedHugs/RimworldAllowTool" name="Allow Tool" />
+  <mod steam="818773962" package="UnlimitedHugs.HugsLib" github="UnlimitedHugs/RimworldHugsLib" name="HugsLib" />
   <mod steam="3861838116" package="umanamente.rimfactoryevolved" github="umanamente/rimfactory-evolved" name="RimFactory Evolved" />
 </mods>
