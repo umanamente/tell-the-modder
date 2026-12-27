@@ -31,7 +31,7 @@ A player can put the files of a report into their own Google Drive, Dropbox or G
 ## GitHub
 
 1. [Create an OAuth app](https://github.com/settings/applications/new) with the name of this mod. The callback address is not used, enter the address of the repository.
-2. Switch on "Enable Device Flow". Keep the client ID. No secret is needed.
+2. Switch on "Enable Device Flow" and leave "Expire user access tokens" on. Keep the client ID. No secret is needed.
 
 ## Build with them
 

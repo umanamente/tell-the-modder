@@ -30,7 +30,7 @@ internal sealed class GitHubGist(string clientId, string site = "https://github.
             var answer = await Post("/login/oauth/access_token", form, cancel).ConfigureAwait(false);
             if (answer.TryGetProperty("access_token", out var key))
             {
-                Keep(key.GetString(), (int)TimeSpan.FromDays(7).TotalSeconds);
+                Keep(key.GetString(), answer.GetProperty("expires_in").GetInt32());
                 return;
             }
             string error = answer.GetProperty("error").GetString();

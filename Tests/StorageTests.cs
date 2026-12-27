@@ -71,7 +71,7 @@ public sealed class StorageTests : IDisposable
                 "POST /2/files/upload" => (200, $$"""{"path_lower":{{System.Text.Json.JsonDocument.Parse(drop).RootElement.GetProperty("path").GetRawText()}}}"""),
                 "POST /2/sharing/create_shared_link_with_settings" => (200, """{"url":"https://www.dropbox.com/scl/a"}"""),
                 "POST /login/device/code" => (200, """{"device_code":"d-1","user_code":"AB-12","verification_uri":"https://github.com/login/device","interval":0}"""),
-                "POST /login/oauth/access_token" => (200, codes.TryDequeue(out string wait) ? $$"""{"error":"{{wait}}","interval":0}""" : """{"access_token":"key-3"}"""),
+                "POST /login/oauth/access_token" => (200, codes.TryDequeue(out string wait) ? $$"""{"error":"{{wait}}","interval":0}""" : """{"access_token":"key-3","expires_in":28800}"""),
                 "POST /gists" => (201, """{"html_url":"https://gist.github.com/a"}"""),
                 _ => (404, "")
             };
