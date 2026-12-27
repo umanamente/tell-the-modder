@@ -1,7 +1,7 @@
 {
   "texts": {
     "tagline": "出問題了？點一下蟲子。",
-    "intro": "Tell the Modder 讓您不用離開遊戲，就能把模組的問題告訴它的作者。",
+    "intro": "不用離開遊戲，就能把任何模組的問題回報給它的作者。",
     "how.title": "使用方法",
     "how.select": "選取模組中的建築或物品，點擊資訊按鈕旁邊的蟲子。也可以在選單中點擊[b]{report}[/b]，再選擇模組。記錄檔中有錯誤的模組排在最前面。",
     "how.write": "寫下出了什麼問題。遊戲會附上記錄檔、模組清單和一張螢幕截圖。",
@@ -27,7 +27,7 @@
   },
   "from": {
     "tagline": "5c8b0aab",
-    "intro": "67d1a081",
+    "intro": "bd2269be",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

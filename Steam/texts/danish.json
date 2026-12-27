@@ -1,7 +1,7 @@
 {
   "texts": {
     "tagline": "Er noget gået galt? Klik på billen.",
-    "intro": "Tell the Modder sender et problem med et mod til dets skaber, uden at du forlader spillet.",
+    "intro": "Rapportér et problem med et hvilket som helst mod til dets skaber uden at forlade spillet.",
     "how.title": "Sådan virker det",
     "how.select": "Vælg en bygning eller en genstand fra et mod, og klik på billen ved siden af infoknappen. Eller klik på [b]{report}[/b] i menuen, og vælg moddet. Mods med fejl i loggen står øverst.",
     "how.write": "Skriv, hvad der gik galt. Spillet tilføjer loggen, modlisten og et skærmbillede.",
@@ -27,7 +27,7 @@
   },
   "from": {
     "tagline": "5c8b0aab",
-    "intro": "67d1a081",
+    "intro": "bd2269be",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

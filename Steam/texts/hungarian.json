@@ -1,7 +1,7 @@
 {
   "texts": {
     "tagline": "Elromlott valami? Kattints a bogárra.",
-    "intro": "A Tell the Modder elküldi a mod hibáját a készítőjének, anélkül hogy kilépnél a játékból.",
+    "intro": "Jelentsd bármelyik mod hibáját a készítőjének anélkül, hogy kilépnél a játékból.",
     "how.title": "Így működik",
     "how.select": "Jelölj ki egy modból származó épületet vagy tárgyat, és kattints az információs gomb melletti bogárra. Vagy kattints a menüben erre: [b]{report}[/b], és válaszd ki a modot. A naplóban hibával szereplő modok vannak legelöl.",
     "how.write": "Írd le, mi romlott el. A játék hozzáadja a naplót, a modlistát és egy képernyőképet.",
@@ -27,7 +27,7 @@
   },
   "from": {
     "tagline": "5c8b0aab",
-    "intro": "67d1a081",
+    "intro": "bd2269be",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

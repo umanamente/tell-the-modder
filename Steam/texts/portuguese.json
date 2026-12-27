@@ -1,7 +1,7 @@
 {
   "texts": {
     "tagline": "Algo correu mal? Clica no inseto.",
-    "intro": "O Tell the Modder envia o problema de um mod ao seu autor, sem saíres do jogo.",
+    "intro": "Comunica um problema de qualquer mod ao seu autor, sem saíres do jogo.",
     "how.title": "Como funciona",
     "how.select": "Seleciona um edifício ou um objeto de um mod e clica no inseto ao lado do botão de informação. Ou carrega em [b]{report}[/b] no menu e escolhe o mod. Os mods com erros no registo aparecem primeiro.",
     "how.write": "Escreve o que correu mal. O jogo junta o registo, a lista de mods e uma captura de ecrã.",
@@ -27,7 +27,7 @@
   },
   "from": {
     "tagline": "5c8b0aab",
-    "intro": "67d1a081",
+    "intro": "bd2269be",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

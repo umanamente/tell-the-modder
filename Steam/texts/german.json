@@ -1,7 +1,7 @@
 {
   "texts": {
     "tagline": "Etwas kaputt? Klick auf den Käfer.",
-    "intro": "Tell the Modder schickt ein Problem mit einer Mod direkt an ihren Autor, ohne dass du das Spiel verlässt.",
+    "intro": "Melde ein Problem mit einer beliebigen Mod direkt an ihren Autor, ohne das Spiel zu verlassen.",
     "how.title": "So funktioniert es",
     "how.select": "Wähle ein Gebäude oder einen Gegenstand aus einer Mod und klicke auf den Käfer neben der Info-Schaltfläche. Oder klicke im Menü auf [b]{report}[/b] und wähle die Mod. Mods mit Fehlern im Protokoll stehen ganz oben.",
     "how.write": "Schreib, was schiefgegangen ist. Das Spiel fügt das Protokoll, die Modliste und einen Screenshot hinzu.",
@@ -27,7 +27,7 @@
   },
   "from": {
     "tagline": "5c8b0aab",
-    "intro": "67d1a081",
+    "intro": "bd2269be",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

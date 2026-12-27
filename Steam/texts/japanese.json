@@ -1,7 +1,7 @@
 {
   "texts": {
     "tagline": "不具合ですか？虫のアイコンをクリック。",
-    "intro": "Tell the Modder は、ゲームを離れずに MOD の問題を作者へ送れる MOD です。",
+    "intro": "どの MOD の問題でも、ゲームを離れずに作者へ報告できます。",
     "how.title": "使い方",
     "how.select": "MOD の建物やアイテムを選び、情報ボタンの隣にある虫をクリックします。または、メニューの[b]{report}[/b]を押して MOD を選びます。ログにエラーがある MOD が先頭に並びます。",
     "how.write": "何が起きたかを書きます。ログ、MOD リスト、スクリーンショットはゲームが追加します。",
@@ -27,7 +27,7 @@
   },
   "from": {
     "tagline": "5c8b0aab",
-    "intro": "67d1a081",
+    "intro": "bd2269be",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

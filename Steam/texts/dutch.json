@@ -1,7 +1,7 @@
 {
   "texts": {
     "tagline": "Gaat er iets mis? Klik op de kever.",
-    "intro": "Tell the Modder stuurt een probleem met een mod naar de maker, zonder dat je het spel verlaat.",
+    "intro": "Meld een probleem met een mod bij de maker, zonder het spel te verlaten.",
     "how.title": "Hoe het werkt",
     "how.select": "Selecteer een gebouw of voorwerp uit een mod en klik op de kever naast de infoknop. Of klik in het menu op [b]{report}[/b] en kies de mod. Mods met fouten in het logboek staan bovenaan.",
     "how.write": "Schrijf op wat er misging. Het spel voegt het logboek, de modlijst en een schermafbeelding toe.",
@@ -27,7 +27,7 @@
   },
   "from": {
     "tagline": "5c8b0aab",
-    "intro": "67d1a081",
+    "intro": "bd2269be",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

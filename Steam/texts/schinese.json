@@ -1,7 +1,7 @@
 {
   "texts": {
     "tagline": "出问题了？点一下虫子。",
-    "intro": "Tell the Modder 让您不用退出游戏，就能把模组的问题告诉它的作者。",
+    "intro": "任何模组出了问题，都能直接向作者报告，不用退出游戏。",
     "how.title": "使用方法",
     "how.select": "选中模组中的建筑或物品，点击信息按钮旁边的虫子。也可以在菜单中点击[b]{report}[/b]，再选择模组。日志中有错误的模组排在最前面。",
     "how.write": "写下出了什么问题。游戏会附上日志、模组列表和一张截图。",
@@ -27,7 +27,7 @@
   },
   "from": {
     "tagline": "5c8b0aab",
-    "intro": "67d1a081",
+    "intro": "bd2269be",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

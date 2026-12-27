@@ -1,7 +1,7 @@
 {
   "texts": {
     "tagline": "Algo deu errado? Clique no inseto.",
-    "intro": "O Tell the Modder envia o problema de um mod ao autor dele, sem sair do jogo.",
+    "intro": "Relate um problema de qualquer mod ao autor dele, sem sair do jogo.",
     "how.title": "Como funciona",
     "how.select": "Selecione uma construção ou um item de um mod e clique no inseto ao lado do botão de informações. Ou aperte [b]{report}[/b] no menu e escolha o mod. Os mods com erros no registro aparecem primeiro.",
     "how.write": "Escreva o que deu errado. O jogo adiciona o registro, a lista de mods e uma captura de tela.",
@@ -27,7 +27,7 @@
   },
   "from": {
     "tagline": "5c8b0aab",
-    "intro": "67d1a081",
+    "intro": "bd2269be",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

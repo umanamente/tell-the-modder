@@ -1,7 +1,7 @@
 {
   "texts": {
     "tagline": "Něco se pokazilo? Klikni na brouka.",
-    "intro": "Tell the Modder pošle problém s modem jeho autorovi bez opuštění hry.",
+    "intro": "Nahlas problém s jakýmkoli modem jeho autorovi, aniž bys opustil hru.",
     "how.title": "Jak to funguje",
     "how.select": "Vyber budovu nebo předmět z modu a klikni na brouka vedle tlačítka s informacemi. Nebo v menu klikni na [b]{report}[/b] a vyber mod. Mody s chybami v logu jsou na začátku.",
     "how.write": "Napiš, co se pokazilo. Hra přidá log, seznam modů a snímek obrazovky.",
@@ -27,7 +27,7 @@
   },
   "from": {
     "tagline": "5c8b0aab",
-    "intro": "67d1a081",
+    "intro": "bd2269be",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

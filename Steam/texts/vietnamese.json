@@ -1,7 +1,7 @@
 {
   "texts": {
     "tagline": "Có gì đó bị lỗi? Nhấp vào con bọ.",
-    "intro": "Tell the Modder gửi vấn đề của mod đến tác giả mà không cần rời khỏi trò chơi.",
+    "intro": "Báo cáo vấn đề của bất kỳ mod nào cho tác giả của nó mà không cần rời khỏi trò chơi.",
     "how.title": "Cách hoạt động",
     "how.select": "Chọn một công trình hoặc vật phẩm của mod rồi nhấp vào con bọ cạnh nút thông tin. Hoặc nhấn [b]{report}[/b] trong menu và chọn mod. Các mod có lỗi trong nhật ký được xếp lên đầu.",
     "how.write": "Viết điều gì đã xảy ra. Trò chơi sẽ thêm nhật ký, danh sách mod và ảnh chụp màn hình.",
@@ -27,7 +27,7 @@
   },
   "from": {
     "tagline": "5c8b0aab",
-    "intro": "67d1a081",
+    "intro": "bd2269be",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

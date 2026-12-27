@@ -1,7 +1,7 @@
 {
   "texts": {
     "tagline": "Coś się zepsuło? Kliknij robaka.",
-    "intro": "Tell the Modder wysyła problem z modem do jego autora bez wychodzenia z gry.",
+    "intro": "Zgłoś problem z dowolnym modem jego autorowi, bez wychodzenia z gry.",
     "how.title": "Jak to działa",
     "how.select": "Zaznacz budynek lub przedmiot z moda i kliknij robaka obok przycisku informacji. Albo wybierz w menu [b]{report}[/b] i wskaż moda. Mody z błędami w logu są na początku listy.",
     "how.write": "Napisz, co poszło nie tak. Gra doda log, listę modów i zrzut ekranu.",
@@ -27,7 +27,7 @@
   },
   "from": {
     "tagline": "5c8b0aab",
-    "intro": "67d1a081",
+    "intro": "bd2269be",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",

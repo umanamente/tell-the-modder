@@ -1,7 +1,7 @@
 {
   "texts": {
     "tagline": "Menikö jokin rikki? Napsauta ötökkää.",
-    "intro": "Tell the Modder lähettää modin ongelman sen tekijälle poistumatta pelistä.",
+    "intro": "Ilmoita minkä tahansa modin ongelmasta sen tekijälle poistumatta pelistä.",
     "how.title": "Näin se toimii",
     "how.select": "Valitse modin rakennus tai esine ja napsauta ötökkää tietopainikkeen vieressä. Tai valitse valikosta [b]{report}[/b] ja sitten modi. Modit, joista on virheitä lokissa, näkyvät ensimmäisinä.",
     "how.write": "Kirjoita, mikä meni vikaan. Peli lisää lokin, modiluettelon ja kuvakaappauksen.",
@@ -27,7 +27,7 @@
   },
   "from": {
     "tagline": "5c8b0aab",
-    "intro": "67d1a081",
+    "intro": "bd2269be",
     "how.title": "9c870aa6",
     "how.select": "8f08d547",
     "how.write": "b958f5e8",
