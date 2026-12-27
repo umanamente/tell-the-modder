@@ -1,6 +1,6 @@
 {
   "tagline": "Something broke? Click the bug.",
-  "intro": "Tell the Modder sends a problem with a mod to its author, without leaving the game.",
+  "intro": "Report a problem with any mod to its author, without leaving the game.",
   "how.title": "How it works",
   "how.select": "Select a building or an item from a mod and click the bug next to the information button. Or press [b]{report}[/b] in the menu and choose the mod. Mods with errors in the log come first.",
   "how.write": "Write what went wrong. The game adds the log, the mod list and a screenshot.",
