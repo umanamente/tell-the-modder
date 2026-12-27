@@ -31,6 +31,7 @@ internal static class ReportInbox
     private const int MaxReports = 10, MaxDays = 120;
     private static string FilePath => Path.Combine(ReportMods.Folder, "sent.json");
     private static List<Entry> entries;
+    private static Task<(List<Entry> Entries, Exception Mistake)> file;
     private static Task<List<(ReportMod, Entry, ReportStatus)>> check;
 
     internal static void Add(ReportMod mod, int id, string key)
@@ -47,17 +48,32 @@ internal static class ReportInbox
         Save();
     }
 
+    private static Task StartLoading()
+    {
+        string path = FilePath;
+        return file ??= Task.Run(() => Read(path));
+    }
+
     private static void Load()
     {
         if (entries != null) return;
-        entries = [];
+        StartLoading();
+        (entries, var mistake) = file.Result;
+        if (mistake != null) Warn(mistake);
+    }
+
+    // Runs in another thread, so it uses nothing from the game.
+    private static (List<Entry>, Exception) Read(string path)
+    {
+        List<Entry> read = [];
+        Exception mistake = null;
         try
         {
-            if (File.Exists(FilePath)) entries = JsonSerializer.Deserialize<List<Entry>>(File.ReadAllText(FilePath)) ?? [];
+            if (File.Exists(path)) read = JsonSerializer.Deserialize<List<Entry>>(File.ReadAllText(path)) ?? [];
         }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { Warn(e); }
-        entries.RemoveAll(entry => entry.Sent < DateTime.UtcNow.AddDays(-MaxDays));
-        entries = [.. entries.GroupBy(entry => entry.Mod).SelectMany(group => group.TakeLast(MaxReports))];
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { mistake = e; }
+        read.RemoveAll(entry => entry.Sent < DateTime.UtcNow.AddDays(-MaxDays));
+        return ([.. read.GroupBy(entry => entry.Mod).SelectMany(group => group.TakeLast(MaxReports))], mistake);
     }
 
     private static void Save()
@@ -98,6 +114,7 @@ internal static class ReportInbox
             if (done || LongEventHandler.AnyEventNowOrWaiting) return;
             if (check == null)
             {
+                if (!StartLoading().IsCompleted) return;
                 Load();
                 // The reports of a mod that is switched off wait for its return.
                 var groups = ReportMods.All.Where(mod => mod.Config.Server != null)

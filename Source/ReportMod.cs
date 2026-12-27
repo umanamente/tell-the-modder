@@ -16,7 +16,9 @@ internal sealed class ReportMod
 {
     private readonly Func<string> facts;
     private Func<Thing, bool> warns;
-    private string[] namespaces, roots;
+    private string[] namespaces;
+    // Another thread asks first, see ReportMods.
+    private readonly Lazy<string[]> roots;
 
     internal ModContentPack Content { get; }
     internal ReportConfig Config { get; }
@@ -24,10 +26,9 @@ internal sealed class ReportMod
     internal string Name => Content.Name;
     internal string Version { get; }
     /// <summary>Names of the namespaces. An error with one of them belongs to this mod.</summary>
-    // Reading the types of hundreds of mods takes time, and most of them never get a report.
     internal string[] Namespaces => namespaces ??= Config.Namespaces.Length > 0 ? Config.Namespaces : [.. Roots.Except(ReportMods.Shared)];
     /// <summary>All namespaces in the assemblies, also those of libraries that other mods bring too.</summary>
-    internal string[] Roots => roots ??= ReportText.Roots(Assemblies.SelectMany(Types).Select(type => type.Namespace));
+    internal string[] Roots => roots.Value;
     internal string Discussions { get; }
     internal List<Assembly> Assemblies => Content.assemblies.loadedAssemblies;
     /// <summary>Folder for the files of a report, inside the save data of the game.</summary>
@@ -38,6 +39,8 @@ internal sealed class ReportMod
     {
         Content = content;
         Config = config;
+        var assemblies = Assemblies.ToArray();
+        roots = new(() => ReportText.Roots(assemblies.SelectMany(Types).Select(type => type.Namespace)));
         var meta = content.ModMetaData;
         Version = !meta.ModVersion.NullOrEmpty() ? meta.ModVersion : Assemblies.FirstOrDefault()?.GetName().Version?.ToString() ?? "";
         Discussions = config.Discussions ?? (SteamNumber(meta) is { Length: > 0 } number ? "https://steamcommunity.com/sharedfiles/filedetails/discussions/" + number : null);

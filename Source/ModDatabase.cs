@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 
@@ -15,6 +16,21 @@ internal sealed class ModDatabase
 
     private readonly Dictionary<string, Entry> bySteam = [], byPackage = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> repositories = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>What could not be read.</summary>
+    internal List<string> Mistakes { get; } = [];
+
+    /// <summary>Reads the files of the mod. It uses nothing from the game, so any thread can do it.</summary>
+    internal static ModDatabase Read(string folder)
+    {
+        var database = new ModDatabase();
+        foreach (string name in new[] { "Corrections.xml", "Found.xml" })
+        {
+            try { database.Add(File.ReadAllText(Path.Combine(folder, name))); }
+            catch (Exception e) { database.Mistakes.Add($"{name} could not be read ({e.Message})"); }
+        }
+        return database;
+    }
 
     /// <summary>Adds a file. Lines that were added before win.</summary>
     internal void Add(string xml)

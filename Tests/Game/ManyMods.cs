@@ -55,9 +55,10 @@ public sealed class ManyMods : GameComponent
         lines.Add($"mods {running.Count}, in the list {mods.Count}, with GitHub {mods.Count(mod => mod.Config.Issues != null)}, with Steam {mods.Count(mod => mod.Discussions != null)}");
         lines.Add("not in the list: " + string.Join(", ", running.Where(mod => mods.All(other => other.Content != mod)).Select(mod => mod.Name)));
 
-        // What the start of the game costs: the database once, then one question for each mod.
-        object database = null;
-        lines.Add($"reading the database {Time(() => database = AccessTools.Method(typeof(ReportMods), "ReadDatabase").Invoke(null, null)):0.0} ms");
+        // The game had to wait for nothing, because another thread was done long before.
+        lines.Add($"waiting for the shared libraries {Time(() => _ = ReportMods.Shared.Count):0.0} ms");
+        var database = TellTheModderMod.Database.Result;
+        lines.Add($"reading the database in the other thread {Time(() => ModDatabase.Read(Path.Combine(LoadedModManager.GetMod<TellTheModderMod>().Content.RootDir, "Database"))):0.0} ms");
         var links = AccessTools.Method(typeof(ReportMods), "Unconnected");
         lines.Add($"links of all mods {Time(() => running.ForEach(mod => links.Invoke(null, [mod.ModMetaData, database]))):0.0} ms");
         // The first list with an error in the log reads the types of all mods.

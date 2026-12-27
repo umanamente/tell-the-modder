@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using HarmonyLib;
 using UnityEngine;
 using Verse;
@@ -17,13 +18,14 @@ internal static class ReportMods
     internal static string Folder => Path.Combine(GenFilePaths.SaveDataFolderPath, "TellTheModder");
 
     /// <summary>Namespaces in more than one mod. They are copies of a library, so an error there does not show whose it is.</summary>
-    internal static HashSet<string> Shared => shared ??= [.. All.SelectMany(mod => mod.Roots).GroupBy(name => name).Where(group => group.Count() > 1).Select(group => group.Key)];
-    private static HashSet<string> shared;
+    internal static HashSet<string> Shared => shared.Result;
+    private static readonly Task<HashSet<string>> shared;
 
     // The assemblies of all mods are loaded by now.
     static ReportMods()
     {
-        var database = ReadDatabase();
+        var database = TellTheModderMod.Database.Result;
+        foreach (string mistake in database.Mistakes) Log.Warning($"{Prefix}{mistake}, so some mods have no link to GitHub.");
         foreach (var content in LoadedModManager.RunningModsListForReading)
         {
             if (content.IsOfficialMod) continue;
@@ -44,6 +46,9 @@ internal static class ReportMods
             foreach (string mistake in mistakes) Log.Warning($"{Prefix}{content.Name}, About/{ReportConfig.FileName}: {mistake}");
         }
         All.SortBy(mod => mod.Name);
+        // Reading the types of hundreds of mods takes time. The list may change later, so the other thread gets its own.
+        var mods = All.ToArray();
+        shared = Task.Run(() => mods.SelectMany(mod => mod.Roots).GroupBy(name => name).Where(group => group.Count() > 1).Select(group => group.Key).ToHashSet());
     }
 
     private static ReportConfig Unconnected(ModMetaData meta, ModDatabase database)
@@ -52,25 +57,21 @@ internal static class ReportMods
         return database.Find(steam, package) is { Reports: false } ? null : ReportConfig.Unconnected(database.Repository(steam, package, meta.Url));
     }
 
-    private static ModDatabase ReadDatabase()
-    {
-        var database = new ModDatabase();
-        string folder = Path.Combine(LoadedModManager.GetMod<TellTheModderMod>().Content.RootDir, "Database");
-        foreach (string name in new[] { "Corrections.xml", "Found.xml" })
-        {
-            try { database.Add(File.ReadAllText(Path.Combine(folder, name))); }
-            catch (Exception e) { Log.Warning($"{Prefix}{name} could not be read, so some mods have no link to GitHub. {e.Message}"); }
-        }
-        return database;
-    }
-
     internal static ReportMod Of(Thing thing) => thing.def.modContentPack is { } content ? All.Find(mod => mod.Content == content) : null;
 }
 
 /// <summary>Starts the mod. Its settings page is one of the places where a player finds the reports.</summary>
 public sealed class TellTheModderMod : Mod
 {
-    public TellTheModderMod(ModContentPack content) : base(content) => new Harmony("umanamente.tellthemodder").PatchAll(typeof(TellTheModderMod).Assembly);
+    /// <summary>Read by another thread while the game loads, long before anything needs it.</summary>
+    internal static Task<ModDatabase> Database { get; private set; }
+
+    public TellTheModderMod(ModContentPack content) : base(content)
+    {
+        string folder = Path.Combine(content.RootDir, "Database");
+        Database = Task.Run(() => ModDatabase.Read(folder));
+        new Harmony("umanamente.tellthemodder").PatchAll(typeof(TellTheModderMod).Assembly);
+    }
 
     public override string SettingsCategory() => Content.Name;
 
