@@ -35,7 +35,7 @@ internal sealed class ReportWindow : Window
     private bool withPicture, withSave, withSteam, withUpload;
     // The next report starts with the same storage.
     private static Storage storage;
-    private readonly Task<bool> accepted;
+    private readonly Task<ReportServer.Health> server;
     /// <summary>What GitHub says about a page that the author did not name, or null.</summary>
     private readonly Task<RepositoryState> repository;
     /// <summary>The page that waits for a permission in the browser, or null.</summary>
@@ -52,7 +52,7 @@ internal sealed class ReportWindow : Window
         hasError = mod.Errors().Any();
         var token = cancel.Token;
         storage ??= Storage.All.Count > 0 ? Storage.All[0] : null;
-        accepted = Task.Run(() => ReportServer.Accepts(mod, token));
+        server = Task.Run(() => ReportServer.Ask(mod, token));
         repository = mod.Config.Guessed is { } guessed ? RepositoryState.Of(guessed) : null;
         withPicture = inColony;
         frame = inColony ? 0 : FirstFrame;
@@ -125,17 +125,17 @@ internal sealed class ReportWindow : Window
         Label(new Rect(r.x, y, r.width, 24), Tr("What"), Paper);
         y += 26;
         // Only a server passes the address and the profile on. The other ways are public.
-        bool server = mod.Config.Server != null, other = accepted.IsCompleted && !(accepted is { IsCompletedSuccessfully: true, Result: true });
+        bool direct = mod.Config.Server != null, other = server.IsCompleted && !(server is { IsCompletedSuccessfully: true, Result.Accepts: true });
         bool upload = other && storage != null && (mod.Config.Issues != null || mod.Discussions != null);
         var known = repository is { IsCompletedSuccessfully: true } ? repository.Result : null;
         string doubt = Doubt(known);
         const float warning = 60;
-        float below = (server ? 34 + row + buttons + 8 : 0) + row * (upload ? 3 : 2) + 80 + (doubt.Length > 0 ? warning : 0) + buttons + 12;
+        float below = (direct ? 34 + row + buttons + 8 : 0) + row * (upload ? 3 : 2) + 80 + (doubt.Length > 0 ? warning : 0) + buttons + 12;
         var area = new Rect(r.x, y, r.width, Math.Max(60, r.yMax - y - below));
         string typed = Widgets.TextArea(area, what, busy);
         if (!busy) what = typed.Length > MaxText ? typed[..MaxText] : typed;
         y = area.yMax + 6;
-        if (server)
+        if (direct)
         {
             Label(new Rect(r.x, y, r.width * .5f, 28), Tr("Contact"), Dim);
             string name = Widgets.TextField(new Rect(r.x + r.width * .5f, y, r.width * .5f, 28), contact, 100);
@@ -159,11 +159,11 @@ internal sealed class ReportWindow : Window
         Label(new Rect(r.x, y, r.width, 80), waits ? Wait(page) : leaves ? Tr("UploadTexts", storage.Name) : Content(), waits || leaves ? Amber : Dim, GameFont.Tiny, TextAnchor.UpperLeft, true);
 
         bool ready = !busy && (what.Trim().Length > 0 || hasError);
-        y = r.yMax - buttons - (server ? buttons + 8 : 0);
-        bool accepts = accepted is { IsCompletedSuccessfully: true, Result: true };
-        string label = busy ? "Working" : !accepted.IsCompleted ? "Checking" : accepts ? "Send" : "Unavailable";
+        y = r.yMax - buttons - (direct ? buttons + 8 : 0);
+        bool accepts = server is { IsCompletedSuccessfully: true, Result.Accepts: true };
+        string label = busy ? "Working" : !server.IsCompleted ? "Checking" : accepts ? "Send" : "Unavailable";
         // A mod without a server has only the other ways, so it shows no button that never works.
-        if (server)
+        if (direct)
         {
             if (Button(new Rect(r.x, y, r.width, buttons), Tr(label), ready && accepts, ready && accepts)) Start(null);
             y += buttons + 8;
@@ -177,10 +177,13 @@ internal sealed class ReportWindow : Window
         for (int i = 0; i < ways.Count; i++)
         {
             bool file = ways[i].Label == "Files", hub = ways[i].Label == "GitHub";
+            string name = ways[i].Label == "Discussions" && mod.Site != null ? Tr("Page", mod.Site) : Tr(ways[i].Label);
+            // A long name of a site matters more than the words around it.
+            if (name.Contains(mod.Site ?? "/") && Text.CalcSize(name).x > width - 12) name = mod.Site;
             var place = new Rect(r.x + (width + 8) * i, y, width, buttons);
             if (hub && mod.Config.Guessed != null) TooltipHandler.TipRegion(place, "github.com/" + mod.Config.Guessed + (known is { Closed: false } ? "\n" + Activity(known) : ""));
             if (hub && doubt.Length > 0 ? DoubtfulButton(place, Tr("GitHub"), ready && known is not { Closed: true })
-                : Button(place, Tr(ways[i].Label), !file && ready && other, file ? !busy : ready)) Start(ways[i].Next);
+                : Button(place, name, !file && ready && other, file ? !busy : ready)) Start(ways[i].Next);
         }
     }
 
@@ -229,10 +232,11 @@ internal sealed class ReportWindow : Window
         state = State.Working;
         var token = cancel.Token;
         var target = withUpload && (next == OpenGitHub || next == OpenDiscussions) ? storage : null;
+        long most = next == null && server.IsCompletedSuccessfully ? server.Result.ArchiveBytes : ReportData.MaxArchive;
         string back = Tr("UploadDone");
         work = Task.Run(async () =>
         {
-            bool complete = data.Pack();
+            bool complete = data.Pack(most);
             if (target != null)
             {
                 try
@@ -277,9 +281,10 @@ internal sealed class ReportWindow : Window
 
     private void OpenDiscussions(ReportData data)
     {
-        GUIUtility.systemCopyBuffer = ReportText.Discussion(data.What, data.Facts, data.FirstError, data.Link);
-        SteamUtility.OpenUrl(mod.Discussions);
-        Finish(State.Saved, Tr(data.Link == null ? "DiscussionSteps" : "DiscussionLinked"));
+        GUIUtility.systemCopyBuffer = ReportText.Discussion(data.What, data.Facts, data.FirstError, data.Link, mod.Site == null);
+        if (mod.Site == null) SteamUtility.OpenUrl(mod.Discussions);
+        else Browse(mod.Discussions);
+        Finish(State.Saved, mod.Site != null ? Tr("PageSteps", mod.Site) : Tr(data.Link == null ? "DiscussionSteps" : "DiscussionLinked"));
     }
 
     private void ShowFiles(ReportData data)

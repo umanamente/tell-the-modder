@@ -5,6 +5,12 @@ const limits = {
   language: 60, selected: 200, firstError: 6000, summary: 20000, fingerprint: 64,
 };
 
+// Later versions of the mod can say more here, and this server shows it without an update.
+const maxMore = 5, moreLimits = { title: 60, text: 3000 };
+
+// Control characters other than tab and line feed have no use in a report.
+const clean = (text, limit) => text.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').slice(0, limit).trim();
+
 export function parseReport(data) {
   if (data === null || typeof data !== 'object' || Array.isArray(data)) return null;
   if (data.schema !== 1) return null;
@@ -12,9 +18,10 @@ export function parseReport(data) {
   for (const [name, limit] of Object.entries(limits)) {
     const value = data[name] ?? '';
     if (typeof value !== 'string') return null;
-    // Control characters other than tab and line feed have no use in a report.
-    report[name] = value.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').slice(0, limit).trim();
+    report[name] = clean(value, limit);
   }
+  report.more = (Array.isArray(data.more) ? data.more : []).filter(part => typeof part?.title === 'string' && typeof part.text === 'string').slice(0, maxMore)
+    .map(({ title, text }) => ({ title: clean(title, moreLimits.title).replace(/[^\p{L}\p{N} .,-]/gu, ' ').trim(), text: clean(text, moreLimits.text) })).filter(({ title, text }) => title && text);
   if (!/^[0-9a-f]{0,64}$/.test(report.fingerprint)) return null;
   if (!report.text && !report.firstError) return null;
   // The game makes this key. Only the player and the server know it.
@@ -45,6 +52,8 @@ export function issueBody(id, report, archiveUrl) {
   if (report.text) parts.push('### What happened', fence(report.text));
   if (facts) parts.push('### Game', fence(facts));
   if (report.firstError) parts.push('### First error', fence(report.firstError));
+  // A report that waited during an update of the server has no such list.
+  for (const { title, text } of report.more ?? []) parts.push(`### ${title}`, fence(text));
   if (report.summary) parts.push('<details><summary>Summary</summary>\n', fence(report.summary), '\n</details>');
   parts.push(`[Files of the report](${archiveUrl}). The link answers 404 if the player's upload did not finish or the files have expired.`);
   return parts.join('\n\n');

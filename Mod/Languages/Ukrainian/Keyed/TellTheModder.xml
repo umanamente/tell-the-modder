@@ -52,4 +52,6 @@
   <TellTheModder_GitHubAbandoned>Схоже, ця сторінка GitHub покинута.</TellTheModder_GitHubAbandoned>
   <TellTheModder_GitHubClosed>Ця сторінка GitHub не приймає звіти.</TellTheModder_GitHubClosed>
   <TellTheModder_GitHubState>Остання зміна: {0}. Відкритих issues і pull requests: {1}.</TellTheModder_GitHubState>
+  <TellTheModder_Page>Повідомити на {0}</TellTheModder_Page>
+  <TellTheModder_PageSteps>Відкрилася сторінка {0}, текст звіту скопійовано. Клацніть текстове поле на сторінці й натисніть Ctrl+V.\n\nЗвіт побачать усі.</TellTheModder_PageSteps>
 </LanguageData>

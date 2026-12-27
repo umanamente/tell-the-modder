@@ -52,4 +52,6 @@
   <TellTheModder_GitHubAbandoned>Questa pagina GitHub sembra abbandonata.</TellTheModder_GitHubAbandoned>
   <TellTheModder_GitHubClosed>Questa pagina GitHub non accetta segnalazioni.</TellTheModder_GitHubClosed>
   <TellTheModder_GitHubState>Ultima modifica: {0}. Issue e pull request aperte: {1}.</TellTheModder_GitHubState>
+  <TellTheModder_Page>Segnala su {0}</TellTheModder_Page>
+  <TellTheModder_PageSteps>La pagina {0} si è aperta e il testo della segnalazione è stato copiato. Fai clic sul campo di testo della pagina e premi Ctrl+V.\n\nTutti possono vedere la segnalazione.</TellTheModder_PageSteps>
 </LanguageData>

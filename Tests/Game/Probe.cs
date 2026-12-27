@@ -106,6 +106,7 @@ public sealed class Probe : GameComponent
         Open("ReportPicker")?.Close(false);
 
         RepositoryState.Api = "http://127.0.0.1:8799/github";
+        Check("site", lamp.Site == "forum.example.dev" && quiet.Site == null, lamp.Site);
         ReportWindow.Open(lamp);
         yield return 30;
         Shot("window-without-server");
@@ -179,9 +180,9 @@ public sealed class Probe : GameComponent
         ReportWindow.Open(farm);
         yield return 20;
         var window = Open("ReportWindow");
-        var accepted = Field<Task<bool>>(window, "accepted");
-        for (int i = 0; i < 600 && !accepted.IsCompleted; i++) yield return 1;
-        Check("server", accepted.IsCompletedSuccessfully && accepted.Result);
+        var server = Field<Task<ReportServer.Health>>(window, "server");
+        for (int i = 0; i < 600 && !server.IsCompleted; i++) yield return 1;
+        Check("server", server.IsCompletedSuccessfully && server.Result is { Accepts: true, ArchiveBytes: 10485760 }, server.Result);
         AccessTools.Field(typeof(ReportWindow), "what").SetValue(window, "The machine stopped.");
         yield return 5;
         Shot("window");
@@ -202,6 +203,14 @@ public sealed class Probe : GameComponent
         }
         window.Close(false);
         yield return 5;
+
+        ReportStatus Status(string state)
+        {
+            string name = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes("name:k")))[..32];
+            return ReportStatus.Find(System.Text.Json.JsonDocument.Parse($$$"""{"issues":[{"issue":1,"state":"{{{state}}}"}],"reports":{"{{{name}}}":{"issue":1}} }""").RootElement, "k");
+        }
+        var known = new ReportInbox.Entry { State = "question" };
+        Check("unknown state", ReplyWindow.HasNews(known, Status("accepted")) && !ReplyWindow.HasNews(known, Status("received")) && !ReplyWindow.HasNews(known, Status("someday")));
 
         // The local server answers at once. Then the check of the main menu runs here.
         using (var client = new System.Net.Http.HttpClient())

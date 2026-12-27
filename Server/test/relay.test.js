@@ -3,6 +3,7 @@ import { beforeEach, test } from 'node:test';
 import { createRelay } from '../core/relay.js';
 import { fence, issueTitle, parseReport } from '../core/report.js';
 import { reportName } from '../core/status.js';
+import { version } from '../core/version.js';
 import { MemoryFiles, MemoryReports } from './memory.js';
 
 const keyOf = number => `00000000-0000-4000-8000-${String(number).padStart(12, '0')}`;
@@ -234,7 +235,46 @@ test('the author is warned once before the token expires', async () => {
   await relay.hourly();
   await relay.hourly();
   assert.equal(sent.length, 1);
-  assert.match(sent[0].data.title, /token expires/);
+  assert.match(sent[0].data.title, /expires on/);
+});
+
+test('the author hears once about a new version of the server', async () => {
+  let latest = version + 1;
+  const { fetch } = globalThis;
+  globalThis.fetch = async (url, options) => url.startsWith('https://raw.githubusercontent.com/') ? new Response(`export const version = ${latest};`) : fetch(url, options);
+  const tomorrow = async () => { const kept = JSON.parse(await reports.load('update')); await reports.save('update', JSON.stringify({ ...kept, day: '' })); };
+  const told = () => sent.filter(({ data }) => /new version/.test(data.title)).length;
+  await relay.hourly();
+  await relay.hourly();
+  await tomorrow();
+  await relay.hourly();
+  assert.equal(told(), 1);
+  latest++;
+  await tomorrow();
+  await relay.hourly();
+  assert.equal(told(), 2);
+});
+
+test('another tracker needs no GitHub', async () => {
+  const opened = [], written = [];
+  const tracker = {
+    place: 'desk', welcome: 'Hello', renew: '',
+    check: async () => ({ problem: null }),
+    open: async (title, body) => opened.push({ title, body }),
+    comment: async (issue, body) => { written.push({ issue, body }); },
+    issues: async () => [{ issue: 2, state: 'fixed', version: '3' }],
+    comments: async () => [{ id: 9, issue: 2, body: '/reply Thanks' }],
+  };
+  relay = createRelay({ reports, files, tracker, settings: { perSenderDaily: 3, totalDaily: 5, archiveBytes: 1000, archiveDays: 90 } });
+  globalThis.fetch = async () => { throw new Error('no network'); };
+  assert.equal(await accepts(), true);
+  assert.equal((await post({ text: 'broken' })).status, 201);
+  assert.deepEqual(opened.map(({ title }) => title), ['The report server is connected', '[1] broken']);
+  assert.equal((await answer(1, keyOf(1), 'more')).status, 201);
+  assert.equal(written[0].issue, 2);
+  const file = await statuses();
+  assert.deepEqual(file.issues, [{ issue: 2, state: 'fixed', version: '3' }]);
+  assert.equal((await decrypt(keyOf(1), file.reports[await reportName(keyOf(1))].replies))[0].text, 'Thanks');
 });
 
 test('the issue names the mod, so one server can serve several mods', async () => {

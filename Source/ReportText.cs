@@ -90,9 +90,9 @@ internal static class ReportText
         return fitted.Append(end).ToString();
     }
 
-    /// <summary>Text for a Steam discussion, which takes no files.</summary>
-    internal static string Discussion(string what, string facts, string error, string link = null) =>
-        Shorten(what, 3000, 0) + "\n\n" + facts + (link == null ? "" : "\n\nLog and other files: " + link) + (error.Length > 0 ? "\n\n[code]" + Shorten(error, 3000, 0) + "[/code]" : "");
+    /// <summary>Text for a discussion, which takes no files. Only Steam knows the code marks.</summary>
+    internal static string Discussion(string what, string facts, string error, string link = null, bool steam = true) =>
+        Shorten(what, 3000, 0) + "\n\n" + facts + (link == null ? "" : "\n\nLog and other files: " + link) + (error.Length > 0 ? (steam ? "\n\n[code]" : "\n\n") + Shorten(error, 3000, 0) + (steam ? "[/code]" : "") : "");
 
     /// <summary>Address of the server without a slash at the end, or null if reports would not be encrypted.</summary>
     internal static string ServerAddress(string address) =>

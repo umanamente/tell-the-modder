@@ -8,8 +8,7 @@ import { createInterface } from 'node:readline/promises';
 import { Writable } from 'node:stream';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { parseEnv } from 'node:util';
-import { inspect } from './core/github.js';
-import { findProblem, isRepository } from './core/setup.js';
+import { GitHubTracker, isRepository } from './core/github.js';
 
 const tokenPage = 'https://github.com/settings/personal-access-tokens/new?name=Tell+the+Modder&expires_in=366&issues=write';
 const limits = ['PER_SENDER_DAILY', 'TOTAL_DAILY', 'ARCHIVE_BYTES', 'ARCHIVE_DAYS'];
@@ -39,7 +38,7 @@ async function findSettings() {
       console.log(`\nCreate a token for ${repository} only, then paste it here:\n${tokenPage}\n`);
       githubToken = await ask('GitHub token (it stays invisible): ', 'GITHUB_TOKEN', true);
     }
-    const problem = findProblem(await inspect({ repository, githubToken }));
+    const { problem } = await new GitHubTracker({ repository, githubToken }).check();
     if (!problem) return { repository, githubToken };
     if (!process.stdin.isTTY) throw new Error(problem);
     console.log(`\n${problem}\n`);

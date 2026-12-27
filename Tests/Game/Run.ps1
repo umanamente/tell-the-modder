@@ -3,6 +3,7 @@
 param(
   [Parameter(Mandatory)] [string] $Game,       # folder of RimWorld
   [string] $Language = 'English',
+  [string] $Server = "$PSScriptRoot/../../Server", # another version of the report server
   [switch] $MyMods                             # run with the mods from Steam that the player has switched on
 )
 $ErrorActionPreference = 'Stop'
@@ -56,7 +57,7 @@ $folder = if ($Language -eq 'English') { $Language } else { (Get-ChildItem "$cop
 "<PrefsData><volumeMaster>0</volumeMaster><runInBackground>true</runInBackground><fullscreen>false</fullscreen><devMode>false</devMode><screenWidth>1280</screenWidth><screenHeight>800</screenHeight><langFolderName>$folder</langFolderName></PrefsData>" |
   Set-Content "$profile/Config/Prefs.xml" -Encoding UTF8
 
-$node = Start-Process node -ArgumentList "`"$PSScriptRoot/server.mjs`"", "`"$root/Server`"", "`"$profile/server.log`"" -WindowStyle Hidden -PassThru
+$node = Start-Process node -ArgumentList "`"$PSScriptRoot/server.mjs`"", "`"$((Resolve-Path $Server).Path)`"", "`"$profile/server.log`"" -WindowStyle Hidden -PassThru
 try {
   $run = Start-Process "$copy/RimWorld.exe" -ArgumentList "`"-savedatafolder=$profile`"", '-NoCrashDialog', '-quicktest', $(if ($MyMods) { '-manymods' } else { '-fourmods' }), '-logFile', "`"$profile/Player.log`"" -WorkingDirectory $copy -PassThru
   if (-not $run.WaitForExit(900000)) { Stop-Process -Id $run.Id; throw 'The game did not finish in 15 minutes' }

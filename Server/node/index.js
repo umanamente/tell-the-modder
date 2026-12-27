@@ -5,13 +5,14 @@ import { isIP } from 'node:net';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
 import { createRelay } from '../core/relay.js';
+import { readSettings } from '../core/settings.js';
 import { SqlReports } from '../core/sql.js';
 import { DiskFiles, openDatabase } from './storage.js';
 
 const { env } = process;
 const folder = env.DATA || 'data';
 const port = Number(env.PORT || 8787);
-const archiveBytes = Number(env.ARCHIVE_BYTES || 10485760);
+const settings = readSettings(env);
 
 mkdirSync(folder, { recursive: true });
 const database = openDatabase(join(folder, 'reports.db'));
@@ -19,14 +20,7 @@ const files = new DiskFiles(join(folder, 'files'));
 const relay = createRelay({
   reports: new SqlReports(database),
   files,
-  settings: {
-    repository: env.REPOSITORY,
-    githubToken: env.GITHUB_TOKEN,
-    perSenderDaily: Number(env.PER_SENDER_DAILY || 5),
-    totalDaily: Number(env.TOTAL_DAILY || 200),
-    archiveBytes,
-    archiveDays: Number(env.ARCHIVE_DAYS || 90),
-  },
+  settings,
 });
 
 const server = createServer(async (incoming, outgoing) => {
@@ -46,7 +40,7 @@ async function answer(incoming) {
   const hasBody = incoming.method !== 'GET' && incoming.method !== 'HEAD';
   // Cloudflare limits a request itself. Here nobody else keeps a large one out of the memory.
   if (hasBody && !incoming.headers['content-length']) return new Response(null, { status: 411, headers: { connection: 'close' } });
-  if (Number(incoming.headers['content-length'] ?? 0) > archiveBytes) return new Response(null, { status: 413, headers: { connection: 'close' } });
+  if (Number(incoming.headers['content-length'] ?? 0) > Math.max(settings.archiveBytes, 1 << 20)) return new Response(null, { status: 413, headers: { connection: 'close' } });
   const origin = env.DOMAIN ? `https://${env.DOMAIN}` : `http://${incoming.headers.host}`;
   const request = new Request(origin + incoming.url, {
     method: incoming.method,

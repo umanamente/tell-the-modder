@@ -52,4 +52,6 @@
   <TellTheModder_GitHubAbandoned>이 GitHub 페이지는 방치된 것으로 보입니다.</TellTheModder_GitHubAbandoned>
   <TellTheModder_GitHubClosed>이 GitHub 페이지는 보고를 받지 않습니다.</TellTheModder_GitHubClosed>
   <TellTheModder_GitHubState>마지막 변경: {0}. 열린 이슈와 풀 리퀘스트: {1}.</TellTheModder_GitHubState>
+  <TellTheModder_Page>{0}에 보고</TellTheModder_Page>
+  <TellTheModder_PageSteps>{0} 페이지가 열렸고 보고 내용이 복사되었습니다. 페이지의 입력란을 클릭하고 Ctrl+V를 누르세요.\n\n모든 사람이 보고를 볼 수 있습니다.</TellTheModder_PageSteps>
 </LanguageData>

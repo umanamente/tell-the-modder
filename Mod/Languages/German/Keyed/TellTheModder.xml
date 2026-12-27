@@ -52,4 +52,6 @@
   <TellTheModder_GitHubAbandoned>Diese GitHub-Seite wirkt verlassen.</TellTheModder_GitHubAbandoned>
   <TellTheModder_GitHubClosed>Diese GitHub-Seite nimmt keine Berichte an.</TellTheModder_GitHubClosed>
   <TellTheModder_GitHubState>Letzte Änderung: {0}. Offene Issues und Pull Requests: {1}.</TellTheModder_GitHubState>
+  <TellTheModder_Page>Auf {0} melden</TellTheModder_Page>
+  <TellTheModder_PageSteps>Die Seite {0} wurde geöffnet, und der Text deines Berichts wurde kopiert. Klicke auf der Seite in das Textfeld und drücke Strg+V.\n\nJeder kann den Bericht sehen.</TellTheModder_PageSteps>
 </LanguageData>

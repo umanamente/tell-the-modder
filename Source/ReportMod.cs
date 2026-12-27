@@ -30,6 +30,8 @@ internal sealed class ReportMod
     /// <summary>All namespaces in the assemblies, also those of libraries that other mods bring too.</summary>
     internal string[] Roots => roots.Value;
     internal string Discussions { get; }
+    /// <summary>Name of the site if the discussions are not on Steam, or null.</summary>
+    internal string Site { get; }
     internal List<Assembly> Assemblies => Content.assemblies.loadedAssemblies;
     /// <summary>Folder for the files of a report, inside the save data of the game.</summary>
     internal string Folder => Path.Combine(ReportMods.Folder, Id);
@@ -44,6 +46,7 @@ internal sealed class ReportMod
         var meta = content.ModMetaData;
         Version = !meta.ModVersion.NullOrEmpty() ? meta.ModVersion : Assemblies.FirstOrDefault()?.GetName().Version?.ToString() ?? "";
         Discussions = config.Discussions ?? (SteamNumber(meta) is { Length: > 0 } number ? "https://steamcommunity.com/sharedfiles/filedetails/discussions/" + number : null);
+        Site = Discussions != null && new Uri(Discussions).Host is var host && host != "steamcommunity.com" ? host : null;
         facts = Bind<Func<string>>(config.Facts, mistakes);
         warns = Bind<Func<Thing, bool>>(config.Warns, mistakes);
         if (config.Server == null && config.Issues == null && Discussions == null)

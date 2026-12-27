@@ -27,8 +27,9 @@ internal sealed class ReportStatus
     internal static ReportStatus Find(JsonElement file, string key)
     {
         if (!file.GetProperty("reports").TryGetProperty(Name(key), out var report)) return null;
-        int number = report.GetProperty("issue").GetInt32();
-        var issue = file.GetProperty("issues").EnumerateArray().First(i => i.GetProperty("issue").GetInt32() == number);
+        // Another tracker may name its issues with long numbers or with texts.
+        string number = report.GetProperty("issue").GetRawText();
+        var issue = file.GetProperty("issues").EnumerateArray().First(i => i.GetProperty("issue").GetRawText() == number);
         return new ReportStatus
         {
             State = issue.GetProperty("state").GetString(),

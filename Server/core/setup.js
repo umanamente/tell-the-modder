@@ -1,32 +1,17 @@
-// Tells the author what is missing. The page is public, so it names no repository and shows no answer of GitHub.
-import { inspect, openIssue } from './github.js';
-
+// Tells the author what is missing. The page is public, so it names no repository and shows no answer of the tracker.
 const warnDays = 14;
 
-const welcome = `Reports of players arrive here as issues. Keep this repository private: reports hold data of players.
-
-- Players see only comments that start with \`/reply\`, for example \`/reply Fixed in the next version\`.
-- The labels \`accepted\` and \`question\`, and closing the issue, change the state that players see.
-
-You can close this issue.`;
-
-export const isRepository = text => /^[\w-]+\/[\w.-]+$/.test(text ?? '');
-
-/** Asks GitHub whether reports can be delivered, and keeps the answer. */
-export async function checkSetup({ reports, settings }) {
+/** Asks the tracker whether reports can be delivered, and keeps the answer. */
+export async function checkSetup({ reports, tracker }) {
   const before = JSON.parse(await reports.load('setup') ?? 'null');
   const setup = { time: Date.now(), problem: null, warned: before?.warned ?? null, welcomed: before?.welcomed ?? null };
-  if (!isRepository(settings.repository)) setup.problem = 'The variable REPOSITORY must look like owner/repository.';
-  else if (!settings.githubToken) setup.problem = 'The secret GITHUB_TOKEN is missing.';
-  else {
-    let answer = null;
-    // Without an answer the last known state counts. Reports wait in the database until GitHub is back.
-    try { answer = await inspect(settings); } catch { setup.problem = before?.problem ?? null; }
-    if (answer) {
-      setup.problem = findProblem(answer);
-      if (!setup.problem && setup.welcomed !== settings.repository) await greet(settings, setup);
-      if (!setup.problem) setup.warned = await warn(settings, answer.expires, setup.warned);
-    }
+  let answer = null;
+  // Without an answer the last known state counts. Reports wait in the database until the tracker is back.
+  try { answer = await tracker.check(); } catch { setup.problem = before?.problem ?? null; }
+  if (answer) {
+    setup.problem = answer.problem;
+    if (!setup.problem && setup.welcomed !== tracker.place) await greet(tracker, setup);
+    if (!setup.problem) setup.warned = await warn(tracker, answer.expires, setup.warned);
   }
   await reports.save('setup', JSON.stringify(setup));
   return setup;
@@ -41,33 +26,24 @@ export async function readSetup(context, seconds = 2 * 3600) {
 }
 
 // GitHub does not tell whether a token may write, so the first issue is the test.
-async function greet(settings, setup) {
+async function greet(tracker, setup) {
   try {
-    await openIssue(settings, 'The report server is connected', welcome);
-    setup.welcomed = settings.repository;
+    await tracker.open('The report server is connected', tracker.welcome);
+    setup.welcomed = tracker.place;
   } catch (error) {
-    // Any other error is a fault of GitHub and passes.
-    if (error.status === 403 || error.status === 404) setup.problem = 'GITHUB_TOKEN may not write issues. Give it the permission "Issues: read and write".';
+    // An error without a known cause passes.
+    if (error.problem) setup.problem = error.problem;
   }
 }
 
-/** The first thing that keeps reports from arriving, in words for the author. */
-export function findProblem({ status, repository }) {
-  if (status === 401) return 'GitHub refuses the secret GITHUB_TOKEN. It is wrong or has expired.';
-  if (!repository) return 'GITHUB_TOKEN gives no access to the repository in the variable REPOSITORY.';
-  if (!repository.private) return 'The repository in the variable REPOSITORY is public. Reports hold private data of players, so make it private.';
-  if (!repository.has_issues) return 'Issues are switched off in the settings of the repository.';
-  return null;
-}
-
 // Without this the reports would stop one day and nobody would know why.
-async function warn(settings, expires, warned) {
+async function warn(tracker, expires, warned) {
   if (!expires || warned === expires) return warned;
   const left = (Date.parse(expires) - Date.now()) / 86400000;
   if (!(left < warnDays)) return warned;
   try {
-    await openIssue(settings, `The GitHub token expires on ${expires.slice(0, 10)}`,
-      'After that day no reports arrive. Regenerate the token on GitHub and replace the secret `GITHUB_TOKEN` of the server.');
+    await tracker.open(`The access of the report server expires on ${expires.slice(0, 10)}`,
+      `After that day no reports arrive. ${tracker.renew}`);
     return expires;
   } catch { return warned; }
 }

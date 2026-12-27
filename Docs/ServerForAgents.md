@@ -73,7 +73,7 @@ Write the address into `About/TellTheModder.xml`. Keep other lines if the file e
 
 ## Check
 
-1. `GET https://ADDRESS/v1/health` returns `{"ok":true,"accepts":true}`. With `"accepts":false`, `GET https://ADDRESS/` names the missing step. After a change wait one minute.
+1. `GET https://ADDRESS/v1/health` returns `"accepts":true`. With `"accepts":false`, `GET https://ADDRESS/` names the missing step. After a change wait one minute.
 2. The repository has the issue "The report server is connected".
 3. A test report arrives. It must return status 201 and create an issue:
 

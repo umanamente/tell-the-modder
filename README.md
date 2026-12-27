@@ -4,7 +4,7 @@ A RimWorld 1.7 mod that lets players report a problem with any mod from inside t
 
 - **Players** click the bug next to the information button, or "Report a problem" in the menu. If the author runs a report server, the answer appears in the main menu.
 - **Any mod** works at once: the report opens on its GitHub or Steam page with the text ready. The log and other files can go to the player's Google Drive, Dropbox or GitHub.
-- **Authors** can add one small file to their mod. See [Connect your mod](Docs/Connect.md). Reports go to GitHub or Steam, or to [your own server](Docs/Server.md), free on Cloudflare or on your own computer. There is no shared server.
+- **Authors** can add one small file to their mod. See [Connect your mod](Docs/Connect.md). Reports go to GitHub or Steam, or to [your own server](Docs/Server.md), free on Cloudflare or on your own computer. There is no shared server. The [protocol](Docs/Protocol.md) is open, so any other server works too.
 
 ## Build
 

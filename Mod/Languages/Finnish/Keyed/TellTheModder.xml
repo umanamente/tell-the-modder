@@ -52,4 +52,6 @@
   <TellTheModder_GitHubAbandoned>Tämä GitHub-sivu vaikuttaa hylätyltä.</TellTheModder_GitHubAbandoned>
   <TellTheModder_GitHubClosed>Tämä GitHub-sivu ei ota vastaan raportteja.</TellTheModder_GitHubClosed>
   <TellTheModder_GitHubState>Viimeisin muutos: {0}. Avoimia issueita ja pull requesteja: {1}.</TellTheModder_GitHubState>
+  <TellTheModder_Page>Ilmoita sivustolla {0}</TellTheModder_Page>
+  <TellTheModder_PageSteps>Sivu {0} on avattu ja raporttisi teksti kopioitu. Napsauta sivun tekstikenttää ja paina Ctrl+V.\n\nKaikki voivat nähdä raportin.</TellTheModder_PageSteps>
 </LanguageData>

@@ -52,4 +52,6 @@
   <TellTheModder_GitHubAbandoned>Cette page GitHub semble abandonnée.</TellTheModder_GitHubAbandoned>
   <TellTheModder_GitHubClosed>Cette page GitHub n'accepte pas de rapports.</TellTheModder_GitHubClosed>
   <TellTheModder_GitHubState>Dernière modification : {0}. Issues et pull requests ouvertes : {1}.</TellTheModder_GitHubState>
+  <TellTheModder_Page>Signaler sur {0}</TellTheModder_Page>
+  <TellTheModder_PageSteps>La page {0} s'est ouverte et le texte de votre rapport a été copié. Cliquez dans le champ de texte de la page et appuyez sur Ctrl+V.\n\nTout le monde peut voir le rapport.</TellTheModder_PageSteps>
 </LanguageData>

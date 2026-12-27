@@ -52,4 +52,6 @@
   <TellTheModder_GitHubAbandoned>此 GitHub 页面似乎已无人维护。</TellTheModder_GitHubAbandoned>
   <TellTheModder_GitHubClosed>此 GitHub 页面不接受报告。</TellTheModder_GitHubClosed>
   <TellTheModder_GitHubState>最后更改：{0}。未关闭的 issue 和 pull request：{1}。</TellTheModder_GitHubState>
+  <TellTheModder_Page>在 {0} 上报告</TellTheModder_Page>
+  <TellTheModder_PageSteps>{0} 页面已打开，报告文字已复制。点击页面上的文本框，然后按 Ctrl+V。\n\n所有人都能看到该报告。</TellTheModder_PageSteps>
 </LanguageData>

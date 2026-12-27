@@ -40,7 +40,7 @@
   <TellTheModder_Choose>Qual mod está com o problema?</TellTheModder_Choose>
   <TellTheModder_Errors>Erros no registro: {0}</TellTheModder_Errors>
   <TellTheModder_NoMods>Nenhum dos seus mods recebe relatos desta forma.</TellTheModder_NoMods>
-  <TellTheModder_Upload>Enviar os arquivos para a nuvem. Qualquer pessoa com o link pode abri-los</TellTheModder_Upload>
+  <TellTheModder_Upload>Enviar os arquivos. Qualquer pessoa com o link pode abri-los</TellTheModder_Upload>
   <TellTheModder_UploadWait>Seu navegador foi aberto. Permita nele o acesso ao {0}. O Tell the Modder só vê os arquivos que ele mesmo cria.</TellTheModder_UploadWait>
   <TellTheModder_UploadCode>Seu navegador foi aberto. Digite o código {1} no {0}, ele já foi copiado. O GitHub dá acesso a todos os seus gists, mas o Tell the Modder só adiciona um novo.</TellTheModder_UploadCode>
   <TellTheModder_UploadDone>Pronto. Você pode fechar esta página e voltar ao jogo.</TellTheModder_UploadDone>
@@ -52,4 +52,6 @@
   <TellTheModder_GitHubAbandoned>Esta página do GitHub parece abandonada.</TellTheModder_GitHubAbandoned>
   <TellTheModder_GitHubClosed>Esta página do GitHub não aceita relatórios.</TellTheModder_GitHubClosed>
   <TellTheModder_GitHubState>Última alteração: {0}. Issues e pull requests abertos: {1}.</TellTheModder_GitHubState>
+  <TellTheModder_Page>Relatar em {0}</TellTheModder_Page>
+  <TellTheModder_PageSteps>A página {0} foi aberta e o texto do seu relatório foi copiado. Clique no campo de texto da página e pressione Ctrl+V.\n\nTodos podem ver o relatório.</TellTheModder_PageSteps>
 </LanguageData>

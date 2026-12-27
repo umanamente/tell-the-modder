@@ -18,7 +18,7 @@ namespace TellTheModder;
 /// </summary>
 internal sealed class ReportData
 {
-    // The server refuses larger files.
+    // For the storages, and for a server that does not name its own limit.
     internal const long MaxArchive = 10 * 1024 * 1024;
     private const int MaxMachine = 40000;
 
@@ -154,7 +154,7 @@ internal sealed class ReportData
         (mod.ModMetaData?.OnSteamWorkshop == true ? "Workshop " + mod.ModMetaData.GetPublishedFileId() : mod.ModMetaData?.Source.ToString())));
 
     /// <summary>Writes the zip file. Returns false when the save had to be left out because of its size.</summary>
-    internal bool Pack()
+    internal bool Pack(long most)
     {
         Directory.CreateDirectory(About.Folder);
         AddLog();
@@ -162,7 +162,7 @@ internal sealed class ReportData
             texts["settings/" + Path.GetFileName(file)] = Clean(ReadShared(file, 500000, 0));
         AddCrash();
         Write(SavePath);
-        if (SavePath == null || new FileInfo(About.Archive).Length <= MaxArchive) return true;
+        if (SavePath == null || new FileInfo(About.Archive).Length <= most) return true;
         Write(null);
         return false;
     }

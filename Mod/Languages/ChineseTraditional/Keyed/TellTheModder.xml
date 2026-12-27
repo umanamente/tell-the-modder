@@ -52,4 +52,6 @@
   <TellTheModder_GitHubAbandoned>此 GitHub 頁面似乎已無人維護。</TellTheModder_GitHubAbandoned>
   <TellTheModder_GitHubClosed>此 GitHub 頁面不接受回報。</TellTheModder_GitHubClosed>
   <TellTheModder_GitHubState>最後變更：{0}。未關閉的 issue 和 pull request：{1}。</TellTheModder_GitHubState>
+  <TellTheModder_Page>在 {0} 上回報</TellTheModder_Page>
+  <TellTheModder_PageSteps>{0} 頁面已開啟，回報文字已複製。點擊頁面上的文字欄位，然後按 Ctrl+V。\n\n所有人都能看到該回報。</TellTheModder_PageSteps>
 </LanguageData>

@@ -1,7 +1,9 @@
-import { listComments, listIssues, openComment, openIssue } from './github.js';
+import { GitHubTracker } from './github.js';
 import { answerBody, issueBody, issueTitle, parseReport } from './report.js';
 import { checkSetup, readSetup, setupPage } from './setup.js';
 import { statusFile } from './status.js';
+import { checkUpdate } from './update.js';
+import { version } from './version.js';
 
 const maxReportBytes = 128 * 1024;
 // A popular error would otherwise fill its issue with hundreds of equal comments.
@@ -13,10 +15,11 @@ const statusDays = 120;
 
 /**
  * The service without any hosting. A backend supplies the storage; cloudflare/storage.js is one.
+ * The tracker is the place where the author reads the reports.
  * Requests and responses are the standard Fetch API objects.
  */
-export function createRelay({ reports, files, settings }) {
-  const context = { reports, files, settings };
+export function createRelay({ reports, files, settings, tracker = new GitHubTracker(settings) }) {
+  const context = { reports, files, settings, tracker };
   return {
     async handle(request, address) {
       try {
@@ -29,8 +32,9 @@ export function createRelay({ reports, files, settings }) {
     async hourly() {
       await reports.forgetSenders(today(-1));
       await retryUnsent(context);
-      // Publishing needs GitHub, so the author first learns why GitHub refuses.
+      // Publishing needs the tracker, so the author first learns why it refuses.
       await checkSetup(context);
+      await checkUpdate(context);
       await publish(context);
     },
   };
@@ -55,7 +59,7 @@ async function health(address, context) {
   const { reports, settings } = context, day = today();
   const accepts = !(await readSetup(context)).problem
     && await reports.accepts(day, await senderHash(context, day, address), limits(settings));
-  return json(200, { ok: true, accepts });
+  return json(200, { ok: true, accepts, archiveBytes: settings.archiveBytes, version });
 }
 
 async function createReport(request, address, context, origin) {
@@ -82,15 +86,15 @@ async function createReport(request, address, context, origin) {
 }
 
 async function deliver(context, id, report, origin) {
-  const { reports, settings } = context;
+  const { reports, tracker } = context;
   const archiveUrl = `${origin}/v1/reports/${id}/archive?key=${await sign(context, `archive:${id}`)}`;
   const body = issueBody(id, report, archiveUrl);
   const known = report.fingerprint ? await reports.findIssue(report.fingerprint) : null;
   if (known) {
-    if (known.reports < maxCommentsPerIssue) await openComment(settings, known.issue, body);
+    if (known.reports < maxCommentsPerIssue) await tracker.comment(known.issue, body);
     return reports.setIssue(id, known.issue);
   }
-  return reports.setIssue(id, await openIssue(settings, issueTitle(id, report), body));
+  return reports.setIssue(id, await tracker.open(issueTitle(id, report), body));
 }
 
 async function putArchive(request, { reports, files, settings }, id) {
@@ -129,9 +133,9 @@ async function getStatuses({ reports }) {
   return new Response(text, { headers: { 'content-type': 'application/json' } });
 }
 
-async function publish({ reports, settings }) {
+async function publish({ reports, tracker }) {
   const since = today(-statusDays);
-  const [recent, issues, comments] = [await reports.recent(since), await listIssues(settings, since), await listComments(settings, since)];
+  const [recent, issues, comments] = [await reports.recent(since), await tracker.issues(since), await tracker.comments(since)];
   await reports.save('statuses', JSON.stringify(await statusFile(recent, issues, comments)));
 }
 
@@ -144,7 +148,7 @@ async function postAnswer(request, context, id) {
   if (!text) return json(400, { error: 'invalid' });
   if (report.issue === null) return json(409, { error: 'no-issue' });
   if (!await context.reports.countAnswer(id, maxAnswersPerReport)) return json(429, { error: 'too-many' });
-  await openComment(context.settings, report.issue, answerBody(id, text));
+  await context.tracker.comment(report.issue, answerBody(id, text));
   return json(201, { id });
 }
 

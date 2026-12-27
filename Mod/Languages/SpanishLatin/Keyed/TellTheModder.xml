@@ -52,4 +52,6 @@
   <TellTheModder_GitHubAbandoned>Esta página de GitHub parece abandonada.</TellTheModder_GitHubAbandoned>
   <TellTheModder_GitHubClosed>Esta página de GitHub no acepta reportes.</TellTheModder_GitHubClosed>
   <TellTheModder_GitHubState>Último cambio: {0}. Issues y pull requests abiertos: {1}.</TellTheModder_GitHubState>
+  <TellTheModder_Page>Reportar en {0}</TellTheModder_Page>
+  <TellTheModder_PageSteps>Se abrió la página {0} y se copió el texto de tu reporte. Haz clic en el campo de texto de la página y presiona Ctrl+V.\n\nTodos pueden ver el reporte.</TellTheModder_PageSteps>
 </LanguageData>

@@ -15,22 +15,28 @@ internal static class ReportServer
 {
     private static readonly HttpClient Client = CreateClient();
 
-    internal readonly record struct Receipt(int Id, string Key, bool Files);
+    internal readonly record struct Receipt(long Id, string Key, bool Files);
+
+    /// <summary>What the server takes now. An older server does not name the size of the files.</summary>
+    internal sealed record Health(bool Accepts, long ArchiveBytes);
+
+    private static readonly Health Closed = new(false, ReportData.MaxArchive);
 
     internal sealed class LimitException : Exception { }
 
     /// <summary>Tells whether the server would accept a report of this player now.</summary>
-    internal static async Task<bool> Accepts(ReportMod mod, CancellationToken cancel)
+    internal static async Task<Health> Ask(ReportMod mod, CancellationToken cancel)
     {
-        if (mod.Config.Server == null) return false;
+        if (mod.Config.Server == null) return Closed;
         try
         {
             using var limit = CancellationTokenSource.CreateLinkedTokenSource(cancel);
             limit.CancelAfter(TimeSpan.FromSeconds(10));
             using var answer = JsonDocument.Parse(await Client.GetStringAsync(mod.Config.Server + "/v1/health", limit.Token).ConfigureAwait(false));
-            return answer.RootElement.GetProperty("accepts").GetBoolean();
+            return new(answer.RootElement.GetProperty("accepts").GetBoolean(),
+                answer.RootElement.TryGetProperty("archiveBytes", out var size) ? size.GetInt64() : ReportData.MaxArchive);
         }
-        catch (Exception) { return false; }
+        catch (Exception) { return Closed; }
     }
 
     /// <summary>The file with the states of all reports.</summary>
@@ -62,7 +68,7 @@ internal static class ReportServer
     private static HttpClient CreateClient()
     {
         var client = new HttpClient { Timeout = TimeSpan.FromMinutes(3) };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("TellTheModder/1");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("TellTheModder/" + typeof(ReportServer).Assembly.GetName().Version.ToString(3));
         return client;
     }
 
@@ -91,13 +97,13 @@ internal static class ReportServer
         if (answer.StatusCode == HttpStatusCode.TooManyRequests) throw new LimitException();
         answer.EnsureSuccessStatusCode();
         using var receipt = JsonDocument.Parse(await answer.Content.ReadAsStringAsync(cancel).ConfigureAwait(false));
-        int id = receipt.RootElement.GetProperty("id").GetInt32();
+        long id = receipt.RootElement.GetProperty("id").GetInt64();
         bool files = await SendFiles(data, id, receipt.RootElement.GetProperty("uploadKey").GetString(), cancel).ConfigureAwait(false);
         return new Receipt(id, key, files);
     }
 
     // The text has arrived by now, so lost files do not make the report fail.
-    private static async Task<bool> SendFiles(ReportData data, int id, string key, CancellationToken cancel)
+    private static async Task<bool> SendFiles(ReportData data, long id, string key, CancellationToken cancel)
     {
         for (int attempt = 0; attempt < 2; attempt++)
         {

@@ -16,11 +16,7 @@
   "cloudflare": {
     "bindings": {
       "REPOSITORY": { "description": "Your **private** GitHub repository for the reports, as `owner/repository`." },
-      "GITHUB_TOKEN": { "description": "[Create a token](https://github.com/settings/personal-access-tokens/new?name=Tell+the+Modder&expires_in=366&issues=write) for this repository only." },
-      "PER_SENDER_DAILY": { "description": "Reports that one player may send in a day." },
-      "TOTAL_DAILY": { "description": "Reports that the server accepts in a day." },
-      "ARCHIVE_BYTES": { "description": "Largest file of a report. The game sends at most 10 MB." },
-      "ARCHIVE_DAYS": { "description": "Days until the files of a report are deleted." }
+      "GITHUB_TOKEN": { "description": "[Create a token](https://github.com/settings/personal-access-tokens/new?name=Tell+the+Modder&expires_in=366&issues=write) for this repository only." }
     }
   }
 }

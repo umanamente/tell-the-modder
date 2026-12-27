@@ -1,4 +1,5 @@
 import { createRelay } from '../core/relay.js';
+import { readSettings } from '../core/settings.js';
 import { SqlReports, schema } from '../core/sql.js';
 import { KvFiles } from './storage.js';
 
@@ -14,14 +15,7 @@ async function relay(env) {
   return createRelay({
     reports: new SqlReports(env.DB),
     files: new KvFiles(env.ARCHIVES),
-    settings: {
-      repository: env.REPOSITORY,
-      githubToken: env.GITHUB_TOKEN,
-      perSenderDaily: Number(env.PER_SENDER_DAILY),
-      totalDaily: Number(env.TOTAL_DAILY),
-      archiveBytes: Number(env.ARCHIVE_BYTES),
-      archiveDays: Number(env.ARCHIVE_DAYS),
-    },
+    settings: readSettings(env),
   });
 }
 

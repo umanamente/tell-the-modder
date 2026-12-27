@@ -2,15 +2,14 @@
 // and no readable reply. A player finds the own report with the key that the game made.
 
 /**
- * `recent` holds { id, issue, key } of the stored reports, `issues` and `comments` are answers of the GitHub API.
+ * `recent` holds { id, issue, key } of the stored reports, `issues` and `comments` come from the tracker.
  * The result has no time in it, so an unchanged file needs no new copy.
  */
 export async function statusFile(recent, issues, comments) {
-  const states = new Map(issues.map(issue => [issue.number, { issue: issue.number, ...state(issue) }]));
+  const states = new Map(issues.map(issue => [issue.issue, { ...issue }]));
   const written = new Map();
   for (const comment of [...comments].sort((left, right) => left.id - right.id)) {
-    const issue = Number(comment.issue_url.split('/').pop());
-    written.set(issue, [...written.get(issue) ?? [], comment]);
+    written.set(comment.issue, [...written.get(comment.issue) ?? [], comment]);
   }
   for (const [issue, entry] of states) Object.assign(entry, publicEntry(written.get(issue) ?? []));
 
@@ -21,16 +20,6 @@ export async function statusFile(recent, issues, comments) {
     reports[await reportName(key)] = answers.length ? { issue, replies: await encrypt(key, JSON.stringify(answers)) } : { issue };
   }
   return { schema: 1, issues: [...states.values()].sort((left, right) => right.issue - left.issue), reports };
-}
-
-// How the issue was closed on GitHub decides the state, so no extra labels are needed for that.
-function state({ state, state_reason: reason, labels, milestone }) {
-  if (state === 'closed') {
-    if (reason === 'duplicate' || reason === 'not_planned') return { state: reason === 'duplicate' ? 'duplicate' : 'declined' };
-    return milestone ? { state: 'fixed', version: milestone.title } : { state: 'fixed' };
-  }
-  const names = labels.map(label => label.name);
-  return { state: names.includes('question') ? 'question' : names.includes('accepted') ? 'accepted' : 'received' };
 }
 
 // "/public Title" shows the issue on the website, with an optional GitHub address at the end. The last such comment counts.

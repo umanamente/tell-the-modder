@@ -19,7 +19,7 @@ internal static class ReportInbox
     {
         /// <summary>Package id of the mod that got the report.</summary>
         public string Mod { get; set; }
-        public int Id { get; set; }
+        public long Id { get; set; }
         public string Key { get; set; }
         public DateTime Sent { get; set; }
         /// <summary>Number of the last answer that the player has seen.</summary>
@@ -34,7 +34,7 @@ internal static class ReportInbox
     private static Task<(List<Entry> Entries, Exception Mistake)> file;
     private static Task<List<(ReportMod, Entry, ReportStatus)>> check;
 
-    internal static void Add(ReportMod mod, int id, string key)
+    internal static void Add(ReportMod mod, long id, string key)
     {
         Load();
         entries.Add(new Entry { Mod = mod.Id, Id = id, Key = key, Sent = DateTime.UtcNow });
@@ -81,7 +81,9 @@ internal static class ReportInbox
         try
         {
             Directory.CreateDirectory(ReportMods.Folder);
-            File.WriteAllText(FilePath, JsonSerializer.Serialize(entries));
+            // A game that stops in the middle must not lose the list.
+            File.WriteAllText(FilePath + ".new", JsonSerializer.Serialize(entries));
+            File.Move(FilePath + ".new", FilePath, true);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Warn(e); }
     }
@@ -94,10 +96,17 @@ internal static class ReportInbox
         try
         {
             using var file = await ReportServer.Statuses(mod).ConfigureAwait(false);
-            return reports.Select(entry => (mod, entry, status: ReportStatus.Find(file.RootElement, entry.Key)))
+            return reports.Select(entry => (mod, entry, status: Own(file.RootElement, entry.Key)))
                 .Where(r => r.status != null && (r.status.State != r.entry.State || r.status.Messages.Any(m => m.Id > r.entry.Read))).ToList();
         }
         catch (Exception) { return []; }
+    }
+
+    // A report that this version cannot read must not hide the others.
+    private static ReportStatus Own(JsonElement file, string key)
+    {
+        try { return ReportStatus.Find(file, key); }
+        catch (Exception) { return null; }
     }
 
     private static async Task<List<(ReportMod, Entry, ReportStatus)>> FetchAll(List<(ReportMod Mod, List<Entry> Reports)> groups) =>
@@ -124,7 +133,12 @@ internal static class ReportInbox
             }
             if (!check.IsCompleted) return;
             done = true;
-            foreach (var (mod, entry, status) in check.Result) Find.WindowStack.Add(new ReplyWindow(mod, entry, status));
+            foreach (var (mod, entry, status) in check.Result)
+            {
+                if (ReplyWindow.HasNews(entry, status)) Find.WindowStack.Add(new ReplyWindow(mod, entry, status));
+                // The author took a state back. The next one is news again.
+                else if (status.State == "received") MarkRead(entry, status);
+            }
         }
     }
 }

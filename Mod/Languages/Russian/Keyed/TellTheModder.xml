@@ -52,4 +52,6 @@
   <TellTheModder_GitHubAbandoned>Похоже, эта страница GitHub заброшена.</TellTheModder_GitHubAbandoned>
   <TellTheModder_GitHubClosed>Эта страница GitHub не принимает отчёты.</TellTheModder_GitHubClosed>
   <TellTheModder_GitHubState>Последнее изменение: {0}. Открытых issues и pull requests: {1}.</TellTheModder_GitHubState>
+  <TellTheModder_Page>Сообщить на {0}</TellTheModder_Page>
+  <TellTheModder_PageSteps>Открылась страница {0}, текст отчёта скопирован. Щёлкните текстовое поле на странице и нажмите Ctrl+V.\n\nОтчёт увидят все.</TellTheModder_PageSteps>
 </LanguageData>

@@ -30,7 +30,11 @@ internal sealed class ReplyWindow : Window
         closeOnAccept = false;
     }
 
-    // A state that a later server adds has no text here.
+    /// <summary>Whether there is anything to show. A later server may add a state that this version does not know.</summary>
+    internal static bool HasNews(ReportInbox.Entry entry, ReportStatus news) =>
+        news.Messages.Any(m => m.Id > entry.Read) || news.State != entry.State && State(news).Length > 0;
+
+    // "received" and a state that a later server adds have no text here.
     private static string State(ReportStatus news) => news.State == "fixed" && news.Version != null
         ? Tr("State_fixedIn", news.Version)
         : ("TellTheModder_State_" + news.State).CanTranslate() ? Tr("State_" + news.State) : "";

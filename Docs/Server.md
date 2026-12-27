@@ -39,8 +39,6 @@ Cloudflare puts a copy of the server code into your GitHub account. It is a seco
 
 The script asks for the repository and the token, opens Cloudflare in the browser for the sign-in, and does the rest.
 
-To update the server later, download the new version and run `node setup.mjs --update`. Reports, settings and the token stay.
-
 ## C. Your own computer
 
 The computer must always be on, with ports 80 and 443 open, and a domain must point to it. The game sends reports only to `https` addresses.
@@ -61,8 +59,6 @@ The computer must always be on, with ports 80 and 443 open, and a domain must po
 4. Open `https://reports.example.com`. The page says that the server is ready, or which step is missing.
 
 Caddy, a small web server, starts together with the report server and gets the certificate itself. If you already have a web server, run `docker compose up -d server` and forward your domain to `127.0.0.1:8787`. Your web server must add the header `X-Forwarded-For`, otherwise all players share one daily limit.
-
-To update, replace the folder but keep `.env`, then run `docker compose up -d --build`. The reports are in the Docker volume `reports`.
 
 Without Docker, `npm start` in the folder `Server` does the same as `docker compose up -d server`. It needs only Node.js and keeps the reports in the folder `data`.
 
@@ -108,14 +104,23 @@ Players see the state of their report. It follows from the issue:
 |---|---|---|
 | `PER_SENDER_DAILY` | 5 | Reports from one player in a day |
 | `TOTAL_DAILY` | 200 | Reports in a day |
-| `ARCHIVE_BYTES` | 10485760 | Largest file of a report. The game sends at most 10 MB |
+| `ARCHIVE_BYTES` | 10485760 | Largest file of a report. The game leaves out the save if the file would be larger |
 | `ARCHIVE_DAYS` | 90 | Days until the files of a report are deleted |
 
-After the button, change them in the settings of the Worker on Cloudflare. In the other two ways write them into `.env` and run the command again.
+After the button, add them as variables in the settings of the Worker on Cloudflare. In the other two ways write them into `.env` and run the command again.
 
 The free storage of Cloudflare holds 1 GB, about a hundred reports of the largest size. When it is full, reports still arrive, but without files.
 
 If the server refuses reports, the game says so before the player sends anything and offers GitHub or Steam.
+
+## Update
+
+A server never has to be updated: the mod works with every version of it. When a new version has something for you, the server opens an issue in your reports repository. It looks once a day at a file of our repository on GitHub and sends nothing about you or your players.
+
+[Download this repository](https://github.com/umanamente/tell-the-modder/archive/refs/heads/main.zip) again. Reports, settings and the token stay.
+
+- **Cloudflare:** run `node setup.mjs --update` in the folder `Server`. This also works after the button if you kept the name `tell-the-modder`.
+- **Your own computer:** replace the folder `Server` but keep `.env`, then run `docker compose up -d --build`. The reports are in the Docker volume `reports`.
 
 ## Your duties
 
