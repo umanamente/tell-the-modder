@@ -2,7 +2,7 @@
 
 With a server of your own, players send a report with one button and read your answer in the game. The server brings each report to you: as an issue in your private GitHub repository, or as a message in Telegram, Discord or your mailbox. It runs on the free plan of Cloudflare, without a payment card, or on a computer of your own. One server can serve all your mods.
 
-![The way of a report from the player to the author and back](reports.svg)
+![The way of a report from the player to the author and back](https://umanamente.github.io/tell-the-modder/journey/english.svg)
 
 ## Choose where reports arrive
 

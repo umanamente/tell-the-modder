@@ -24,6 +24,7 @@ jobs:
       - run: node Tools/steam.mjs  # Site/steam/, the texts of the Workshop page to copy
       - run: npm ci --prefix Tools/pictures --no-audit --no-fund
       - run: node Tools/pictures/draw.mjs  # Site/steam/<language>.svg, the picture in these texts
+      - run: node Tools/pictures/journey.mjs  # Site/journey/<language>.svg, the way of a report
       - uses: actions/upload-pages-artifact@v5
         with:
           path: Site

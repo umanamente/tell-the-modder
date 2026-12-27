@@ -30,6 +30,10 @@ node Tools/pictures/draw.mjs
 
 The program stops if a caption does not fit or a font lacks a letter. The home page publishes the pictures at `/steam/<language>.svg`, and the texts link to them there. Merge into `main` before you paste new texts, or Steam shows an empty place.
 
+## The way of a report
+
+`Tools/pictures/journey.mjs` draws the way of a report from the player to the author in every language, from the texts `journey.…`. The home page publishes it at `/journey/<language>.svg`, and the guides show the English one. The signs of the services come from [Simple Icons](https://simpleicons.org).
+
 ## Copy to Steam
 
 `node Tools/steam.mjs` checks the texts and writes `Site/steam/index.html`. Open it, or the same page at `/steam/` of the home page. It copies each text and opens the right form on Steam. You paste and save, because Steam does not allow programs to fill in this form.

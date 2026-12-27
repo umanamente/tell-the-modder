@@ -39,8 +39,9 @@ jobs:
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m "docs(steam): translate the changed texts"
           git pull -q --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
-      - name: Check that the captions fit into the picture
+      - name: Check that the texts fit into the pictures
         if: ${{ !cancelled() }}
         run: |
           npm ci --prefix Tools/pictures --no-audit --no-fund
           node Tools/pictures/draw.mjs
+          node Tools/pictures/journey.mjs

@@ -8,6 +8,7 @@
     "@fontsource/noto-sans-sc": "5.3.2",
     "@fontsource/noto-sans-tc": "5.3.2",
     "@fontsource/noto-sans-thai": "5.3.1",
-    "harfbuzzjs": "1.6.4"
+    "harfbuzzjs": "1.6.4",
+    "simple-icons": "16.42.0"
   }
 }
