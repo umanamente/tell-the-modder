@@ -59,14 +59,12 @@ export function issuePage({ id, title, body, state, version, comments }) {
   return page(title, `<h1>${escape(title)}</h1>
 <section>${render(body)}</section>
 ${comments.map(renderComment).join('\n')}
-<section><h2>Answer the player</h2><form method="post"><input type="hidden" name="action" value="reply">
-<label><textarea name="text" required maxlength="4000" aria-label="Answer"></textarea></label>
+<section><h2>Answer the player</h2><form method="post"><input type="hidden" name="action" value="save">
+<label><textarea name="text" maxlength="4000" placeholder="Can stay empty" aria-label="Answer"></textarea></label>
 ${numbers.length > 1 ? `<label>For <select name="report">${options(receivers, '')}</select></label>` : ''}
-<button>Send</button> <small>The player sees the answer in the game, at a start one or two hours later.</small></form></section>
-<section><h2>State</h2><form method="post"><input type="hidden" name="action" value="state">
-<label>The player sees <select name="state">${options(Object.entries(states), state)}</select></label>
+<label>State <select name="state">${options(Object.entries(states), state)}</select></label>
 <label>Fixed in version <input name="version" maxlength="40" value="${escape(version ?? '')}"> <small>can stay empty</small></label>
-<button>Save</button></form></section>
+<button>Send</button> <small>The player sees the answer and the state in the game, at a start one or two hours later.</small></form></section>
 <details><summary>Delete this report</summary><form method="post"><input type="hidden" name="action" value="delete">
 <p>The texts of the players and your answers go away for good. The files of a report go away by themselves.</p><button>Delete</button></form></details>`);
 }

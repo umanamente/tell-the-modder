@@ -214,17 +214,15 @@ async function showIssues(request, context, url, issue) {
 async function change(tracker, issue, form) {
   const text = name => (form.get(name) ?? '').replace(/\r\n?/g, '\n').trim();
   switch (form.get('action')) {
-    case 'reply': {
-      const answer = text('text').slice(0, maxAnswerLength), report = text('report');
-      if (!answer || !/^\d{0,12}$/.test(report)) return false;
+    // One button for both, so a written answer is never lost.
+    case 'save': {
+      const answer = text('text').slice(0, maxAnswerLength), report = text('report'), state = text('state');
+      if (!/^\d{0,12}$/.test(report) || !Object.hasOwn(states, state)) return false;
       // The line feed keeps a number at the start of the answer from being read as the number of a report.
-      await tracker.comment(issue, `/reply${report && ` ${report}`}\n${answer}`);
+      if (answer) await tracker.comment(issue, `/reply${report && ` ${report}`}\n${answer}`);
+      await tracker.setState(issue, state, text('version').slice(0, 40));
       return true;
     }
-    case 'state':
-      if (!Object.hasOwn(states, form.get('state') ?? '')) return false;
-      await tracker.setState(issue, form.get('state'), text('version').slice(0, 40));
-      return true;
     case 'delete':
       await tracker.clear(issue);
       return true;

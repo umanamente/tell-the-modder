@@ -64,8 +64,9 @@ test('Telegram alone is enough: greeting, report, answer on the page, state', as
   const text = await page(address);
   assert.ok(text.includes('&lt;b&gt;belt&lt;/b&gt;') && !text.includes('<b>'));
   const change = form => ask(address, { method: 'POST', body: new URLSearchParams(form) });
-  assert.equal((await change({ action: 'reply', text: '3 belts\r\nare fixed' })).status, 303);
-  assert.equal((await change({ action: 'state', state: 'fixed', version: '2.1' })).status, 303);
+  assert.equal((await change({ action: 'save', text: '3 belts\r\nare fixed', state: 'fixed', version: '2.1' })).status, 303);
+  assert.equal((await change({ action: 'save', text: ' ', state: 'fixed', version: '2.1' })).status, 303);
+  assert.equal((await page(address)).match(/Your answer to/g).length, 1, 'a state needs no answer');
   assert.match(await page(address), /Your answer to all players[^]*3 belts\nare fixed/);
 
   await relay.hourly();
@@ -91,7 +92,7 @@ test('a page opens only with its own key, and refuses what it does not know', as
   assert.equal((await ask(first)).status, 200);
   assert.equal((await ask(first.replace('issues/1', 'issues/2'))).status, 404);
   for (const path of ['/issues', '/issues?key=', '/issues/1', '/issues/99?key=x']) assert.equal((await ask(path)).status, 404);
-  for (const form of [{}, { action: 'reply', text: ' ' }, { action: 'state', state: 'constructor' }, { action: 'reply', text: 'a', report: 'x' }]) {
+  for (const form of [{}, { action: 'save', text: 'a' }, { action: 'save', state: 'constructor' }, { action: 'save', state: 'fixed', text: 'a', report: 'x' }]) {
     assert.equal((await ask(first, { method: 'POST', body: new URLSearchParams(form) })).status, 400);
   }
 });
