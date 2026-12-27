@@ -1,0 +1,41 @@
+name: Steam texts
+
+# Translates the changed texts of the Workshop page and saves them in develop. See Steam/README.md.
+on:
+  push:
+    branches: [develop]
+    paths: [Steam/texts/english.json, Steam/languages.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: steam-texts
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: develop }
+      - name: Translate
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+            echo "::warning title=Not translated::The secret CLAUDE_CODE_OAUTH_TOKEN is missing. See Steam/README.md."
+            node Tools/steam.mjs
+            exit
+          fi
+          npm install --global --no-audit --no-fund @anthropic-ai/claude-code@2.1.358
+          node Tools/steam.mjs --translate
+      # Finished languages are saved also when another one failed.
+      - name: Save in develop
+        if: ${{ !cancelled() }}
+        run: |
+          git add Steam/texts
+          if git diff --cached --quiet; then echo "Nothing has changed."; exit; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m "docs(steam): translate the changed texts"
+          git pull -q --rebase origin develop
+          git push origin HEAD:develop

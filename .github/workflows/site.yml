@@ -3,7 +3,7 @@ name: Home page
 on:
   push:
     branches: [main]
-    paths: [Site/**, .github/workflows/site.yml]
+    paths: [Site/**, Steam/**, Tools/steam.mjs, Mod/Languages/**, .github/workflows/site.yml]
   workflow_dispatch:
 
 permissions:
@@ -21,6 +21,7 @@ jobs:
       url: ${{ steps.publish.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      - run: node Tools/steam.mjs  # Site/steam/, the texts of the Workshop page to copy
       - uses: actions/upload-pages-artifact@v5
         with:
           path: Site

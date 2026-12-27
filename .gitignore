@@ -10,3 +10,4 @@ node_modules/
 .wrangler/
 .env
 /Server/data/
+/Site/steam/

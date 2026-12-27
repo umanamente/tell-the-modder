@@ -25,7 +25,7 @@ cd Server; node --test            # the report server
 | `Server/` | Report server that an author runs on Cloudflare or with Docker |
 | `Docs/` | Guides for authors of other mods |
 | `Site/` | Home page and privacy policy |
-| `Steam/` | Text and pictures of the Workshop page |
+| `Steam/` | Pictures and texts of the Workshop page in 30 languages. See [Steam](Steam/README.md) |
 
 ## License
 
