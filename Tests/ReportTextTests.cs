@@ -114,7 +114,7 @@ public sealed class ReportTextTests
     [Fact]
     public void NamespacesOfTheGameAndLibrariesAreLeftOut() =>
         Assert.Equal(["Farm", "FarmTools.Core"], ReportText.Roots(["Farm.Fields", "Farm", null, "", "Verse", "System.Runtime.CompilerServices",
-            "HarmonyLib", "FarmTools.Core", "FarmTools.Core.UI", "Farm.Fields"]));
+            "HarmonyLib", "Mono.Cecil", "MonoMod.Utils", "Multiplayer.API", "FarmTools.Core", "FarmTools.Core.UI", "Farm.Fields"]));
 
     [Fact]
     public void AModWithoutNamespacesHasNoErrorsOfItsOwn()

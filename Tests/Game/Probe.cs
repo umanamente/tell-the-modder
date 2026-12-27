@@ -37,7 +37,7 @@ public sealed class Probe : GameComponent
 
     public override void GameComponentUpdate()
     {
-        if (delay < 0 || LongEventHandler.AnyEventNowOrWaiting || Find.CurrentMap == null || delay-- > 0) return;
+        if (ManyMods.Active || delay < 0 || LongEventHandler.AnyEventNowOrWaiting || Find.CurrentMap == null || delay-- > 0) return;
         try
         {
             steps ??= Scenario().GetEnumerator();

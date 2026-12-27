@@ -9,4 +9,5 @@
 <mods>
   <mod steam="1508850027" package="Jaxe.RimHUD" github="" name="RimHUD" />
   <mod steam="3658588582" package="MemeGoddess.MedicalTab" github="" name="Medical Tab - Continued" />
+  <mod steam="3861838116" package="umanamente.rimfactoryevolved" github="umanamente/rimfactory-evolved" name="RimFactory Evolved" />
 </mods>

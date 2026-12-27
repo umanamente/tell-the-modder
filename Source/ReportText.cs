@@ -40,12 +40,13 @@ internal static class ReportText
     });
 
     // Compilers and bundled libraries put these into the assembly of a mod.
-    private static readonly string[] Foreign = ["System", "Microsoft", "Verse", "RimWorld", "Unity", "UnityEngine", "HarmonyLib", "Newtonsoft", "JetBrains"];
+    private static readonly string[] Foreign = ["System", "Microsoft", "Verse", "RimWorld", "Unity", "UnityEngine", "HarmonyLib", "Newtonsoft", "JetBrains",
+        "Mono", "MonoMod", "Multiplayer.API"];
 
     /// <summary>The shortest namespaces that cover all given ones, without those of the game and of common libraries.</summary>
     internal static string[] Roots(IEnumerable<string> namespaces)
     {
-        var own = namespaces.Where(name => !string.IsNullOrEmpty(name) && !Foreign.Contains(name.Split('.')[0])).Distinct().ToList();
+        var own = namespaces.Where(name => !string.IsNullOrEmpty(name) && !Foreign.Any(root => name == root || name.StartsWith(root + ".", StringComparison.Ordinal))).Distinct().ToList();
         return [.. own.Where(name => !own.Any(other => name.StartsWith(other + ".", StringComparison.Ordinal))).Order(StringComparer.Ordinal)];
     }
 

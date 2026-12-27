@@ -16,6 +16,10 @@ internal static class ReportMods
     internal static List<ReportMod> All { get; } = [];
     internal static string Folder => Path.Combine(GenFilePaths.SaveDataFolderPath, "TellTheModder");
 
+    /// <summary>Namespaces in more than one mod. They are copies of a library, so an error there does not show whose it is.</summary>
+    internal static HashSet<string> Shared => shared ??= [.. All.SelectMany(mod => mod.Roots).GroupBy(name => name).Where(group => group.Count() > 1).Select(group => group.Key)];
+    private static HashSet<string> shared;
+
     // The assemblies of all mods are loaded by now.
     static ReportMods()
     {

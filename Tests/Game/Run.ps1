@@ -2,7 +2,8 @@
 # Uses no mouse and does not touch the saves or settings of the player. Results: .local/game-test/profile.
 param(
   [Parameter(Mandatory)] [string] $Game,       # folder of RimWorld
-  [string] $Language = 'English'
+  [string] $Language = 'English',
+  [switch] $MyMods                             # run with the mods from Steam that the player has switched on
 )
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path "$PSScriptRoot/../..").Path
@@ -27,9 +28,29 @@ foreach ($mod in 'Farm', 'Plain', 'Broken', 'Quiet') { Copy-Item "$PSScriptRoot/
 New-Item -ItemType Directory -Force "$copy/Mods/TestFarm/Assemblies" | Out-Null
 Copy-Item "$root/artifacts/probe/TellTheModder.Probe.dll" "$copy/Mods/TestFarm/Assemblies"
 
+$expansions = @()
+if ($MyMods) {
+  $mine = ([xml](Get-Content "$env:USERPROFILE/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Config/ModsConfig.xml")).ModsConfigData.activeMods.li
+  $found = @{}
+  foreach ($about in Get-ChildItem "$Game/../../workshop/content/294100/*/About/About.xml") {
+    $meta = ([xml](Get-Content -LiteralPath $about -Raw)).ModMetaData
+    $found["$($meta.packageId)".ToLower()] = $about.Directory.Parent
+  }
+  $mine = @($mine | Where-Object { $found[$_] -and $_ -ne 'brrainz.harmony' })
+  foreach ($mod in $mine) {
+    Copy-Item -LiteralPath $found[$mod].FullName "$copy/Mods/$($found[$mod].Name)" -Recurse
+    # The game knows the Steam page of a local copy only from this file.
+    Set-Content "$copy/Mods/$($found[$mod].Name)/About/PublishedFileId.txt" $found[$mod].Name
+  }
+  $expansions = 'Royalty', 'Biotech', 'Odyssey' | Where-Object { Test-Path "$Game/Data/$_" }
+  foreach ($name in $expansions) { if (-not (Test-Path "$copy/Data/$name")) { Copy-Item "$Game/Data/$name" "$copy/Data/$name" -Recurse } }
+  $expansions = @($expansions | ForEach-Object { 'ludeon.rimworld.' + $_.ToLower() })
+}
+
 $version = (Get-Content "$Game/Version.txt" -Raw).Trim()
 $mods = 'brrainz.harmony', 'ludeon.rimworld', 'umanamente.tellthemodder', 'test.farm', 'test.lamp', 'test.broken', 'test.quiet'
-"<ModsConfigData><version>$version</version><activeMods>$(-join ($mods | ForEach-Object { "<li>$_</li>" }))</activeMods><knownExpansions /></ModsConfigData>" |
+if ($MyMods) { $mods = @('brrainz.harmony', 'ludeon.rimworld') + $expansions + $mine + 'umanamente.tellthemodder', 'test.farm' }
+"<ModsConfigData><version>$version</version><activeMods>$(-join ($mods | ForEach-Object { "<li>$_</li>" }))</activeMods><knownExpansions>$(-join ($expansions | ForEach-Object { "<li>$_</li>" }))</knownExpansions></ModsConfigData>" |
   Set-Content "$profile/Config/ModsConfig.xml" -Encoding UTF8
 $folder = if ($Language -eq 'English') { $Language } else { (Get-ChildItem "$copy/Data/Core/Languages" -Filter "$Language (*").BaseName }
 "<PrefsData><volumeMaster>0</volumeMaster><runInBackground>true</runInBackground><fullscreen>false</fullscreen><devMode>false</devMode><screenWidth>1280</screenWidth><screenHeight>800</screenHeight><langFolderName>$folder</langFolderName></PrefsData>" |
@@ -37,8 +58,8 @@ $folder = if ($Language -eq 'English') { $Language } else { (Get-ChildItem "$cop
 
 $node = Start-Process node -ArgumentList "`"$PSScriptRoot/server.mjs`"", "`"$root/Server`"", "`"$profile/server.log`"" -WindowStyle Hidden -PassThru
 try {
-  $run = Start-Process "$copy/RimWorld.exe" -ArgumentList "`"-savedatafolder=$profile`"", '-NoCrashDialog', '-quicktest', '-logFile', "`"$profile/Player.log`"" -WorkingDirectory $copy -PassThru
-  if (-not $run.WaitForExit(300000)) { Stop-Process -Id $run.Id; throw 'The game did not finish in five minutes' }
+  $run = Start-Process "$copy/RimWorld.exe" -ArgumentList "`"-savedatafolder=$profile`"", '-NoCrashDialog', '-quicktest', $(if ($MyMods) { '-manymods' } else { '-fourmods' }), '-logFile', "`"$profile/Player.log`"" -WorkingDirectory $copy -PassThru
+  if (-not $run.WaitForExit(900000)) { Stop-Process -Id $run.Id; throw 'The game did not finish in 15 minutes' }
 }
 finally { Stop-Process -Id $node.Id -ErrorAction SilentlyContinue }
 if (-not (Test-Path "$profile/result.txt")) { throw "The game ended without a result, see $profile/Player.log" }
