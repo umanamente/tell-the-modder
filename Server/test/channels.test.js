@@ -285,3 +285,19 @@ test('only our own marks become HTML', () => {
   assert.equal(render('### A<b>\n\n````text\n### x\n```\n</details>\n````\n\n[Files](https://a.test/b?c=1&d=2). <i>'),
     '<h3>A&lt;b&gt;</h3>\n<pre>### x\n```\n&lt;/details&gt;</pre>\n<p><a href="https://a.test/b?c=1&amp;d=2">Files</a>. &lt;i&gt;</p>');
 });
+
+test('one report goes to GitHub and to every channel at once, and a dead one stops no other', async () => {
+  const server = await mailServer();
+  try {
+    start({ ...telegram, ...discord, ...webhook, MAIL_SERVER: server.address, MAIL_TO: 'author@farm.test', REPOSITORY: 'owner/reports', GITHUB_TOKEN: 'token' });
+    assert.equal(await accepts(), true);
+    calls = [];
+    const letters = server.letters.length;
+    answers['discord.com'] = () => Response.json({}, { status: 500 });
+    assert.ok((await send()).ok);
+    assert.equal(calls.filter(({ url, data }) => url.endsWith('owner/reports/issues') && data).length, 1);
+    assert.equal(sentTo('sendMessage').length, 1);
+    assert.equal(sentTo('desk.test').length, 1);
+    assert.equal(server.letters.length, letters + 1);
+  } finally { server.close(); }
+});
