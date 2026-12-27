@@ -325,7 +325,8 @@ test('one report goes to GitHub and to every channel at once, and a dead one sto
 test('several places of one kind share the token, and each hears only of its mods', async () => {
   start({ ...telegram, TELEGRAM_MODS: 'Test.Farm, test.mill', TELEGRAM_CHAT_2: '43', TELEGRAM_MODS_2: 'test.rail', DISCORD_WEBHOOK_3: discord.DISCORD_WEBHOOK });
   assert.equal(await accepts(), true);
-  const greetings = sentTo('sendMessage');
+  // The channels work at the same time, so either may be first.
+  const greetings = sentTo('sendMessage').sort((a, b) => a.chat_id - b.chat_id);
   assert.deepEqual(greetings.map(({ chat_id: chat }) => chat), ['42', '43']);
   assert.match(greetings[1].text, /for test\.rail/);
   assert.deepEqual(buttons(greetings[1]), {}, 'the page with all reports is not for one mod');
