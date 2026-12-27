@@ -102,8 +102,8 @@ function picture(language) {
   const play = plate(30, 30, 450, 330, '#8d9465') + `<g clip-path="url(#ground)">${at(30, 30, colony())}</g>` + at(252, 178, panel())
     + `<path d="M30 278H480V342Q480 360 462 360H48Q30 360 30 342Z" fill="${card}"${edge(ink, 3)}/>` + step(1, 'click', 46, 319, 420);
   const pack = plate(520, 30, 450, 330)
-    + item(log, 'log', 546, 92, 580) + item(list, 'mods', 650, 92, 684) + item(photo, 'screenshot', 748, 100, 796) + item(disk, 'save', 879, 106, 912, { fill: soft })
-    + step(2, 'pack', 536, 58, 420) + rect(536, 240, 418, 104, pale, 12) + at(552, 252, parcel(sticker), .66) + say('private', 712, 292, 15, 228, { rows: 4 });
+    + item(log, 'log', 546, 96, 580) + item(list, 'mods', 650, 96, 684) + item(photo, 'screenshot', 748, 104, 796) + item(disk, 'save', 879, 110, 912, { fill: soft })
+    + step(2, 'pack', 536, 63, 420) + rect(536, 240, 418, 104, pale, 12) + at(552, 252, parcel(sticker), .66) + say('private', 712, 292, 15, 228, { rows: 4 });
   const any = plate(30, 440, 370, 380) + step(3, 'any', 46, 474, 340) + at(70, 510, browser())
     + sign(siGithub, 48, 666, 26) + sign(siSteam, 48, 700, 26) + say('page', 90, 696, 16, 300, { rows: 3, weight: 700 })
     + sign(siGoogledrive, 48, 742, 26) + sign(siDropbox, 48, 776, 26) + say('storage', 90, 772, 14.5, 296, { rows: 3, fill: soft });
