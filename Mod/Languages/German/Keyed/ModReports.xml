@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ModReports_Title>Problem melden</ModReports_Title>
+  <ModReports_What>Was ist schiefgelaufen?</ModReports_What>
+  <ModReports_Contact>E-Mail oder Discord (freiwillig)</ModReports_Contact>
+  <ModReports_Steam>Mein Steam-Profil beifügen ({0})</ModReports_Steam>
+  <ModReports_Picture>Bildschirmfoto beifügen</ModReports_Picture>
+  <ModReports_Save>Letzten Spielstand beifügen ({0})</ModReports_Save>
+  <ModReports_Content>Der Bericht enthält das Spielprotokoll, die Modliste, die Einstellungen dieser Mod und Daten der ausgewählten Objekte. Die Namen deines Kontos und deines Computers werden aus dem Protokoll entfernt. Nichts wird gesendet, bevor du eine Schaltfläche drückst.</ModReports_Content>
+  <ModReports_Send>Bericht senden</ModReports_Send>
+  <ModReports_Working>Bitte warten ...</ModReports_Working>
+  <ModReports_GitHub>Auf GitHub melden</ModReports_GitHub>
+  <ModReports_Files>Berichtsdatei anzeigen</ModReports_Files>
+  <ModReports_Sent>Danke! Bericht {0} wurde gesendet.</ModReports_Sent>
+  <ModReports_NoFiles>Die Beschreibung ist angekommen, die beigefügten Dateien nicht.</ModReports_NoFiles>
+  <ModReports_SaveTooLarge>Der Spielstand war zu groß zum Senden.</ModReports_SaveTooLarge>
+  <ModReports_Failed>Der Bericht konnte nicht gesendet werden. Prüfe deine Internetverbindung und versuche es erneut.</ModReports_Failed>
+  <ModReports_Limit>Der Server nimmt heute keine weiteren Berichte an. Versuche es morgen erneut.</ModReports_Limit>
+  <ModReports_NotCreated>Die Berichtsdatei konnte nicht erstellt werden. Prüfe, ob auf dem Datenträger noch Platz ist.</ModReports_NotCreated>
+  <ModReports_Again>Erneut versuchen</ModReports_Again>
+  <ModReports_GitHubSteps>Eine GitHub-Seite und ein Ordner wurden geöffnet.\n\n1. Ziehe die Datei {0} aus dem Ordner auf die Seite.\n2. Drücke auf der Seite „Create“.\n\nDafür brauchst du ein GitHub-Konto, und jeder kann den Bericht sehen.</ModReports_GitHubSteps>
+  <ModReports_FileSaved>Die Berichtsdatei liegt hier:\n{0}</ModReports_FileSaved>
+  <ModReports_SentHint>Wenn der Entwickler antwortet, siehst du es im Hauptmenü des Spiels.</ModReports_SentHint>
+  <ModReports_Checking>Verbindung wird geprüft ...</ModReports_Checking>
+  <ModReports_Unavailable>Direktes Senden geht gerade nicht</ModReports_Unavailable>
+  <ModReports_Discussions>Auf Steam melden</ModReports_Discussions>
+  <ModReports_DiscussionSteps>Die Steam-Seite der Mod wurde geöffnet, und der Text deines Berichts wurde kopiert.\n\n1. Starte eine neue Diskussion.\n2. Klicke in das Textfeld und drücke Strg+V.\n\nJeder kann den Bericht sehen. Steam nimmt keine Dateien an.</ModReports_DiscussionSteps>
+  <ModReports_Reply>Dein Bericht {0}</ModReports_Reply>
+  <ModReports_State_accepted>Das Problem ist bestätigt.</ModReports_State_accepted>
+  <ModReports_State_question>Der Entwickler braucht deine Antwort.</ModReports_State_question>
+  <ModReports_State_fixed>Das Problem ist behoben.</ModReports_State_fixed>
+  <ModReports_State_fixedIn>Das Problem ist in Version {0} der Mod behoben.</ModReports_State_fixedIn>
+  <ModReports_State_declined>Der Entwickler hat entschieden, hier nichts zu ändern.</ModReports_State_declined>
+  <ModReports_State_duplicate>Dieses Problem wurde bereits gemeldet.</ModReports_State_duplicate>
+  <ModReports_Answer>Deine Antwort (freiwillig)</ModReports_Answer>
+  <ModReports_SendAnswer>Antwort senden</ModReports_SendAnswer>
+  <ModReports_AnswerSent>Danke! Deine Antwort wurde gesendet.</ModReports_AnswerSent>
+  <ModReports_AnswerFailed>Die Antwort konnte nicht gesendet werden. Bitte versuche es später erneut.</ModReports_AnswerFailed>
+  <ModReports_SentTo>Der Bericht geht an den Server {1}, den der Entwickler von {0} gewählt hat.</ModReports_SentTo>
+  <ModReports_Choose>Welche Mod hat das Problem?</ModReports_Choose>
+  <ModReports_Errors>Fehler im Protokoll: {0}</ModReports_Errors>
+  <ModReports_NoMods>Keine deiner Mods nimmt auf diesem Weg Berichte an.</ModReports_NoMods>
+</LanguageData>

@@ -1,0 +1,255 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using RimWorld;
+using Steamworks;
+using UnityEngine;
+using Verse;
+using Verse.Steam;
+using static ModReports.ReportUi;
+
+namespace ModReports;
+
+internal sealed class ReportWindow : Window
+{
+    private enum State { Writing, Working, Sent, Saved, Failed }
+    internal const int MaxText = 4000;
+    private const int MaxPictureWidth = 1920;
+    // The first frames stay empty, so the picture shows the colony and not this window.
+    private const int PictureFrame = 2, FirstFrame = 5;
+
+    private readonly ReportMod mod;
+    private readonly CancellationTokenSource cancel = new();
+    private readonly string pictureFile;
+    private readonly string steamName = SteamManager.Initialized ? SteamFriends.GetPersonaName() : null;
+    private readonly FileInfo save = ReportData.LastSave;
+    private readonly bool hasError;
+    private readonly bool inColony = Current.ProgramState == ProgramState.Playing;
+    private int frame;
+    private State state;
+    private string what = "", contact = "", message = "";
+    private bool withPicture, withSave, withSteam;
+    private readonly Task<bool> accepted;
+    private Task<Action> work;
+
+    internal ReportWindow(ReportMod mod)
+    {
+        this.mod = mod;
+        pictureFile = Path.Combine(mod.Folder, "screen.png");
+        hasError = mod.Errors().Any();
+        var token = cancel.Token;
+        accepted = Task.Run(() => ReportServer.Accepts(mod, token));
+        withPicture = inColony;
+        frame = inColony ? 0 : FirstFrame;
+        doCloseX = forcePause = absorbInputAroundWindow = true;
+        // Enter starts a new line in the text.
+        closeOnAccept = false;
+        Hide(frame < FirstFrame);
+    }
+
+    /// <summary>Closes the settings and opens the report over the colony.</summary>
+    internal static void Open(ReportMod mod)
+    {
+        foreach (var window in Find.WindowStack.Windows.ToList())
+            if (window is Dialog_ModSettings or Dialog_Options) window.Close(false);
+        if (Current.ProgramState == ProgramState.Playing) Find.MainTabsRoot.EscapeCurrentTab(false);
+        Find.WindowStack.Add(new ReportWindow(mod));
+    }
+
+    public override Vector2 InitialSize => new(Math.Min(680f, UI.screenWidth - 20f), Math.Min(600f, UI.screenHeight - 20f));
+
+    private void Hide(bool hidden) => (doWindowBackground, drawShadow, doCloseX) = (!hidden, !hidden, !hidden);
+
+    public override void WindowUpdate()
+    {
+        base.WindowUpdate();
+        if (frame >= FirstFrame) return;
+        if (++frame == PictureFrame)
+        {
+            Directory.CreateDirectory(mod.Folder);
+            File.Delete(pictureFile);
+            ScreenCapture.CaptureScreenshot(pictureFile);
+        }
+        if (frame == FirstFrame) Hide(false);
+    }
+
+    public override void PostClose()
+    {
+        base.PostClose();
+        cancel.Cancel();
+        if (File.Exists(pictureFile)) File.Delete(pictureFile);
+    }
+
+    public override void DoWindowContents(Rect inRect)
+    {
+        if (frame < FirstFrame) return;
+        if (work is { IsCompleted: true })
+        {
+            var done = work;
+            work = null;
+            if (done.IsCompletedSuccessfully) done.Result();
+            else Fail(done.Exception?.InnerException);
+        }
+        Label(new Rect(0, 0, inRect.width - 30, 34), Tr("Title") + ": " + mod.Name, Paper, GameFont.Medium);
+        var body = new Rect(0, 42, inRect.width, inRect.height - 42);
+        if (state is State.Writing or State.Working) DrawForm(body);
+        else DrawResult(body);
+    }
+
+    private void DrawForm(Rect r)
+    {
+        const float row = 28, buttons = 40;
+        bool busy = state == State.Working;
+        float y = r.y;
+        Label(new Rect(r.x, y, r.width, 24), Tr("What"), Paper);
+        y += 26;
+        float below = 34 + row * 3 + 80 + buttons * 2 + 20;
+        var area = new Rect(r.x, y, r.width, Math.Max(60, r.yMax - y - below));
+        string typed = Widgets.TextArea(area, what, busy);
+        if (!busy) what = typed.Length > MaxText ? typed[..MaxText] : typed;
+        y = area.yMax + 6;
+        Label(new Rect(r.x, y, r.width * .5f, 28), Tr("Contact"), Dim);
+        string name = Widgets.TextField(new Rect(r.x + r.width * .5f, y, r.width * .5f, 28), contact, 100);
+        if (!busy) contact = name;
+        y += 34;
+        if (steamName != null) Option(new Rect(r.x, y, r.width, row), Tr("Steam", steamName), ref withSteam, busy);
+        y += row;
+        if (inColony) Option(new Rect(r.x, y, r.width, row), Tr("Picture"), ref withPicture, busy);
+        y += row;
+        if (save != null) Option(new Rect(r.x, y, r.width, row), Tr("Save", Path.GetFileNameWithoutExtension(save.Name)), ref withSave, busy);
+        y += row;
+        Label(new Rect(r.x, y, r.width, 80), Content(), Dim, GameFont.Tiny, TextAnchor.UpperLeft, true);
+
+        bool ready = !busy && (what.Trim().Length > 0 || hasError);
+        y = r.yMax - buttons * 2 - 8;
+        bool accepts = accepted is { IsCompletedSuccessfully: true, Result: true };
+        string label = busy ? "Working" : !accepted.IsCompleted ? "Checking" : accepts ? "Send" : "Unavailable";
+        bool other = accepted.IsCompleted && !accepts;
+        // A mod without a server has only the other ways, so it shows no button that never works.
+        if (mod.Config.Server != null && Button(new Rect(r.x, y, r.width, buttons), Tr(label), ready && accepts, ready && accepts)) Start(null);
+        y += buttons + 8;
+        var ways = new List<(string Label, Action<ReportData> Next)>();
+        if (mod.Config.Issues != null) ways.Add(("GitHub", OpenGitHub));
+        if (mod.Discussions != null) ways.Add(("Discussions", OpenDiscussions));
+        ways.Add(("Files", ShowFiles));
+        float width = (r.width - 8 * (ways.Count - 1)) / ways.Count;
+        for (int i = 0; i < ways.Count; i++)
+        {
+            bool file = ways[i].Label == "Files";
+            if (Button(new Rect(r.x + (width + 8) * i, y, width, buttons), Tr(ways[i].Label), !file && ready && other, file ? !busy : ready)) Start(ways[i].Next);
+        }
+    }
+
+    // The player must know who receives the log before pressing the button.
+    private string Content() => (mod.Config.Server == null ? "" : Tr("SentTo", mod.Name, new Uri(mod.Config.Server).Host) + " ") + Tr("Content");
+
+    private static void Option(Rect r, string label, ref bool value, bool busy)
+    {
+        if (Check(new Rect(r.x, r.y + 3, 22, 22), value) && !busy) value = !value;
+        Label(new Rect(r.x + 32, r.y, r.width - 32, r.height), label, Paper);
+        if (!busy && Widgets.ButtonInvisible(new Rect(r.x + 32, r.y, r.width - 32, r.height))) value = !value;
+    }
+
+    private void DrawResult(Rect r)
+    {
+        Label(new Rect(r.x, r.y + 20, r.width, r.height - 140), message, state == State.Failed ? Amber : Paper, GameFont.Small, TextAnchor.UpperLeft, true);
+        const float height = 40;
+        float half = (r.width - 8) / 2;
+        if (state == State.Failed)
+        {
+            if (Button(new Rect(r.x, r.yMax - height * 2 - 8, half, height), Tr("Again"), true)) state = State.Writing;
+            if (mod.Config.Issues != null && Button(new Rect(r.x + half + 8, r.yMax - height * 2 - 8, half, height), Tr("GitHub"))) Start(OpenGitHub);
+        }
+        if (Button(new Rect(r.x, r.yMax - height, r.width, height), "CloseButton".Translate(), state != State.Failed)) Close();
+    }
+
+    /// <summary>Collects the report now and packs it in the background. Then runs the next step here, or sends the report if there is none.</summary>
+    private void Start(Action<ReportData> next)
+    {
+        var data = ReportData.Collect(mod, what, contact, withSteam, withPicture ? Picture() : null, withSave);
+        state = State.Working;
+        var token = cancel.Token;
+        work = Task.Run(async () =>
+        {
+            bool complete = data.Pack();
+            if (next != null) return () => next(data);
+            var receipt = await ReportServer.Send(data, token).ConfigureAwait(false);
+            return (Action)(() =>
+            {
+                ReportInbox.Add(mod, receipt.Id, receipt.Key);
+                Finish(State.Sent, Tr("Sent", receipt.Id) + "\n\n" + Tr("SentHint") +
+                    (!receipt.Files ? "\n\n" + Tr("NoFiles") : complete ? "" : "\n\n" + Tr("SaveTooLarge")));
+            });
+        }, token);
+    }
+
+    private void Finish(State result, string text) => (state, message) = (result, text);
+
+    private void Fail(Exception e)
+    {
+        Finish(State.Failed, Tr(e switch
+        {
+            ReportServer.LimitException => "Limit",
+            IOException or UnauthorizedAccessException => "NotCreated",
+            _ => "Failed"
+        }));
+        if (e != null) Log.Message($"{ReportMods.Prefix}The report was not finished. {e.GetType().Name}: {e.Message}");
+    }
+
+    private void OpenGitHub(ReportData data)
+    {
+        Application.OpenURL(mod.Folder);
+        Application.OpenURL(ReportText.IssueAddress(mod.Config.Issues, Path.GetFileName(mod.Archive), data.What, data.Facts, data.FirstError));
+        Finish(State.Saved, Tr("GitHubSteps", Path.GetFileName(mod.Archive)));
+    }
+
+    private void OpenDiscussions(ReportData data)
+    {
+        GUIUtility.systemCopyBuffer = ReportText.Discussion(data.What, data.Facts, data.FirstError);
+        SteamUtility.OpenUrl(mod.Discussions);
+        Finish(State.Saved, Tr("DiscussionSteps"));
+    }
+
+    private void ShowFiles(ReportData data)
+    {
+        Application.OpenURL(mod.Folder);
+        Finish(State.Saved, Tr("FileSaved", mod.Archive));
+    }
+
+    private byte[] Picture()
+    {
+        if (!File.Exists(pictureFile)) return null;
+        var full = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+        RenderTexture small = null;
+        Texture2D result = null;
+        var active = RenderTexture.active;
+        try
+        {
+            if (!full.LoadImage(File.ReadAllBytes(pictureFile))) return null;
+            if (full.width <= MaxPictureWidth) return full.EncodeToJPG(85);
+            int height = full.height * MaxPictureWidth / full.width;
+            small = RenderTexture.GetTemporary(MaxPictureWidth, height, 0);
+            UnityEngine.Graphics.Blit(full, small);
+            RenderTexture.active = small;
+            result = new Texture2D(MaxPictureWidth, height, TextureFormat.RGB24, false);
+            result.ReadPixels(new Rect(0, 0, MaxPictureWidth, height), 0, 0);
+            result.Apply();
+            return result.EncodeToJPG(85);
+        }
+        catch (Exception e)
+        {
+            Log.Warning($"{ReportMods.Prefix}The report has no picture. {e.Message}");
+            return null;
+        }
+        finally
+        {
+            RenderTexture.active = active;
+            if (small != null) RenderTexture.ReleaseTemporary(small);
+            UnityEngine.Object.Destroy(full);
+            if (result != null) UnityEngine.Object.Destroy(result);
+        }
+    }
+}

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ModReports_Title>문제 신고</ModReports_Title>
+  <ModReports_What>무엇이 잘못되었나요?</ModReports_What>
+  <ModReports_Contact>이메일 또는 Discord(선택 사항)</ModReports_Contact>
+  <ModReports_Steam>내 Steam 프로필 첨부({0})</ModReports_Steam>
+  <ModReports_Picture>스크린샷 첨부</ModReports_Picture>
+  <ModReports_Save>최근 저장 파일 첨부({0})</ModReports_Save>
+  <ModReports_Content>신고에는 게임 로그, 모드 목록, 이 모드의 설정, 선택한 대상의 정보가 포함됩니다. 로그에서 계정 이름과 컴퓨터 이름은 제거됩니다. 버튼을 누르기 전에는 아무것도 전송되지 않습니다.</ModReports_Content>
+  <ModReports_Send>신고 보내기</ModReports_Send>
+  <ModReports_Working>잠시 기다려 주세요...</ModReports_Working>
+  <ModReports_GitHub>GitHub에서 신고</ModReports_GitHub>
+  <ModReports_Files>신고 파일 보기</ModReports_Files>
+  <ModReports_Sent>감사합니다! 신고 {0}을(를) 보냈습니다.</ModReports_Sent>
+  <ModReports_NoFiles>설명은 전달되었지만 첨부 파일은 전달되지 않았습니다.</ModReports_NoFiles>
+  <ModReports_SaveTooLarge>저장 파일이 너무 커서 보내지 못했습니다.</ModReports_SaveTooLarge>
+  <ModReports_Failed>신고를 보내지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.</ModReports_Failed>
+  <ModReports_Limit>오늘은 서버가 더 이상 신고를 받지 않습니다. 내일 다시 시도하세요.</ModReports_Limit>
+  <ModReports_NotCreated>신고 파일을 만들지 못했습니다. 디스크에 여유 공간이 있는지 확인해 주세요.</ModReports_NotCreated>
+  <ModReports_Again>다시 시도</ModReports_Again>
+  <ModReports_GitHubSteps>GitHub 페이지와 폴더가 열렸습니다.\n\n1. 폴더에 있는 {0} 파일을 페이지로 끌어다 놓으세요.\n2. 페이지에서 "Create"를 누르세요.\n\nGitHub 계정이 필요하며, 신고 내용은 누구나 볼 수 있습니다.</ModReports_GitHubSteps>
+  <ModReports_FileSaved>신고 파일 위치:\n{0}</ModReports_FileSaved>
+  <ModReports_SentHint>개발자가 답변하면 게임의 메인 메뉴에 표시됩니다.</ModReports_SentHint>
+  <ModReports_Checking>연결 확인 중...</ModReports_Checking>
+  <ModReports_Unavailable>지금은 직접 전송이 되지 않습니다</ModReports_Unavailable>
+  <ModReports_Discussions>Steam에서 신고</ModReports_Discussions>
+  <ModReports_DiscussionSteps>모드의 Steam 페이지가 열렸고 신고 내용이 복사되었습니다.\n\n1. 새 토론을 시작하세요.\n2. 입력란을 클릭하고 Ctrl+V를 누르세요.\n\n신고 내용은 누구나 볼 수 있습니다. Steam에는 파일을 첨부할 수 없습니다.</ModReports_DiscussionSteps>
+  <ModReports_Reply>내 신고 {0}</ModReports_Reply>
+  <ModReports_State_accepted>문제가 확인되었습니다.</ModReports_State_accepted>
+  <ModReports_State_question>개발자가 답변을 기다리고 있습니다.</ModReports_State_question>
+  <ModReports_State_fixed>문제가 해결되었습니다.</ModReports_State_fixed>
+  <ModReports_State_fixedIn>모드 {0} 버전에서 문제가 해결되었습니다.</ModReports_State_fixedIn>
+  <ModReports_State_declined>개발자가 이 부분을 변경하지 않기로 했습니다.</ModReports_State_declined>
+  <ModReports_State_duplicate>이미 신고된 문제입니다.</ModReports_State_duplicate>
+  <ModReports_Answer>내 답변(선택 사항)</ModReports_Answer>
+  <ModReports_SendAnswer>답변 보내기</ModReports_SendAnswer>
+  <ModReports_AnswerSent>감사합니다! 답변을 보냈습니다.</ModReports_AnswerSent>
+  <ModReports_AnswerFailed>답변을 보내지 못했습니다. 나중에 다시 시도해 주세요.</ModReports_AnswerFailed>
+  <ModReports_SentTo>신고는 {0} 개발자가 선택한 서버 {1}(으)로 전송됩니다.</ModReports_SentTo>
+  <ModReports_Choose>어떤 모드에 문제가 있나요?</ModReports_Choose>
+  <ModReports_Errors>로그의 오류: {0}</ModReports_Errors>
+  <ModReports_NoMods>이 방식으로 신고를 받는 모드가 없습니다.</ModReports_NoMods>
+</LanguageData>

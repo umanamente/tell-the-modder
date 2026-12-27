@@ -1,0 +1,227 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.IO.Compression;
+using System.Linq;
+using System.Text;
+using HarmonyLib;
+using RimWorld;
+using Steamworks;
+using UnityEngine;
+using Verse;
+
+namespace ModReports;
+
+/// <summary>
+/// Everything a report contains. <see cref="Collect"/> reads the game on the main thread.
+/// <see cref="Pack"/> reads and compresses files and may run on another thread.
+/// </summary>
+internal sealed class ReportData
+{
+    // The server refuses larger files.
+    internal const long MaxArchive = 10 * 1024 * 1024;
+    private const int MaxMachine = 40000;
+
+    /// <summary>The mod that the report is about.</summary>
+    internal ReportMod About { get; private init; }
+    internal string What { get; private set; }
+    internal string Contact { get; private set; }
+    internal string Steam { get; private set; }
+    internal string Mod { get; private set; }
+    internal string Game { get; private set; }
+    internal string System { get; private set; }
+    internal string Language { get; private set; }
+    internal string Selected { get; private set; }
+    internal string FirstError { get; private set; }
+    internal string Fingerprint { get; private set; }
+    internal string Summary { get; private set; }
+    internal string SavePath { get; private set; }
+    private byte[] picture;
+    private readonly Dictionary<string, string> texts = [];
+    private string log, settings, crashes;
+
+    internal static FileInfo LastSave => GenFilePaths.AllSavedGameFiles.FirstOrDefault();
+
+    internal string Facts => $"{About.Name} {Mod}, RimWorld {Game}, {System}, {LoadedModManager.RunningModsListForReading.Count} mods";
+
+    private static string Clean(string text) => ReportText.Clean(text, Environment.UserName, Environment.MachineName);
+
+    internal static ReportData Collect(ReportMod mod, string what, string contact, bool withSteam, byte[] picture, bool withSave)
+    {
+        var error = mod.Errors().FirstOrDefault();
+        string errorText = error == null ? "" : Clean(error.text + "\n" + error.StackTrace);
+        var selected = Current.ProgramState == ProgramState.Playing
+            ? Find.Selector.SelectedObjects.OfType<Thing>().Where(b => b.Spawned).Take(3).ToList() : [];
+        var data = new ReportData
+        {
+            About = mod,
+            What = what.Trim(),
+            Contact = contact.Trim(),
+            Steam = withSteam ? $"{SteamFriends.GetPersonaName()} https://steamcommunity.com/profiles/{SteamUser.GetSteamID()}" : "",
+            Mod = mod.Version,
+            Game = VersionControl.CurrentVersionStringWithRev,
+            System = SystemInfo.operatingSystem,
+            Language = LanguageDatabase.activeLanguage?.folderName ?? "",
+            Selected = string.Join(", ", selected.Select(b => $"{b.def.defName} {b.Position}")),
+            FirstError = ReportText.Shorten(errorText, 4000, 1000),
+            Fingerprint = ReportText.Fingerprint(errorText, mod.Namespaces),
+            SavePath = withSave ? LastSave?.FullName : null,
+            picture = picture,
+            log = Application.consoleLogPath,
+            crashes = Path.Combine(Application.persistentDataPath, "Crashes"),
+            settings = GenFilePaths.ConfigFolderPath
+        };
+        var summary = new StringBuilder();
+        data.Section(summary, "Game", data.GameFacts);
+        data.Section(summary, "Errors", data.Errors);
+        data.Section(summary, "Other mods that change the same methods", data.SharedPatches);
+        foreach (var thing in selected) data.Section(summary, thing.def.defName, () => Describe(thing));
+        data.texts["report.txt"] = $"{data.What}\n\n{data.Facts}\n\n{summary}";
+        data.texts["mods.txt"] = Mods();
+        data.Summary = ReportText.Shorten(summary.ToString(), 15000, 4000);
+        return data;
+    }
+
+    // A report about a broken game must not fail because one part of the game is broken.
+    private void Section(StringBuilder text, string title, Func<string> content)
+    {
+        string value;
+        try { value = content(); }
+        catch (Exception e) { value = "Could not read: " + e; }
+        text.Append("== ").Append(title).Append(" ==\n").Append(Clean(value)).Append("\n\n");
+    }
+
+    private string GameFacts()
+    {
+        var text = new StringBuilder();
+        text.Append("Expansions: ").AppendJoin(", ", ModsConfig.ActiveModsInLoadOrder.Where(m => m.Official && !m.IsCoreMod).Select(m => m.Name)).Append('\n');
+        text.Append($"Graphics: {SystemInfo.graphicsDeviceName}, {Screen.width}x{Screen.height}, UI scale {Prefs.UIScale}\n");
+        text.Append($"Developer mode: {Prefs.DevMode}\n\n{About.Name}: ").Append(About.Facts()).Append('\n');
+        if (Current.ProgramState != ProgramState.Playing) return text.Append("No colony is loaded\n").ToString();
+        text.Append($"Tick {Find.TickManager.TicksGame}, colony started in {Find.TickManager.gameStartAbsTick}\n");
+        foreach (var map in Find.Maps)
+            text.Append($"Map {map.uniqueID}: {map.Size.x}x{map.Size.z}, {map.Biome?.defName}, {map.mapPawns.FreeColonistsSpawnedCount} colonists, " +
+                        $"{map.listerThings.AllThings.Count} things, {map.listerBuildings.allBuildingsColonist.Count} buildings\n");
+        return text.ToString();
+    }
+
+    private string Errors()
+    {
+        var problems = Log.Messages.Where(m => m.type != LogMessageType.Message).ToList();
+        var text = new StringBuilder($"{problems.Count} errors and warnings are still in the game's list\n");
+        foreach (var message in problems.OrderByDescending(About.Owns).Take(25))
+            text.Append($"[{message.type}, {message.repeats}x] {ReportText.Shorten(message.text, 1200, 300)}\n")
+                .Append(message.type == LogMessageType.Error ? ReportText.Shorten(message.StackTrace, 1500, 0) + "\n" : "");
+        return text.ToString();
+    }
+
+    // Two mods in one method are the usual cause of a conflict.
+    private string SharedPatches()
+    {
+        var own = About.Assemblies;
+        var lines = new List<string>();
+        foreach (var method in Harmony.GetAllPatchedMethods())
+        {
+            if (Harmony.GetPatchInfo(method) is not { } info) continue;
+            var patches = info.Prefixes.Concat(info.Postfixes).Concat(info.Transpilers).Concat(info.Finalizers)
+                .ToLookup(patch => own.Contains(patch.PatchMethod.DeclaringType?.Assembly), patch => patch.owner);
+            if (patches[true].Any() && patches[false].Any())
+                lines.Add($"{method.DeclaringType?.FullName}.{method.Name}: {string.Join(", ", patches[false].Distinct())}");
+        }
+        return lines.Count == 0 ? "none" : string.Join("\n", lines.Order(StringComparer.Ordinal).Take(200));
+    }
+
+    private static string Describe(Thing thing)
+    {
+        var text = new StringBuilder($"{thing.LabelCap}, map {thing.Map.uniqueID}, {thing.Position}, rotation {thing.Rotation.AsInt}\n");
+        if (thing.TryGetComp<CompPowerTrader>() is { } power)
+            text.Append($"Power: {(power.PowerOn ? "on" : "off")}, {power.PowerOutput} W\n");
+        text.Append(thing.GetInspectString()).Append("\n\nCells around it:\n");
+        foreach (var cell in thing.OccupiedRect().ExpandedBy(1).ClipInsideMap(thing.Map))
+        {
+            var others = cell.GetThingList(thing.Map).Where(t => t != thing).Take(8).Select(t => $"{t.def.defName} x{t.stackCount}").ToList();
+            if (others.Count > 0) text.Append(cell).Append(": ").AppendJoin(", ", others).Append('\n');
+        }
+        // The saved state of a full archive takes seconds to write and says nothing new.
+        if ((thing as IThingHolder)?.GetDirectlyHeldThings()?.Count > 200) return text.ToString();
+        return text.Append("\nSaved state:\n").Append(ReportText.Shorten(Scribe.saver.DebugOutputFor(thing), MaxMachine, 0)).ToString();
+    }
+
+    private static string Mods() => string.Join("\n", LoadedModManager.RunningModsListForReading.Select((mod, index) =>
+        $"{index + 1}. {mod.Name} | {mod.PackageIdPlayerFacing} | {mod.ModMetaData?.ModVersion} | " +
+        (mod.ModMetaData?.OnSteamWorkshop == true ? "Workshop " + mod.ModMetaData.GetPublishedFileId() : mod.ModMetaData?.Source.ToString())));
+
+    /// <summary>Writes the zip file. Returns false when the save had to be left out because of its size.</summary>
+    internal bool Pack()
+    {
+        Directory.CreateDirectory(About.Folder);
+        AddLog();
+        foreach (var file in Directory.Exists(settings) ? Directory.GetFiles(settings, $"Mod_{About.Content.FolderName}_*.xml") : [])
+            texts["settings/" + Path.GetFileName(file)] = Clean(ReadShared(file, 500000, 0));
+        AddCrash();
+        Write(SavePath);
+        if (SavePath == null || new FileInfo(About.Archive).Length <= MaxArchive) return true;
+        Write(null);
+        return false;
+    }
+
+    private void AddLog()
+    {
+        if (File.Exists(log)) texts["Player.log"] = Clean(ReadShared(log, 1_000_000, 3_000_000));
+    }
+
+    // RimWorld 1.7 writes a zip for each crash. Its memory dump can contain anything, so only two texts are taken.
+    private void AddCrash()
+    {
+        if (!Directory.Exists(crashes)) return;
+        var latest = new DirectoryInfo(crashes).GetFiles("*.zip").MaxBy(f => f.LastWriteTimeUtc);
+        if (latest == null || latest.LastWriteTimeUtc < DateTime.UtcNow.AddDays(-2)) return;
+        try
+        {
+            using var zip = ZipFile.OpenRead(latest.FullName);
+            foreach (string name in new[] { "summary.txt", "Player.log" })
+            {
+                if (zip.GetEntry(name) is not { } entry) continue;
+                using var reader = new StreamReader(entry.Open());
+                texts["crash/" + name] = Clean(ReportText.Shorten(reader.ReadToEnd(), 1_000_000, 1_000_000));
+            }
+        }
+        catch (Exception e) when (e is IOException or InvalidDataException) { texts["crash/error.txt"] = Clean(e.Message); }
+    }
+
+    private void Write(string save)
+    {
+        using var zip = new ZipArchive(File.Create(About.Archive), ZipArchiveMode.Create);
+        foreach (var (name, text) in texts)
+        {
+            using var writer = new StreamWriter(zip.CreateEntry(name).Open());
+            writer.Write(text);
+        }
+        if (picture != null)
+        {
+            using var stream = zip.CreateEntry("screenshot.jpg", CompressionLevel.NoCompression).Open();
+            stream.Write(picture);
+        }
+        if (save == null) return;
+        using var source = new FileStream(save, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+        using var target = zip.CreateEntry("save.rws").Open();
+        source.CopyTo(target);
+    }
+
+    // The game keeps its log open, and a log of a broken game can take gigabytes.
+    private static string ReadShared(string path, int head, int tail)
+    {
+        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        if (stream.Length <= head + tail)
+        {
+            using var reader = new StreamReader(stream);
+            return reader.ReadToEnd();
+        }
+        var buffer = new byte[head + tail];
+        stream.ReadExactly(buffer, 0, head);
+        long skipped = stream.Length - head - tail;
+        stream.Seek(-tail, SeekOrigin.End);
+        stream.ReadExactly(buffer, head, tail);
+        return Encoding.UTF8.GetString(buffer, 0, head) + $"\n\n... {skipped} bytes left out ...\n\n" + Encoding.UTF8.GetString(buffer, head, tail);
+    }
+}

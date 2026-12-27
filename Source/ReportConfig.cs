@@ -1,0 +1,77 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
+using System.Xml;
+using System.Xml.Linq;
+
+namespace ModReports;
+
+/// <summary>
+/// The file About/ModReports.xml of a mod that takes reports. It needs no game, so the unit tests can run it.
+/// A mod without this file is never touched. Docs/Connect.md describes the file for authors.
+/// </summary>
+internal sealed class ReportConfig
+{
+    internal const string FileName = "ModReports.xml";
+
+    /// <summary>Address of the report server, or null. Then the player sends the report on GitHub or Steam.</summary>
+    internal string Server { get; private set; }
+    /// <summary>Public copy of the file with the states of all reports, or null.</summary>
+    internal string Statuses { get; private set; }
+    /// <summary>Address of a new issue on GitHub, or null.</summary>
+    internal string Issues { get; private set; }
+    /// <summary>Address of the discussions, or null. A Workshop mod has them without this line.</summary>
+    internal string Discussions { get; private set; }
+    /// <summary>Namespaces of the mod. Empty means that they are read from its assemblies.</summary>
+    internal string[] Namespaces { get; private set; } = [];
+    /// <summary>Static method "Type:Method" that returns more facts for the report, or null.</summary>
+    internal string Facts { get; private set; }
+    /// <summary>Static method "Type:Method" that tells whether a thing has a problem now, or null.</summary>
+    internal string Warns { get; private set; }
+
+    /// <summary>Reads the file. Mistakes are returned as texts for the author, and the wrong line is ignored.</summary>
+    internal static ReportConfig Parse(string xml, List<string> mistakes)
+    {
+        var config = new ReportConfig();
+        XElement root;
+        try { root = XDocument.Parse(xml).Root; }
+        catch (XmlException e)
+        {
+            mistakes.Add(e.Message);
+            return config;
+        }
+        foreach (var line in root.Elements())
+        {
+            string name = line.Name.LocalName, value = line.Value.Trim();
+            string Take(string result, string rule)
+            {
+                if (result == null) mistakes.Add($"<{name}> {rule}: {value}");
+                return result;
+            }
+            switch (name)
+            {
+                case "server": config.Server = Take(ReportText.ServerAddress(value), "must be an https address"); break;
+                case "statuses": config.Statuses = Take(Https(value), "must be an https address"); break;
+                case "github": config.Issues = Take(NewIssue(value), "must look like https://github.com/owner/repository"); break;
+                case "discussions": config.Discussions = Take(Https(value), "must be an https address"); break;
+                case "facts": config.Facts = Take(Method(value), "must look like Namespace.Type:Method"); break;
+                case "warns": config.Warns = Take(Method(value), "must look like Namespace.Type:Method"); break;
+                case "namespaces": config.Namespaces = [.. line.Elements("li").Select(li => li.Value.Trim()).Where(li => li.Length > 0)]; break;
+                default: mistakes.Add($"<{name}> is unknown"); break;
+            }
+        }
+        return config;
+    }
+
+    private static string Https(string value) =>
+        Uri.TryCreate(value, UriKind.Absolute, out var uri) && uri.Scheme == Uri.UriSchemeHttps ? uri.AbsoluteUri : null;
+
+    private static string NewIssue(string value)
+    {
+        var match = Regex.Match(value, @"^https://github\.com/([\w-]+/[\w.-]+?)(?:\.git)?/?$", RegexOptions.CultureInvariant);
+        return match.Success ? $"https://github.com/{match.Groups[1].Value}/issues/new" : null;
+    }
+
+    private static string Method(string value) => Regex.IsMatch(value, @"^[\w.+]+:\w+$", RegexOptions.CultureInvariant) ? value : null;
+}

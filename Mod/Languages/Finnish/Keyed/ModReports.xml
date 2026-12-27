@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ModReports_Title>Ilmoita ongelmasta</ModReports_Title>
+  <ModReports_What>Mikä meni vikaan?</ModReports_What>
+  <ModReports_Contact>Sähköposti tai Discord (vapaaehtoinen)</ModReports_Contact>
+  <ModReports_Steam>Liitä Steam-profiilini ({0})</ModReports_Steam>
+  <ModReports_Picture>Liitä kuvakaappaus</ModReports_Picture>
+  <ModReports_Save>Liitä viimeisin tallennus ({0})</ModReports_Save>
+  <ModReports_Content>Ilmoitus sisältää pelin lokin, modiluettelon, tämän modin asetukset ja valittujen kohteiden tiedot. Käyttäjätilin ja tietokoneen nimet poistetaan lokista. Mitään ei lähetetä ennen kuin painat painiketta.</ModReports_Content>
+  <ModReports_Send>Lähetä ilmoitus</ModReports_Send>
+  <ModReports_Working>Odota hetki...</ModReports_Working>
+  <ModReports_GitHub>Ilmoita GitHubissa</ModReports_GitHub>
+  <ModReports_Files>Näytä ilmoitustiedosto</ModReports_Files>
+  <ModReports_Sent>Kiitos! Ilmoitus {0} on lähetetty.</ModReports_Sent>
+  <ModReports_NoFiles>Kuvaus saapui perille, mutta liitetiedostot eivät.</ModReports_NoFiles>
+  <ModReports_SaveTooLarge>Tallennus oli liian suuri lähetettäväksi.</ModReports_SaveTooLarge>
+  <ModReports_Failed>Ilmoitusta ei voitu lähettää. Tarkista internetyhteys ja yritä uudelleen.</ModReports_Failed>
+  <ModReports_Limit>Palvelin ei ota tänään vastaan enempää ilmoituksia. Yritä huomenna uudelleen.</ModReports_Limit>
+  <ModReports_NotCreated>Ilmoitustiedostoa ei voitu luoda. Tarkista, että levyllä on vapaata tilaa.</ModReports_NotCreated>
+  <ModReports_Again>Yritä uudelleen</ModReports_Again>
+  <ModReports_GitHubSteps>GitHub-sivu ja kansio on avattu.\n\n1. Vedä tiedosto {0} kansiosta sivulle.\n2. Paina sivulla ”Create”.\n\nTähän tarvitaan GitHub-tili, ja kaikki voivat nähdä ilmoituksen.</ModReports_GitHubSteps>
+  <ModReports_FileSaved>Ilmoitustiedosto on täällä:\n{0}</ModReports_FileSaved>
+  <ModReports_SentHint>Jos kehittäjä vastaa, näet vastauksen pelin päävalikossa.</ModReports_SentHint>
+  <ModReports_Checking>Tarkistetaan yhteyttä...</ModReports_Checking>
+  <ModReports_Unavailable>Suora lähetys ei toimi juuri nyt</ModReports_Unavailable>
+  <ModReports_Discussions>Ilmoita Steamissa</ModReports_Discussions>
+  <ModReports_DiscussionSteps>Modin Steam-sivu on avattu, ja ilmoituksen teksti on kopioitu.\n\n1. Aloita uusi keskustelu.\n2. Napsauta tekstikenttää ja paina Ctrl+V.\n\nKaikki voivat nähdä ilmoituksen. Steam ei ota vastaan tiedostoja.</ModReports_DiscussionSteps>
+  <ModReports_Reply>Ilmoituksesi {0}</ModReports_Reply>
+  <ModReports_State_accepted>Ongelma on vahvistettu.</ModReports_State_accepted>
+  <ModReports_State_question>Kehittäjä tarvitsee vastauksesi.</ModReports_State_question>
+  <ModReports_State_fixed>Ongelma on korjattu.</ModReports_State_fixed>
+  <ModReports_State_fixedIn>Ongelma on korjattu modin versiossa {0}.</ModReports_State_fixedIn>
+  <ModReports_State_declined>Kehittäjä päätti, ettei tähän tehdä muutosta.</ModReports_State_declined>
+  <ModReports_State_duplicate>Tästä ongelmasta on jo ilmoitettu.</ModReports_State_duplicate>
+  <ModReports_Answer>Vastauksesi (vapaaehtoinen)</ModReports_Answer>
+  <ModReports_SendAnswer>Lähetä vastaus</ModReports_SendAnswer>
+  <ModReports_AnswerSent>Kiitos! Vastauksesi on lähetetty.</ModReports_AnswerSent>
+  <ModReports_AnswerFailed>Vastausta ei voitu lähettää. Yritä myöhemmin uudelleen.</ModReports_AnswerFailed>
+  <ModReports_SentTo>Ilmoitus lähetetään palvelimelle {1}, jonka on valinnut modin {0} kehittäjä.</ModReports_SentTo>
+  <ModReports_Choose>Missä modissa ongelma on?</ModReports_Choose>
+  <ModReports_Errors>Virheitä lokissa: {0}</ModReports_Errors>
+  <ModReports_NoMods>Mikään modeistasi ei ota ilmoituksia vastaan tällä tavalla.</ModReports_NoMods>
+</LanguageData>

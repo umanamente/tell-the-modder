@@ -1,0 +1,6 @@
+<ModReports>
+  <server>http://127.0.0.1:8799</server>
+  <github>https://github.com/owner/farm</github>
+  <facts>ModReports.Probe.Farm:Facts</facts>
+  <warns>ModReports.Probe.Farm:HasProblem</warns>
+</ModReports>

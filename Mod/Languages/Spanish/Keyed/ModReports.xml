@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ModReports_Title>Informar de un problema</ModReports_Title>
+  <ModReports_What>¿Qué ha fallado?</ModReports_What>
+  <ModReports_Contact>Correo o Discord (opcional)</ModReports_Contact>
+  <ModReports_Steam>Adjuntar mi perfil de Steam ({0})</ModReports_Steam>
+  <ModReports_Picture>Adjuntar una captura de pantalla</ModReports_Picture>
+  <ModReports_Save>Adjuntar la última partida guardada ({0})</ModReports_Save>
+  <ModReports_Content>El informe incluye el registro del juego, la lista de mods, los ajustes de este mod y los datos de los objetos seleccionados. El nombre de tu cuenta y el de tu ordenador se eliminan del registro. No se envía nada hasta que pulses un botón.</ModReports_Content>
+  <ModReports_Send>Enviar informe</ModReports_Send>
+  <ModReports_Working>Espera, por favor...</ModReports_Working>
+  <ModReports_GitHub>Informar en GitHub</ModReports_GitHub>
+  <ModReports_Files>Mostrar el archivo del informe</ModReports_Files>
+  <ModReports_Sent>¡Gracias! Se ha enviado el informe {0}.</ModReports_Sent>
+  <ModReports_NoFiles>La descripción ha llegado, pero los archivos adjuntos no.</ModReports_NoFiles>
+  <ModReports_SaveTooLarge>La partida guardada era demasiado grande para enviarla.</ModReports_SaveTooLarge>
+  <ModReports_Failed>No se ha podido enviar el informe. Comprueba tu conexión a internet e inténtalo de nuevo.</ModReports_Failed>
+  <ModReports_Limit>El servidor no acepta más informes hoy. Inténtalo mañana.</ModReports_Limit>
+  <ModReports_NotCreated>No se ha podido crear el archivo del informe. Comprueba que haya espacio libre en el disco.</ModReports_NotCreated>
+  <ModReports_Again>Reintentar</ModReports_Again>
+  <ModReports_GitHubSteps>Se han abierto una página de GitHub y una carpeta.\n\n1. Arrastra el archivo {0} de la carpeta a la página.\n2. Pulsa «Create» en la página.\n\nSe necesita una cuenta de GitHub y cualquiera puede ver el informe.</ModReports_GitHubSteps>
+  <ModReports_FileSaved>El archivo del informe está aquí:\n{0}</ModReports_FileSaved>
+  <ModReports_SentHint>Si el desarrollador responde, lo verás en el menú principal del juego.</ModReports_SentHint>
+  <ModReports_Checking>Comprobando la conexión...</ModReports_Checking>
+  <ModReports_Unavailable>El envío directo no funciona ahora</ModReports_Unavailable>
+  <ModReports_Discussions>Informar en Steam</ModReports_Discussions>
+  <ModReports_DiscussionSteps>Se ha abierto la página de Steam del mod y se ha copiado el texto de tu informe.\n\n1. Inicia una nueva discusión.\n2. Haz clic en el campo de texto y pulsa Ctrl+V.\n\nCualquiera puede ver el informe. Steam no admite archivos.</ModReports_DiscussionSteps>
+  <ModReports_Reply>Tu informe {0}</ModReports_Reply>
+  <ModReports_State_accepted>El problema está confirmado.</ModReports_State_accepted>
+  <ModReports_State_question>El desarrollador necesita tu respuesta.</ModReports_State_question>
+  <ModReports_State_fixed>El problema está corregido.</ModReports_State_fixed>
+  <ModReports_State_fixedIn>El problema está corregido en la versión {0} del mod.</ModReports_State_fixedIn>
+  <ModReports_State_declined>El desarrollador ha decidido no cambiar nada aquí.</ModReports_State_declined>
+  <ModReports_State_duplicate>Ya se había informado de este problema.</ModReports_State_duplicate>
+  <ModReports_Answer>Tu respuesta (opcional)</ModReports_Answer>
+  <ModReports_SendAnswer>Enviar respuesta</ModReports_SendAnswer>
+  <ModReports_AnswerSent>¡Gracias! Se ha enviado tu respuesta.</ModReports_AnswerSent>
+  <ModReports_AnswerFailed>No se ha podido enviar la respuesta. Inténtalo más tarde.</ModReports_AnswerFailed>
+  <ModReports_SentTo>El informe se envía al servidor {1}, elegido por el desarrollador de {0}.</ModReports_SentTo>
+  <ModReports_Choose>¿Qué mod tiene el problema?</ModReports_Choose>
+  <ModReports_Errors>Errores en el registro: {0}</ModReports_Errors>
+  <ModReports_NoMods>Ninguno de tus mods recibe informes de esta forma.</ModReports_NoMods>
+</LanguageData>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ModReports_Title>Повідомити про проблему</ModReports_Title>
+  <ModReports_What>Що пішло не так?</ModReports_What>
+  <ModReports_Contact>Пошта або Discord (необов’язково)</ModReports_Contact>
+  <ModReports_Steam>Додати мій профіль Steam ({0})</ModReports_Steam>
+  <ModReports_Picture>Додати знімок екрана</ModReports_Picture>
+  <ModReports_Save>Додати останнє збереження ({0})</ModReports_Save>
+  <ModReports_Content>Звіт містить журнал гри, список модів, налаштування цього мода й дані вибраних об’єктів. Імена вашого облікового запису та комп’ютера вилучаються з журналу. Нічого не надсилається, доки ви не натиснете кнопку.</ModReports_Content>
+  <ModReports_Send>Надіслати звіт</ModReports_Send>
+  <ModReports_Working>Зачекайте...</ModReports_Working>
+  <ModReports_GitHub>Повідомити на GitHub</ModReports_GitHub>
+  <ModReports_Files>Показати файл звіту</ModReports_Files>
+  <ModReports_Sent>Дякуємо! Звіт {0} надіслано.</ModReports_Sent>
+  <ModReports_NoFiles>Опис надійшов, але додані файли надіслати не вдалося.</ModReports_NoFiles>
+  <ModReports_SaveTooLarge>Збереження завелике, його надіслати не вдалося.</ModReports_SaveTooLarge>
+  <ModReports_Failed>Звіт не вдалося надіслати. Перевірте підключення до інтернету й спробуйте ще раз.</ModReports_Failed>
+  <ModReports_Limit>Сьогодні сервер більше не приймає звіти. Спробуйте завтра.</ModReports_Limit>
+  <ModReports_NotCreated>Файл звіту створити не вдалося. Перевірте, чи є на диску вільне місце.</ModReports_NotCreated>
+  <ModReports_Again>Спробувати ще раз</ModReports_Again>
+  <ModReports_GitHubSteps>Відкрилися сторінка GitHub і папка.\n\n1. Перетягніть файл {0} з папки на сторінку.\n2. Натисніть на сторінці «Create».\n\nДля цього потрібен обліковий запис GitHub, і звіт побачать усі.</ModReports_GitHubSteps>
+  <ModReports_FileSaved>Файл звіту лежить тут:\n{0}</ModReports_FileSaved>
+  <ModReports_SentHint>Якщо розробник відповість, ви побачите відповідь у головному меню гри.</ModReports_SentHint>
+  <ModReports_Checking>Перевірка зв’язку...</ModReports_Checking>
+  <ModReports_Unavailable>Пряме надсилання зараз не працює</ModReports_Unavailable>
+  <ModReports_Discussions>Повідомити в Steam</ModReports_Discussions>
+  <ModReports_DiscussionSteps>Відкрилася сторінка мода в Steam, текст звіту скопійовано.\n\n1. Почніть нове обговорення.\n2. Клацніть поле для тексту й натисніть Ctrl+V.\n\nЗвіт побачать усі. Файлів Steam не приймає.</ModReports_DiscussionSteps>
+  <ModReports_Reply>Ваш звіт {0}</ModReports_Reply>
+  <ModReports_State_accepted>Проблему підтверджено.</ModReports_State_accepted>
+  <ModReports_State_question>Розробнику потрібна ваша відповідь.</ModReports_State_question>
+  <ModReports_State_fixed>Проблему виправлено.</ModReports_State_fixed>
+  <ModReports_State_fixedIn>Проблему виправлено у версії мода {0}.</ModReports_State_fixedIn>
+  <ModReports_State_declined>Розробник вирішив нічого тут не змінювати.</ModReports_State_declined>
+  <ModReports_State_duplicate>Про цю проблему вже повідомляли.</ModReports_State_duplicate>
+  <ModReports_Answer>Ваша відповідь (необов’язково)</ModReports_Answer>
+  <ModReports_SendAnswer>Надіслати відповідь</ModReports_SendAnswer>
+  <ModReports_AnswerSent>Дякуємо! Вашу відповідь надіслано.</ModReports_AnswerSent>
+  <ModReports_AnswerFailed>Відповідь надіслати не вдалося. Спробуйте пізніше.</ModReports_AnswerFailed>
+  <ModReports_SentTo>Звіт отримає сервер {1}, який вибрав розробник мода {0}.</ModReports_SentTo>
+  <ModReports_Choose>З яким модом проблема?</ModReports_Choose>
+  <ModReports_Errors>Помилок у журналі: {0}</ModReports_Errors>
+  <ModReports_NoMods>Жоден із ваших модів не приймає звіти в такий спосіб.</ModReports_NoMods>
+</LanguageData>

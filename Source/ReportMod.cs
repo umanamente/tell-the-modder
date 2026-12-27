@@ -1,0 +1,77 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Verse;
+
+namespace ModReports;
+
+/// <summary>A mod that takes reports. Everything the author did not write in the file comes from the mod itself.</summary>
+internal sealed class ReportMod
+{
+    private readonly Func<string> facts;
+    private Func<Thing, bool> warns;
+
+    internal ModContentPack Content { get; }
+    internal ReportConfig Config { get; }
+    internal string Id => Content.PackageIdPlayerFacing;
+    internal string Name => Content.Name;
+    internal string Version { get; }
+    /// <summary>Names of the namespaces. An error with one of them belongs to this mod.</summary>
+    internal string[] Namespaces { get; }
+    internal string Discussions { get; }
+    internal List<Assembly> Assemblies => Content.assemblies.loadedAssemblies;
+    /// <summary>Folder for the files of a report, inside the save data of the game.</summary>
+    internal string Folder => Path.Combine(ReportMods.Folder, Id);
+    internal string Archive => Path.Combine(Folder, Id + "-report.zip");
+
+    internal ReportMod(ModContentPack content, ReportConfig config, List<string> mistakes)
+    {
+        Content = content;
+        Config = config;
+        var meta = content.ModMetaData;
+        Version = !meta.ModVersion.NullOrEmpty() ? meta.ModVersion : Assemblies.FirstOrDefault()?.GetName().Version?.ToString() ?? "";
+        Namespaces = config.Namespaces.Length > 0 ? config.Namespaces : ReportText.Roots(Assemblies.SelectMany(Types).Select(type => type.Namespace));
+        Discussions = config.Discussions ?? (meta.OnSteamWorkshop ? "https://steamcommunity.com/sharedfiles/filedetails/discussions/" + meta.GetPublishedFileId() : null);
+        facts = Bind<Func<string>>(config.Facts, mistakes);
+        warns = Bind<Func<Thing, bool>>(config.Warns, mistakes);
+        if (config.Server == null && config.Issues == null && Discussions == null)
+            mistakes.Add("Reports have nowhere to go. Add <server>, <github> or <discussions>");
+    }
+
+    // A missing optional dependency makes some types of a mod unreadable.
+    private static IEnumerable<Type> Types(Assembly assembly)
+    {
+        try { return assembly.GetTypes(); }
+        catch (ReflectionTypeLoadException e) { return e.Types.Where(type => type != null); }
+    }
+
+    private T Bind<T>(string name, List<string> mistakes) where T : Delegate
+    {
+        if (name == null) return null;
+        string[] parts = name.Split(':');
+        var type = Assemblies.Select(assembly => assembly.GetType(parts[0])).FirstOrDefault(found => found != null);
+        var result = type == null ? null : (T)Delegate.CreateDelegate(typeof(T), type, parts[1], false, false);
+        if (result == null) mistakes.Add($"The mod has no static method {name} with the right parameters");
+        return result;
+    }
+
+    internal string Facts() => facts?.Invoke() ?? "";
+
+    /// <summary>Whether a thing shows a problem now. The panel asks in every frame, so a broken method is asked only once.</summary>
+    internal bool HasWarning(Thing thing)
+    {
+        try { return warns != null && warns(thing); }
+        catch (Exception e)
+        {
+            warns = null;
+            Log.Warning($"{ReportMods.Prefix}{Config.Warns} of {Name} failed and is not used again. {e}");
+            return false;
+        }
+    }
+
+    internal bool Owns(LogMessage message) => ReportText.Mentions(message.text, Namespaces) || ReportText.Mentions(message.StackTrace, Namespaces);
+
+    internal IEnumerable<LogMessage> Errors() => Log.Messages.Where(message => message.type == LogMessageType.Error && Owns(message));
+}

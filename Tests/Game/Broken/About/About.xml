@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Test Broken</name>
+  <author>Test</author>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <packageId>test.broken</packageId>
+  <modVersion>1.0</modVersion>
+  <description>Used only by the check inside the game.</description>
+</ModMetaData>

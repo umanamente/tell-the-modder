@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ModReports_Title>回報問題</ModReports_Title>
+  <ModReports_What>發生了什麼問題？</ModReports_What>
+  <ModReports_Contact>電子郵件或 Discord（選填）</ModReports_Contact>
+  <ModReports_Steam>附上我的 Steam 個人檔案（{0}）</ModReports_Steam>
+  <ModReports_Picture>附上螢幕截圖</ModReports_Picture>
+  <ModReports_Save>附上最近的存檔（{0}）</ModReports_Save>
+  <ModReports_Content>回報包含遊戲記錄檔、模組清單、本模組的設定以及所選物件的資料。記錄檔中的帳戶名稱和電腦名稱會被移除。在您按下按鈕之前，不會傳送任何內容。</ModReports_Content>
+  <ModReports_Send>傳送回報</ModReports_Send>
+  <ModReports_Working>請稍候……</ModReports_Working>
+  <ModReports_GitHub>在 GitHub 上回報</ModReports_GitHub>
+  <ModReports_Files>顯示回報檔案</ModReports_Files>
+  <ModReports_Sent>謝謝！回報 {0} 已傳送。</ModReports_Sent>
+  <ModReports_NoFiles>描述已送達，但附加檔案未能送達。</ModReports_NoFiles>
+  <ModReports_SaveTooLarge>存檔過大，無法傳送。</ModReports_SaveTooLarge>
+  <ModReports_Failed>回報未能傳送。請檢查網路連線後重試。</ModReports_Failed>
+  <ModReports_Limit>伺服器今天不再接收回報。請明天再試。</ModReports_Limit>
+  <ModReports_NotCreated>無法建立回報檔案。請檢查磁碟是否有可用空間。</ModReports_NotCreated>
+  <ModReports_Again>再試一次</ModReports_Again>
+  <ModReports_GitHubSteps>已開啟 GitHub 頁面和一個資料夾。\n\n1. 將資料夾中的 {0} 拖到頁面上。\n2. 在頁面上按「Create」。\n\n此方式需要 GitHub 帳戶，且所有人都能看到回報。</ModReports_GitHubSteps>
+  <ModReports_FileSaved>回報檔案位於：\n{0}</ModReports_FileSaved>
+  <ModReports_SentHint>如果開發者回覆，您會在遊戲主選單中看到。</ModReports_SentHint>
+  <ModReports_Checking>正在檢查連線……</ModReports_Checking>
+  <ModReports_Unavailable>目前無法直接傳送</ModReports_Unavailable>
+  <ModReports_Discussions>在 Steam 上回報</ModReports_Discussions>
+  <ModReports_DiscussionSteps>已開啟模組的 Steam 頁面，回報文字已複製。\n\n1. 按「發起新討論」。\n2. 點選文字欄位並按 Ctrl+V。\n\n所有人都能看到回報。Steam 不接收檔案。</ModReports_DiscussionSteps>
+  <ModReports_Reply>您的回報 {0}</ModReports_Reply>
+  <ModReports_State_accepted>問題已確認。</ModReports_State_accepted>
+  <ModReports_State_question>開發者需要您的回覆。</ModReports_State_question>
+  <ModReports_State_fixed>問題已修正。</ModReports_State_fixed>
+  <ModReports_State_fixedIn>問題已在模組 {0} 版中修正。</ModReports_State_fixedIn>
+  <ModReports_State_declined>開發者決定不對此作出變更。</ModReports_State_declined>
+  <ModReports_State_duplicate>此問題先前已有人回報。</ModReports_State_duplicate>
+  <ModReports_Answer>您的回覆（選填）</ModReports_Answer>
+  <ModReports_SendAnswer>傳送回覆</ModReports_SendAnswer>
+  <ModReports_AnswerSent>謝謝！您的回覆已傳送。</ModReports_AnswerSent>
+  <ModReports_AnswerFailed>回覆未能傳送。請稍後再試。</ModReports_AnswerFailed>
+  <ModReports_SentTo>回報將傳送到伺服器 {1}，該伺服器由 {0} 的開發者選擇。</ModReports_SentTo>
+  <ModReports_Choose>哪個模組有問題？</ModReports_Choose>
+  <ModReports_Errors>記錄檔中的錯誤：{0}</ModReports_Errors>
+  <ModReports_NoMods>您的模組都不支援以這種方式接收回報。</ModReports_NoMods>
+</LanguageData>

@@ -1,0 +1,8 @@
+/.local/
+/artifacts/
+**/obj/
+**/bin/
+*.user
+/.vs/
+/.idea/
+About/PublishedFileId.txt

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ModReports_Title>Segnala un problema</ModReports_Title>
+  <ModReports_What>Che cosa non ha funzionato?</ModReports_What>
+  <ModReports_Contact>E-mail o Discord (facoltativo)</ModReports_Contact>
+  <ModReports_Steam>Allega il mio profilo Steam ({0})</ModReports_Steam>
+  <ModReports_Picture>Allega uno screenshot</ModReports_Picture>
+  <ModReports_Save>Allega l’ultimo salvataggio ({0})</ModReports_Save>
+  <ModReports_Content>La segnalazione contiene il registro di gioco, l’elenco delle mod, le impostazioni di questa mod e i dati degli oggetti selezionati. I nomi del tuo account e del tuo computer vengono rimossi dal registro. Non viene inviato nulla finché non premi un pulsante.</ModReports_Content>
+  <ModReports_Send>Invia la segnalazione</ModReports_Send>
+  <ModReports_Working>Attendi...</ModReports_Working>
+  <ModReports_GitHub>Segnala su GitHub</ModReports_GitHub>
+  <ModReports_Files>Mostra il file della segnalazione</ModReports_Files>
+  <ModReports_Sent>Grazie! La segnalazione {0} è stata inviata.</ModReports_Sent>
+  <ModReports_NoFiles>La descrizione è arrivata, ma i file allegati no.</ModReports_NoFiles>
+  <ModReports_SaveTooLarge>Il salvataggio era troppo grande per essere inviato.</ModReports_SaveTooLarge>
+  <ModReports_Failed>Impossibile inviare la segnalazione. Controlla la connessione a internet e riprova.</ModReports_Failed>
+  <ModReports_Limit>Oggi il server non accetta altre segnalazioni. Riprova domani.</ModReports_Limit>
+  <ModReports_NotCreated>Impossibile creare il file della segnalazione. Controlla che ci sia spazio libero sul disco.</ModReports_NotCreated>
+  <ModReports_Again>Riprova</ModReports_Again>
+  <ModReports_GitHubSteps>Si sono aperte una pagina GitHub e una cartella.\n\n1. Trascina il file {0} dalla cartella alla pagina.\n2. Premi "Create" sulla pagina.\n\nServe un account GitHub e tutti possono vedere la segnalazione.</ModReports_GitHubSteps>
+  <ModReports_FileSaved>Il file della segnalazione si trova qui:\n{0}</ModReports_FileSaved>
+  <ModReports_SentHint>Se lo sviluppatore risponde, lo vedrai nel menu principale del gioco.</ModReports_SentHint>
+  <ModReports_Checking>Controllo della connessione...</ModReports_Checking>
+  <ModReports_Unavailable>L’invio diretto al momento non funziona</ModReports_Unavailable>
+  <ModReports_Discussions>Segnala su Steam</ModReports_Discussions>
+  <ModReports_DiscussionSteps>Si è aperta la pagina Steam della mod e il testo della segnalazione è stato copiato.\n\n1. Avvia una nuova discussione.\n2. Fai clic sul campo di testo e premi Ctrl+V.\n\nTutti possono vedere la segnalazione. Steam non accetta file.</ModReports_DiscussionSteps>
+  <ModReports_Reply>La tua segnalazione {0}</ModReports_Reply>
+  <ModReports_State_accepted>Il problema è confermato.</ModReports_State_accepted>
+  <ModReports_State_question>Lo sviluppatore ha bisogno della tua risposta.</ModReports_State_question>
+  <ModReports_State_fixed>Il problema è risolto.</ModReports_State_fixed>
+  <ModReports_State_fixedIn>Il problema è risolto nella versione {0} della mod.</ModReports_State_fixedIn>
+  <ModReports_State_declined>Lo sviluppatore ha deciso di non cambiare nulla.</ModReports_State_declined>
+  <ModReports_State_duplicate>Questo problema era già stato segnalato.</ModReports_State_duplicate>
+  <ModReports_Answer>La tua risposta (facoltativa)</ModReports_Answer>
+  <ModReports_SendAnswer>Invia la risposta</ModReports_SendAnswer>
+  <ModReports_AnswerSent>Grazie! La tua risposta è stata inviata.</ModReports_AnswerSent>
+  <ModReports_AnswerFailed>Impossibile inviare la risposta. Riprova più tardi.</ModReports_AnswerFailed>
+  <ModReports_SentTo>La segnalazione va al server {1}, scelto dallo sviluppatore di {0}.</ModReports_SentTo>
+  <ModReports_Choose>Quale mod ha il problema?</ModReports_Choose>
+  <ModReports_Errors>Errori nel registro: {0}</ModReports_Errors>
+  <ModReports_NoMods>Nessuna delle tue mod riceve segnalazioni in questo modo.</ModReports_NoMods>
+</LanguageData>
