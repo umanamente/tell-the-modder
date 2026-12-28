@@ -6,6 +6,7 @@
   <TellTheModder_Steam>Priložiť môj profil na Steame ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Priložiť snímku obrazovky</TellTheModder_Picture>
   <TellTheModder_Save>Priložiť poslednú uloženú hru ({0})</TellTheModder_Save>
+  <TellTheModder_SaveWarning>Uložená hra obsahuje mená a texty, ktoré si napísal(a), a iné mody si v nej môžu ukladať vlastné údaje.</TellTheModder_SaveWarning>
   <TellTheModder_Content>Hlásenie obsahuje herný log, zoznam modov, nastavenia tohto modu a údaje o vybraných objektoch. Názvy tvojho účtu a počítača sa z logu odstránia. Nič sa neodošle, kým nestlačíš tlačidlo.</TellTheModder_Content>
   <TellTheModder_Send>Odoslať hlásenie</TellTheModder_Send>
   <TellTheModder_Working>Počkaj, prosím...</TellTheModder_Working>

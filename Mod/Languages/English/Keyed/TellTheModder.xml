@@ -6,6 +6,7 @@
   <TellTheModder_Steam>Attach my Steam profile ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Attach a screenshot</TellTheModder_Picture>
   <TellTheModder_Save>Attach the latest saved game ({0})</TellTheModder_Save>
+  <TellTheModder_SaveWarning>A saved game contains names and texts that you typed, and other mods can keep their own data there.</TellTheModder_SaveWarning>
   <TellTheModder_Content>The report includes the game log, the mod list, the settings of this mod and data about the selected objects. Your account name and computer name are removed from the log. Nothing is sent until you press a button.</TellTheModder_Content>
   <TellTheModder_Send>Send report</TellTheModder_Send>
   <TellTheModder_Working>Please wait...</TellTheModder_Working>

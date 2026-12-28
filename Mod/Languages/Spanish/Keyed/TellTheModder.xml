@@ -6,6 +6,7 @@
   <TellTheModder_Steam>Adjuntar mi perfil de Steam ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Adjuntar una captura de pantalla</TellTheModder_Picture>
   <TellTheModder_Save>Adjuntar la última partida guardada ({0})</TellTheModder_Save>
+  <TellTheModder_SaveWarning>Una partida guardada contiene nombres y textos que has escrito, y otros mods pueden guardar allí sus propios datos.</TellTheModder_SaveWarning>
   <TellTheModder_Content>El informe incluye el registro del juego, la lista de mods, los ajustes de este mod y los datos de los objetos seleccionados. El nombre de tu cuenta y el de tu ordenador se eliminan del registro. No se envía nada hasta que pulses un botón.</TellTheModder_Content>
   <TellTheModder_Send>Enviar informe</TellTheModder_Send>
   <TellTheModder_Working>Espera, por favor...</TellTheModder_Working>

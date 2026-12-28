@@ -6,6 +6,7 @@
   <TellTheModder_Steam>Đính kèm hồ sơ Steam của tôi ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Đính kèm ảnh chụp màn hình</TellTheModder_Picture>
   <TellTheModder_Save>Đính kèm bản lưu mới nhất ({0})</TellTheModder_Save>
+  <TellTheModder_SaveWarning>Bản lưu chứa tên và văn bản bạn đã nhập, và các mod khác có thể lưu dữ liệu riêng trong đó.</TellTheModder_SaveWarning>
   <TellTheModder_Content>Báo cáo gồm nhật ký trò chơi, danh sách mod, cài đặt của mod này và dữ liệu về các đối tượng đang chọn. Tên tài khoản và tên máy tính của bạn được xóa khỏi nhật ký. Không có gì được gửi cho đến khi bạn nhấn nút.</TellTheModder_Content>
   <TellTheModder_Send>Gửi báo cáo</TellTheModder_Send>
   <TellTheModder_Working>Vui lòng chờ...</TellTheModder_Working>

@@ -6,6 +6,7 @@
   <TellTheModder_Steam>Atașează profilul meu Steam ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Atașează o captură de ecran</TellTheModder_Picture>
   <TellTheModder_Save>Atașează ultima salvare ({0})</TellTheModder_Save>
+  <TellTheModder_SaveWarning>O salvare conține nume și texte scrise de tine, iar alte moduri își pot păstra acolo propriile date.</TellTheModder_SaveWarning>
   <TellTheModder_Content>Raportul conține jurnalul jocului, lista de moduri, setările acestui mod și date despre obiectele selectate. Numele contului și al calculatorului tău sunt eliminate din jurnal. Nu se trimite nimic până nu apeși un buton.</TellTheModder_Content>
   <TellTheModder_Send>Trimite raportul</TellTheModder_Send>
   <TellTheModder_Working>Așteaptă...</TellTheModder_Working>

@@ -6,6 +6,7 @@
   <TellTheModder_Steam>Lisa minu Steami profiil ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Lisa kuvatõmmis</TellTheModder_Picture>
   <TellTheModder_Save>Lisa viimane salvestatud mäng ({0})</TellTheModder_Save>
+  <TellTheModder_SaveWarning>Salvestatud mäng sisaldab nimesid ja tekste, mille oled kirjutanud, ja teised modid võivad seal oma andmeid hoida.</TellTheModder_SaveWarning>
   <TellTheModder_Content>Teade sisaldab mängu logi, modide nimekirja, selle modi seadeid ja andmeid valitud objektide kohta. Sinu konto ja arvuti nimi eemaldatakse logist. Midagi ei saadeta enne, kui vajutad nuppu.</TellTheModder_Content>
   <TellTheModder_Send>Saada teade</TellTheModder_Send>
   <TellTheModder_Working>Palun oota...</TellTheModder_Working>

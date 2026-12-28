@@ -6,6 +6,7 @@
   <TellTheModder_Steam>Додати мій профіль Steam ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Додати знімок екрана</TellTheModder_Picture>
   <TellTheModder_Save>Додати останнє збереження ({0})</TellTheModder_Save>
+  <TellTheModder_SaveWarning>У збереженні є імена й тексти, які ви ввели, а інші моди можуть зберігати там свої дані.</TellTheModder_SaveWarning>
   <TellTheModder_Content>Звіт містить журнал гри, список модів, налаштування цього мода й дані вибраних об’єктів. Імена вашого облікового запису та комп’ютера вилучаються з журналу. Нічого не надсилається, доки ви не натиснете кнопку.</TellTheModder_Content>
   <TellTheModder_Send>Надіслати звіт</TellTheModder_Send>
   <TellTheModder_Working>Зачекайте...</TellTheModder_Working>

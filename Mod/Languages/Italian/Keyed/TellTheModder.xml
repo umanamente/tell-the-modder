@@ -6,6 +6,7 @@
   <TellTheModder_Steam>Allega il mio profilo Steam ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Allega uno screenshot</TellTheModder_Picture>
   <TellTheModder_Save>Allega l’ultimo salvataggio ({0})</TellTheModder_Save>
+  <TellTheModder_SaveWarning>Un salvataggio contiene nomi e testi che hai scritto, e altre mod possono tenervi i propri dati.</TellTheModder_SaveWarning>
   <TellTheModder_Content>La segnalazione contiene il registro di gioco, l’elenco delle mod, le impostazioni di questa mod e i dati degli oggetti selezionati. I nomi del tuo account e del tuo computer vengono rimossi dal registro. Non viene inviato nulla finché non premi un pulsante.</TellTheModder_Content>
   <TellTheModder_Send>Invia la segnalazione</TellTheModder_Send>
   <TellTheModder_Working>Attendi...</TellTheModder_Working>
