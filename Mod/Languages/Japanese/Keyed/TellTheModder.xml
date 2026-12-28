@@ -5,12 +5,7 @@
   <TellTheModder_Contact>メールまたはDiscord（任意）</TellTheModder_Contact>
   <TellTheModder_Steam>Steamプロフィールを添付（{0}）</TellTheModder_Steam>
   <TellTheModder_Picture>スクリーンショットを添付</TellTheModder_Picture>
-  <TellTheModder_Save>最新のセーブデータ（{0}）を自分のドライブに保存</TellTheModder_Save>
-  <TellTheModder_SaveSend>開発者にも送る</TellTheModder_SaveSend>
-  <TellTheModder_SaveWarning>セーブデータには、あなたが入力した名前や文章が含まれ、ほかのModが独自のデータを保存していることもあります。リンクを知っている人は誰でもファイルを開けます。</TellTheModder_SaveWarning>
-  <TellTheModder_SaveKeeping>セーブデータを {0} にアップロードしています...</TellTheModder_SaveKeeping>
-  <TellTheModder_SaveKept>セーブデータはあなたの {0} にあります。開けるのはあなただけです。</TellTheModder_SaveKept>
-  <TellTheModder_SaveFailed>セーブデータを {0} にアップロードできませんでした。報告には影響ありません。</TellTheModder_SaveFailed>
+  <TellTheModder_Save>最新のセーブデータを添付（{0}）</TellTheModder_Save>
   <TellTheModder_Content>報告には、ゲームのログ、Modリスト、このModの設定、選択中のオブジェクトの情報が含まれます。アカウント名とコンピューター名はログから削除されます。ボタンを押すまで何も送信されません。</TellTheModder_Content>
   <TellTheModder_Send>報告を送信</TellTheModder_Send>
   <TellTheModder_Working>お待ちください...</TellTheModder_Working>
@@ -19,6 +14,7 @@
   <TellTheModder_Sent>ありがとうございます！報告{0}を送信しました。</TellTheModder_Sent>
   <TellTheModder_SentAlone>ありがとうございます！報告を送信しました。</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>説明文は届きましたが、添付ファイルは届きませんでした。</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>セーブデータが大きすぎて送信できませんでした。</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>報告を送信できませんでした。インターネット接続を確認して、もう一度お試しください。</TellTheModder_Failed>
   <TellTheModder_Limit>サーバーは本日これ以上報告を受け付けません。明日もう一度お試しください。</TellTheModder_Limit>
   <TellTheModder_NotCreated>報告ファイルを作成できませんでした。ディスクに空き容量があるか確認してください。</TellTheModder_NotCreated>
@@ -50,7 +46,7 @@
   <TellTheModder_UploadCode>ブラウザーを開きました。{0} でコード {1} を入力してください。コードはコピー済みです。GitHubはすべてのGistへのアクセスを許可しますが、Tell the Modderは新しいGistを追加するだけです。</TellTheModder_UploadCode>
   <TellTheModder_UploadDone>完了しました。このページを閉じてゲームに戻ってください。</TellTheModder_UploadDone>
   <TellTheModder_UploadFailed>{0} にファイルをアップロードできませんでした。もう一度試すか、アップロードせずに報告を送信してください。</TellTheModder_UploadFailed>
-  <TellTheModder_UploadTexts>{0} はログやModリストなどのテキストだけを受け付けます。画像は含まれません。</TellTheModder_UploadTexts>
+  <TellTheModder_UploadTexts>{0} はログやModリストなどのテキストだけを受け付けます。画像とセーブデータは含まれません。</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>GitHubのページを開きました。報告にはファイルへのリンクがすでに入っています。\n\nページで「Create」を押してください。\n\nGitHubアカウントが必要です。報告は誰でも見ることができます。</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>ModのSteamページを開き、報告の文章をコピーしました。ファイルへのリンクも入っています。\n\n1. 新しいスレッドを作成します。\n2. 入力欄をクリックして Ctrl+V を押します。\n\n報告は誰でも見ることができます。</TellTheModder_DiscussionLinked>
   <TellTheModder_GitHubUnsure>このGitHubへのリンクは自動で見つけたものです。このModの作者のページではない可能性があります。</TellTheModder_GitHubUnsure>

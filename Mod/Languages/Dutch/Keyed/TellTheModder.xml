@@ -5,12 +5,7 @@
   <TellTheModder_Contact>E-mail of Discord (optioneel)</TellTheModder_Contact>
   <TellTheModder_Steam>Mijn Steam-profiel meesturen ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Schermafbeelding meesturen</TellTheModder_Picture>
-  <TellTheModder_Save>Laatste opgeslagen spel ({0}) op mijn drive bewaren</TellTheModder_Save>
-  <TellTheModder_SaveSend>Ook naar de ontwikkelaar sturen</TellTheModder_SaveSend>
-  <TellTheModder_SaveWarning>Een opgeslagen spel bevat namen en teksten die je hebt getypt, en andere mods kunnen er eigen gegevens in bewaren. Iedereen met de link kan het bestand openen.</TellTheModder_SaveWarning>
-  <TellTheModder_SaveKeeping>Het opgeslagen spel wordt geüpload naar {0}...</TellTheModder_SaveKeeping>
-  <TellTheModder_SaveKept>Het opgeslagen spel staat op je {0}. Alleen jij kunt het openen.</TellTheModder_SaveKept>
-  <TellTheModder_SaveFailed>Het opgeslagen spel kon niet worden geüpload naar {0}. Dit heeft geen invloed op de melding.</TellTheModder_SaveFailed>
+  <TellTheModder_Save>Laatste opgeslagen spel meesturen ({0})</TellTheModder_Save>
   <TellTheModder_Content>De melding bevat het spellogboek, de lijst met mods, de instellingen van deze mod en gegevens over de geselecteerde objecten. De namen van je account en je computer worden uit het logboek verwijderd. Er wordt niets verstuurd totdat je op een knop drukt.</TellTheModder_Content>
   <TellTheModder_Send>Melding versturen</TellTheModder_Send>
   <TellTheModder_Working>Even geduld...</TellTheModder_Working>
@@ -19,6 +14,7 @@
   <TellTheModder_Sent>Bedankt! Melding {0} is verstuurd.</TellTheModder_Sent>
   <TellTheModder_SentAlone>Bedankt! De melding is verstuurd.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>De beschrijving is aangekomen, maar de bijgevoegde bestanden niet.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>Het opgeslagen spel was te groot om te versturen.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>De melding kon niet worden verstuurd. Controleer je internetverbinding en probeer het opnieuw.</TellTheModder_Failed>
   <TellTheModder_Limit>De server neemt vandaag geen meldingen meer aan. Probeer het morgen opnieuw.</TellTheModder_Limit>
   <TellTheModder_NotCreated>Het meldingsbestand kon niet worden gemaakt. Controleer of er vrije ruimte op de schijf is.</TellTheModder_NotCreated>
@@ -50,7 +46,7 @@
   <TellTheModder_UploadCode>Je browser is geopend. Voer op {0} de code {1} in, die is al gekopieerd. GitHub geeft toegang tot al je gists, maar Tell the Modder voegt alleen een nieuwe toe.</TellTheModder_UploadCode>
   <TellTheModder_UploadDone>Klaar. Je kunt deze pagina sluiten en teruggaan naar het spel.</TellTheModder_UploadDone>
   <TellTheModder_UploadFailed>De bestanden konden niet naar {0} worden geüpload. Probeer het opnieuw of verstuur de melding zonder upload.</TellTheModder_UploadFailed>
-  <TellTheModder_UploadTexts>{0} neemt alleen tekst aan, zoals het logboek en de lijst met mods. De afbeelding wordt weggelaten.</TellTheModder_UploadTexts>
+  <TellTheModder_UploadTexts>{0} neemt alleen tekst aan, zoals het logboek en de lijst met mods. De afbeelding en het opgeslagen spel worden weggelaten.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Er is een GitHub-pagina geopend, en je melding bevat al een link naar de bestanden.\n\nKlik op de pagina op "Create".\n\nJe hebt hiervoor een GitHub-account nodig, en iedereen kan de melding zien.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>De Steam-pagina van de mod is geopend en de tekst van je melding is gekopieerd. Er staat een link naar de bestanden in.\n\n1. Start een nieuwe discussie.\n2. Klik in het tekstveld en druk op Ctrl+V.\n\nIedereen kan de melding zien.</TellTheModder_DiscussionLinked>
   <TellTheModder_GitHubUnsure>Deze link naar GitHub is automatisch gevonden. De pagina is misschien niet van de maker van deze mod.</TellTheModder_GitHubUnsure>

@@ -5,12 +5,7 @@
   <TellTheModder_Contact>이메일 또는 Discord(선택 사항)</TellTheModder_Contact>
   <TellTheModder_Steam>내 Steam 프로필 첨부({0})</TellTheModder_Steam>
   <TellTheModder_Picture>스크린샷 첨부</TellTheModder_Picture>
-  <TellTheModder_Save>최근 저장 파일({0})을 내 드라이브에 보관</TellTheModder_Save>
-  <TellTheModder_SaveSend>개발자에게도 보내기</TellTheModder_SaveSend>
-  <TellTheModder_SaveWarning>저장 파일에는 직접 입력한 이름과 글이 들어 있으며, 다른 모드가 자체 데이터를 저장해 두었을 수도 있습니다. 링크가 있는 사람은 누구나 파일을 열 수 있습니다.</TellTheModder_SaveWarning>
-  <TellTheModder_SaveKeeping>저장 파일을 {0}에 업로드하는 중...</TellTheModder_SaveKeeping>
-  <TellTheModder_SaveKept>저장 파일이 내 {0}에 있습니다. 본인만 열 수 있습니다.</TellTheModder_SaveKept>
-  <TellTheModder_SaveFailed>저장 파일을 {0}에 업로드하지 못했습니다. 신고에는 영향이 없습니다.</TellTheModder_SaveFailed>
+  <TellTheModder_Save>최근 저장 파일 첨부({0})</TellTheModder_Save>
   <TellTheModder_Content>신고에는 게임 로그, 모드 목록, 이 모드의 설정, 선택한 대상의 정보가 포함됩니다. 로그에서 계정 이름과 컴퓨터 이름은 제거됩니다. 버튼을 누르기 전에는 아무것도 전송되지 않습니다.</TellTheModder_Content>
   <TellTheModder_Send>신고 보내기</TellTheModder_Send>
   <TellTheModder_Working>잠시 기다려 주세요...</TellTheModder_Working>
@@ -19,6 +14,7 @@
   <TellTheModder_Sent>감사합니다! 신고 {0}을(를) 보냈습니다.</TellTheModder_Sent>
   <TellTheModder_SentAlone>감사합니다! 신고를 보냈습니다.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>설명은 전달되었지만 첨부 파일은 전달되지 않았습니다.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>저장 파일이 너무 커서 보내지 못했습니다.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>신고를 보내지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.</TellTheModder_Failed>
   <TellTheModder_Limit>오늘은 서버가 더 이상 신고를 받지 않습니다. 내일 다시 시도하세요.</TellTheModder_Limit>
   <TellTheModder_NotCreated>신고 파일을 만들지 못했습니다. 디스크에 여유 공간이 있는지 확인해 주세요.</TellTheModder_NotCreated>
@@ -50,7 +46,7 @@
   <TellTheModder_UploadCode>브라우저가 열렸습니다. {0}에서 코드 {1}을(를) 입력하세요. 코드는 이미 복사되었습니다. GitHub는 모든 gist에 대한 접근을 허용하지만, Tell the Modder는 새 gist를 추가하기만 합니다.</TellTheModder_UploadCode>
   <TellTheModder_UploadDone>완료되었습니다. 이 페이지를 닫고 게임으로 돌아가세요.</TellTheModder_UploadDone>
   <TellTheModder_UploadFailed>파일을 {0}에 업로드하지 못했습니다. 다시 시도하거나 업로드 없이 신고를 보내세요.</TellTheModder_UploadFailed>
-  <TellTheModder_UploadTexts>{0}에는 로그와 모드 목록 같은 텍스트만 올릴 수 있습니다. 스크린샷은 제외됩니다.</TellTheModder_UploadTexts>
+  <TellTheModder_UploadTexts>{0}에는 로그와 모드 목록 같은 텍스트만 올릴 수 있습니다. 스크린샷과 저장 파일은 제외됩니다.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>GitHub 페이지가 열렸으며, 신고에 이미 파일 링크가 있습니다.\n\n페이지에서 "Create"를 누르세요.\n\nGitHub 계정이 필요하며, 누구나 신고를 볼 수 있습니다.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>모드의 Steam 페이지가 열렸고 신고 내용이 복사되었습니다. 내용에 파일 링크가 있습니다.\n\n1. 새 토론을 시작하세요.\n2. 텍스트 입력란을 클릭하고 Ctrl+V를 누르세요.\n\n누구나 신고를 볼 수 있습니다.</TellTheModder_DiscussionLinked>
   <TellTheModder_GitHubUnsure>이 GitHub 링크는 자동으로 찾은 것입니다. 이 모드 제작자의 페이지가 아닐 수 있습니다.</TellTheModder_GitHubUnsure>

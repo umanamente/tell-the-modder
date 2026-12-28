@@ -111,7 +111,7 @@ public sealed class StorageTests : IDisposable
     {
         Assert.EndsWith("/auth/drive.file", (await SignIn(Allow))["scope"]);
         Assert.True(drive.SignedIn);
-        Assert.Equal("https://drive.google.com/file/d/file-1/view", await drive.Upload(file, "a.zip", true, CancellationToken.None));
+        Assert.Equal("https://drive.google.com/file/d/file-1/view", await drive.Upload(file, "a.zip", CancellationToken.None));
         Assert.Contains("\"parents\":[\"folder-1\"]", calls.Single(call => call.Call == "POST /upload/drive/v3/files").Body);
         Assert.Equal("zip", calls.Single(call => call.Call == "PUT /place").Body);
         Assert.Contains("anyone", calls[^1].Body);
@@ -119,23 +119,11 @@ public sealed class StorageTests : IDisposable
     }
 
     [Fact]
-    public async Task A_file_for_the_player_alone_is_not_shared()
-    {
-        await SignIn(Allow);
-        Assert.Equal("https://drive.google.com/file/d/file-1/view", await drive.Upload(file, "a.zip", false, CancellationToken.None));
-        Assert.DoesNotContain(calls, call => call.Call.EndsWith("/permissions"));
-        var dropbox = new Dropbox("id-2", address + "/auth", address, address);
-        await dropbox.Upload(file, "b.zip", false, CancellationToken.None);
-        Assert.Equal("POST /2/files/upload", calls[^1].Call);
-        await Assert.ThrowsAsync<NotSupportedException>(() => new GitHubGist("id-3", address, address).Upload(file, "c.zip", false, CancellationToken.None));
-    }
-
-    [Fact]
     public async Task Uses_the_folder_of_an_earlier_report()
     {
         folders = """[{"id":"folder-0"}]""";
         await SignIn(Allow);
-        await drive.Upload(file, "a.zip", true, CancellationToken.None);
+        await drive.Upload(file, "a.zip", CancellationToken.None);
         Assert.DoesNotContain(calls, call => call.Call == "POST /drive/v3/files");
         Assert.Contains("folder-0", calls.Single(call => call.Call == "POST /upload/drive/v3/files").Body);
     }
@@ -154,7 +142,7 @@ public sealed class StorageTests : IDisposable
     {
         permission = status;
         await SignIn(Allow);
-        await Assert.ThrowsAsync<HttpRequestException>(() => drive.Upload(file, "a.zip", true, CancellationToken.None));
+        await Assert.ThrowsAsync<HttpRequestException>(() => drive.Upload(file, "a.zip", CancellationToken.None));
         Assert.Equal(signedIn, drive.SignedIn);
     }
 
@@ -167,7 +155,7 @@ public sealed class StorageTests : IDisposable
         try { other.Start(); } catch (System.Net.Sockets.SocketException) { }
         var asked = await SignIn(dropbox, "/oauth2/token", Allow);
         Assert.EndsWith(":47812", asked["redirect_uri"]);
-        Assert.Equal("https://www.dropbox.com/scl/a", await dropbox.Upload(file, "ä 1.zip", true, CancellationToken.None));
+        Assert.Equal("https://www.dropbox.com/scl/a", await dropbox.Upload(file, "ä 1.zip", CancellationToken.None));
         Assert.Equal("zip", calls.Single(call => call.Call == "POST /2/files/upload").Body);
         Assert.Contains("1.zip", calls[^1].Body);
         Assert.Contains("public", calls[^1].Body);
@@ -191,7 +179,7 @@ public sealed class StorageTests : IDisposable
                 writer.Write(text);
             }
         }
-        Assert.Equal("https://gist.github.com/a", await github.Upload(file, "a.zip", true, CancellationToken.None));
+        Assert.Equal("https://gist.github.com/a", await github.Upload(file, "a.zip", CancellationToken.None));
         using var sent = System.Text.Json.JsonDocument.Parse(calls[^1].Body);
         Assert.False(sent.RootElement.GetProperty("public").GetBoolean());
         Assert.Equal(["Player.log", "settings-a.xml"], sent.RootElement.GetProperty("files").EnumerateObject().Select(one => one.Name));

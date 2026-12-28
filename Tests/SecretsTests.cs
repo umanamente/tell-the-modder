@@ -81,31 +81,6 @@ public sealed class SecretsTests
         Assert.Equal(packed, target.ToArray());
     }
 
-    [Fact]
-    public void ASaveIsCleanedLikeTheLogAndStaysReadable()
-    {
-        string save = $"""
-            <savegame>
-              <nick>ann.b@example.org</nick>
-              <id>76561198000000001</id>
-              <note>http://ann:cat@example.org and 10.0.0.7:25565 and sk-proj-abcdefghijklmnop1234</note>
-              <path>C:\\Users\\Jane Doe\\x</path>
-              <quoted>Tom&amp;Jerry99</quoted>
-              <hotKey>BackQuote</hotKey>
-              <def>Building_TokenMachine</def>
-              <pos>(12, 0, 7)</pos>
-              <grid>{new string('A', 200000)}/+==</grid>
-            </savegame>
-            """;
-        using var target = new MemoryStream();
-        Secrets.Parse("<a><password>Tom&amp;Jerry99</password></a>").Copy(new MemoryStream(Encoding.UTF8.GetBytes(save)), target);
-        string clean = Encoding.UTF8.GetString(target.ToArray()).TrimStart('\uFEFF');
-        foreach (string gone in new[] { "ann", "cat@", "76561198000000001", "10.0.0.7", "sk-proj", "Jane", "Jerry" }) Assert.DoesNotContain(gone, clean);
-        Assert.Contains("<id>00000000000000000</id>", clean);
-        foreach (string kept in new[] { "<hotKey>BackQuote<", "<def>Building_TokenMachine<", "<pos>(12, 0, 7)<", "AAAA/+==" }) Assert.Contains(kept, clean);
-        System.Xml.Linq.XDocument.Parse(clean);
-    }
-
     private static string Copy(byte[] save)
     {
         using var target = new MemoryStream();

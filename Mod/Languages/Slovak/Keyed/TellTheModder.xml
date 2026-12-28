@@ -5,12 +5,7 @@
   <TellTheModder_Contact>E-mail alebo Discord (nepovinné)</TellTheModder_Contact>
   <TellTheModder_Steam>Priložiť môj profil na Steame ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Priložiť snímku obrazovky</TellTheModder_Picture>
-  <TellTheModder_Save>Uložiť poslednú uloženú hru ({0}) na môj disk</TellTheModder_Save>
-  <TellTheModder_SaveSend>Poslať ju aj autorovi</TellTheModder_SaveSend>
-  <TellTheModder_SaveWarning>Uložená hra obsahuje mená a texty, ktoré si napísal(a), a iné mody si v nej môžu ukladať vlastné údaje. Súbor otvorí každý, kto má odkaz.</TellTheModder_SaveWarning>
-  <TellTheModder_SaveKeeping>Uložená hra sa nahráva na {0}...</TellTheModder_SaveKeeping>
-  <TellTheModder_SaveKept>Uložená hra je na tvojom {0}. Otvoríš ju len ty.</TellTheModder_SaveKept>
-  <TellTheModder_SaveFailed>Uloženú hru sa nepodarilo nahrať na {0}. Hlásenie to neovplyvní.</TellTheModder_SaveFailed>
+  <TellTheModder_Save>Priložiť poslednú uloženú hru ({0})</TellTheModder_Save>
   <TellTheModder_Content>Hlásenie obsahuje herný log, zoznam modov, nastavenia tohto modu a údaje o vybraných objektoch. Názvy tvojho účtu a počítača sa z logu odstránia. Nič sa neodošle, kým nestlačíš tlačidlo.</TellTheModder_Content>
   <TellTheModder_Send>Odoslať hlásenie</TellTheModder_Send>
   <TellTheModder_Working>Počkaj, prosím...</TellTheModder_Working>
@@ -19,6 +14,7 @@
   <TellTheModder_Sent>Ďakujeme! Hlásenie {0} bolo odoslané.</TellTheModder_Sent>
   <TellTheModder_SentAlone>Ďakujeme! Hlásenie bolo odoslané.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>Opis dorazil, ale priložené súbory nie.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>Uložená hra bola na odoslanie príliš veľká.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Hlásenie sa nepodarilo odoslať. Skontroluj pripojenie na internet a skús to znova.</TellTheModder_Failed>
   <TellTheModder_Limit>Server dnes ďalšie hlásenia neprijíma. Skús to znova zajtra.</TellTheModder_Limit>
   <TellTheModder_NotCreated>Súbor s hlásením sa nepodarilo vytvoriť. Skontroluj, či je na disku voľné miesto.</TellTheModder_NotCreated>
@@ -50,7 +46,7 @@
   <TellTheModder_UploadCode>Otvoril sa prehliadač. Zadaj na {0} kód {1}, už je skopírovaný. GitHub dáva prístup ku všetkým tvojim gistom, ale Tell the Modder len pridá nový.</TellTheModder_UploadCode>
   <TellTheModder_UploadDone>Hotovo. Túto stránku môžeš zavrieť a vrátiť sa do hry.</TellTheModder_UploadDone>
   <TellTheModder_UploadFailed>Súbory sa nepodarilo nahrať na {0}. Skús to znova alebo odošli hlásenie bez nahratia.</TellTheModder_UploadFailed>
-  <TellTheModder_UploadTexts>{0} prijíma len texty, napríklad log a zoznam modov. Obrázok sa vynechá.</TellTheModder_UploadTexts>
+  <TellTheModder_UploadTexts>{0} prijíma len texty, napríklad log a zoznam modov. Obrázok a uložená hra sa vynechajú.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Otvorila sa stránka GitHubu a hlásenie už obsahuje odkaz na súbory.\n\nNa stránke stlač „Create“.\n\nPotrebuješ účet na GitHube a hlásenie uvidí každý.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Otvorila sa stránka modu na Steame a text hlásenia bol skopírovaný. Obsahuje odkaz na súbory.\n\n1. Založ novú diskusiu.\n2. Klikni do textového poľa a stlač Ctrl+V.\n\nHlásenie uvidí každý.</TellTheModder_DiscussionLinked>
   <TellTheModder_GitHubUnsure>Tento odkaz na GitHub bol nájdený automaticky. Stránka nemusí patriť autorovi tohto modu.</TellTheModder_GitHubUnsure>

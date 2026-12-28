@@ -5,12 +5,7 @@
   <TellTheModder_Contact>E-mail vagy Discord (nem kötelező)</TellTheModder_Contact>
   <TellTheModder_Steam>Steam-profilom csatolása ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Képernyőkép csatolása</TellTheModder_Picture>
-  <TellTheModder_Save>Legutóbbi mentés ({0}) feltöltése a saját tárhelyemre</TellTheModder_Save>
-  <TellTheModder_SaveSend>Küldés a fejlesztőnek is</TellTheModder_SaveSend>
-  <TellTheModder_SaveWarning>A mentés általad beírt neveket és szövegeket tartalmaz, és más modok is tárolhatnak benne saját adatokat. A link birtokában bárki megnyithatja a fájlt.</TellTheModder_SaveWarning>
-  <TellTheModder_SaveKeeping>A mentés feltöltése folyamatban: {0}...</TellTheModder_SaveKeeping>
-  <TellTheModder_SaveKept>A mentés a saját tárhelyeden van ({0}). Csak te tudod megnyitni.</TellTheModder_SaveKept>
-  <TellTheModder_SaveFailed>A mentést nem sikerült feltölteni: {0}. Ez a jelentést nem érinti.</TellTheModder_SaveFailed>
+  <TellTheModder_Save>Legutóbbi mentés csatolása ({0})</TellTheModder_Save>
   <TellTheModder_Content>A jelentés tartalmazza a játék naplóját, a modok listáját, ennek a modnak a beállításait és a kijelölt objektumok adatait. A fiókod és a számítógéped nevét töröljük a naplóból. Semmi sem kerül elküldésre, amíg meg nem nyomsz egy gombot.</TellTheModder_Content>
   <TellTheModder_Send>Jelentés küldése</TellTheModder_Send>
   <TellTheModder_Working>Kérlek, várj...</TellTheModder_Working>
@@ -19,6 +14,7 @@
   <TellTheModder_Sent>Köszönjük! A jelentés elküldve, a száma: {0}.</TellTheModder_Sent>
   <TellTheModder_SentAlone>Köszönjük! A jelentés elküldve.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>A leírás megérkezett, a csatolt fájlok viszont nem.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>A mentés túl nagy volt a küldéshez.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>A jelentést nem sikerült elküldeni. Ellenőrizd az internetkapcsolatot, és próbáld újra.</TellTheModder_Failed>
   <TellTheModder_Limit>A szerver ma már nem fogad több jelentést. Próbáld újra holnap.</TellTheModder_Limit>
   <TellTheModder_NotCreated>A jelentés fájlját nem sikerült létrehozni. Ellenőrizd, van-e szabad hely a lemezen.</TellTheModder_NotCreated>
@@ -50,7 +46,7 @@
   <TellTheModder_UploadCode>Megnyílt a böngésző. Írd be a(z) {0} oldalon ezt a kódot: {1}. Már a vágólapon van. A GitHub az összes gistedhez hozzáférést ad, de a Tell the Modder csak egy újat hoz létre.</TellTheModder_UploadCode>
   <TellTheModder_UploadDone>Kész. Bezárhatod ezt az oldalt, és visszatérhetsz a játékba.</TellTheModder_UploadDone>
   <TellTheModder_UploadFailed>A fájlokat nem sikerült feltölteni ide: {0}. Próbáld újra, vagy küldd el a jelentést feltöltés nélkül.</TellTheModder_UploadFailed>
-  <TellTheModder_UploadTexts>A(z) {0} csak szövegeket fogad, például a naplót és a modok listáját. A kép kimarad.</TellTheModder_UploadTexts>
+  <TellTheModder_UploadTexts>A(z) {0} csak szövegeket fogad, például a naplót és a modok listáját. A kép és a mentés kimarad.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Megnyílt egy GitHub-oldal, és a jelentésben már benne van a fájlok linkje.\n\nNyomd meg az oldalon a „Create” gombot.\n\nEhhez GitHub-fiók kell, és a jelentést bárki láthatja.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Megnyílt a mod Steam-oldala, és a jelentés szövege a vágólapra került. Benne van a fájlok linkje.\n\n1. Indíts új témát.\n2. Kattints a szövegmezőbe, és nyomd meg a Ctrl+V billentyűket.\n\nA jelentést bárki láthatja.</TellTheModder_DiscussionLinked>
   <TellTheModder_GitHubUnsure>Ezt a GitHub-linket automatikusan találtuk. Lehet, hogy az oldal nem a mod készítőjéé.</TellTheModder_GitHubUnsure>

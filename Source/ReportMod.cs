@@ -36,7 +36,6 @@ internal sealed class ReportMod
     /// <summary>Folder for the files of a report, inside the save data of the game.</summary>
     internal string Folder => Path.Combine(ReportMods.Folder, Id);
     internal string Archive => Path.Combine(Folder, Id + "-report.zip");
-    internal string SaveArchive => Path.Combine(Folder, Id + "-save.zip");
 
     internal ReportMod(ModContentPack content, ReportConfig config, List<string> mistakes)
     {

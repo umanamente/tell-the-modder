@@ -5,12 +5,7 @@
   <TellTheModder_Contact>E-mail or Discord (optional)</TellTheModder_Contact>
   <TellTheModder_Steam>Attach my Steam profile ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Attach a screenshot</TellTheModder_Picture>
-  <TellTheModder_Save>Save the latest game ({0}) to my drive</TellTheModder_Save>
-  <TellTheModder_SaveSend>Also send it to the developer</TellTheModder_SaveSend>
-  <TellTheModder_SaveWarning>A saved game contains names and texts that you typed, and other mods can keep their own data there. Everyone with the link can open the file.</TellTheModder_SaveWarning>
-  <TellTheModder_SaveKeeping>The saved game is being uploaded to {0}...</TellTheModder_SaveKeeping>
-  <TellTheModder_SaveKept>The saved game is on your {0}. Only you can open it.</TellTheModder_SaveKept>
-  <TellTheModder_SaveFailed>The saved game could not be uploaded to {0}. This does not affect the report.</TellTheModder_SaveFailed>
+  <TellTheModder_Save>Attach the latest saved game ({0})</TellTheModder_Save>
   <TellTheModder_Content>The report includes the game log, the mod list, the settings of this mod and data about the selected objects. Your account name and computer name are removed from the log. Nothing is sent until you press a button.</TellTheModder_Content>
   <TellTheModder_Send>Send report</TellTheModder_Send>
   <TellTheModder_Working>Please wait...</TellTheModder_Working>
@@ -19,6 +14,7 @@
   <TellTheModder_Sent>Thank you! Report {0} was sent.</TellTheModder_Sent>
   <TellTheModder_SentAlone>Thank you! The report was sent.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>The description arrived, but the attached files did not.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>The saved game was too large to send.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>The report could not be sent. Check your internet connection and try again.</TellTheModder_Failed>
   <TellTheModder_Limit>The server accepts no more reports today. Try again tomorrow.</TellTheModder_Limit>
   <TellTheModder_NotCreated>The report file could not be created. Check that the disk has free space.</TellTheModder_NotCreated>
@@ -50,7 +46,7 @@
   <TellTheModder_UploadCode>Your browser has opened. Enter the code {1} on {0}, it is already copied. GitHub gives access to all your gists, but Tell the Modder only adds a new one.</TellTheModder_UploadCode>
   <TellTheModder_UploadDone>Done. You can close this page and return to the game.</TellTheModder_UploadDone>
   <TellTheModder_UploadFailed>The files could not be uploaded to {0}. Try again, or send the report without the upload.</TellTheModder_UploadFailed>
-  <TellTheModder_UploadTexts>{0} takes only texts, such as the log and the mod list. The picture is left out.</TellTheModder_UploadTexts>
+  <TellTheModder_UploadTexts>{0} takes only texts, such as the log and the mod list. The picture and the save are left out.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>A GitHub page has opened, and your report already has a link to the files.\n\nPress "Create" on the page.\n\nThis needs a GitHub account, and everyone can see the report.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>The Steam page of the mod has opened, and the text of your report was copied. It has a link to the files.\n\n1. Press "Start a New Discussion".\n2. Click the text field and press Ctrl+V.\n\nEveryone can see the report.</TellTheModder_DiscussionLinked>
   <TellTheModder_GitHubUnsure>This link to GitHub was found automatically. The page may not belong to the author of this mod.</TellTheModder_GitHubUnsure>

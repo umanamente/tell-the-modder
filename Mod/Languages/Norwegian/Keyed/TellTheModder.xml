@@ -5,12 +5,7 @@
   <TellTheModder_Contact>E-post eller Discord (valgfritt)</TellTheModder_Contact>
   <TellTheModder_Steam>Legg ved Steam-profilen min ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Legg ved et skjermbilde</TellTheModder_Picture>
-  <TellTheModder_Save>Lagre det siste spillet ({0}) på min disk</TellTheModder_Save>
-  <TellTheModder_SaveSend>Send det også til utvikleren</TellTheModder_SaveSend>
-  <TellTheModder_SaveWarning>Et lagret spill inneholder navn og tekster som du har skrevet, og andre modder kan lagre egne data der. Alle med lenken kan åpne filen.</TellTheModder_SaveWarning>
-  <TellTheModder_SaveKeeping>Det lagrede spillet lastes opp til {0}...</TellTheModder_SaveKeeping>
-  <TellTheModder_SaveKept>Det lagrede spillet ligger på din {0}. Bare du kan åpne det.</TellTheModder_SaveKept>
-  <TellTheModder_SaveFailed>Det lagrede spillet kunne ikke lastes opp til {0}. Dette påvirker ikke rapporten.</TellTheModder_SaveFailed>
+  <TellTheModder_Save>Legg ved det siste lagrede spillet ({0})</TellTheModder_Save>
   <TellTheModder_Content>Rapporten inneholder spilloggen, listen over modder, innstillingene for denne modden og data om de valgte objektene. Navnene på kontoen og datamaskinen din fjernes fra loggen. Ingenting sendes før du trykker på en knapp.</TellTheModder_Content>
   <TellTheModder_Send>Send rapport</TellTheModder_Send>
   <TellTheModder_Working>Vent litt...</TellTheModder_Working>
@@ -19,6 +14,7 @@
   <TellTheModder_Sent>Takk! Rapport {0} er sendt.</TellTheModder_Sent>
   <TellTheModder_SentAlone>Takk! Rapporten er sendt.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>Beskrivelsen kom fram, men de vedlagte filene gjorde ikke det.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>Det lagrede spillet var for stort til å sendes.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Rapporten kunne ikke sendes. Sjekk internettforbindelsen og prøv igjen.</TellTheModder_Failed>
   <TellTheModder_Limit>Serveren tar ikke imot flere rapporter i dag. Prøv igjen i morgen.</TellTheModder_Limit>
   <TellTheModder_NotCreated>Rapportfilen kunne ikke opprettes. Sjekk at det er ledig plass på disken.</TellTheModder_NotCreated>
@@ -50,7 +46,7 @@
   <TellTheModder_UploadCode>Nettleseren er åpnet. Skriv inn koden {1} på {0}, den er allerede kopiert. GitHub gir tilgang til alle gistene dine, men Tell the Modder legger bare til en ny.</TellTheModder_UploadCode>
   <TellTheModder_UploadDone>Ferdig. Du kan lukke denne siden og gå tilbake til spillet.</TellTheModder_UploadDone>
   <TellTheModder_UploadFailed>Filene kunne ikke lastes opp til {0}. Prøv igjen, eller send rapporten uten opplasting.</TellTheModder_UploadFailed>
-  <TellTheModder_UploadTexts>{0} tar bare imot tekster, for eksempel loggen og listen over modder. Bildet utelates.</TellTheModder_UploadTexts>
+  <TellTheModder_UploadTexts>{0} tar bare imot tekster, for eksempel loggen og listen over modder. Bildet og det lagrede spillet utelates.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>En GitHub-side er åpnet, og rapporten din har allerede en lenke til filene.\n\nTrykk på «Create» på siden.\n\nDette krever en GitHub-konto, og alle kan se rapporten.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Steam-siden til modden er åpnet, og teksten i rapporten din er kopiert. Den har en lenke til filene.\n\n1. Start en ny diskusjon.\n2. Klikk i tekstfeltet og trykk Ctrl+V.\n\nAlle kan se rapporten.</TellTheModder_DiscussionLinked>
   <TellTheModder_GitHubUnsure>Denne lenken til GitHub ble funnet automatisk. Siden tilhører kanskje ikke utvikleren av denne modden.</TellTheModder_GitHubUnsure>

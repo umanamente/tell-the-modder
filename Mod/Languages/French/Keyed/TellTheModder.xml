@@ -5,12 +5,7 @@
   <TellTheModder_Contact>E-mail ou Discord (facultatif)</TellTheModder_Contact>
   <TellTheModder_Steam>Joindre mon profil Steam ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Joindre une capture d’écran</TellTheModder_Picture>
-  <TellTheModder_Save>Enregistrer la dernière sauvegarde ({0}) sur mon espace</TellTheModder_Save>
-  <TellTheModder_SaveSend>L’envoyer aussi au développeur</TellTheModder_SaveSend>
-  <TellTheModder_SaveWarning>Une sauvegarde contient des noms et des textes que vous avez saisis, et d’autres mods peuvent y garder leurs propres données. Toute personne ayant le lien peut ouvrir le fichier.</TellTheModder_SaveWarning>
-  <TellTheModder_SaveKeeping>Envoi de la sauvegarde vers {0}...</TellTheModder_SaveKeeping>
-  <TellTheModder_SaveKept>La sauvegarde est sur votre {0}. Vous seul pouvez l’ouvrir.</TellTheModder_SaveKept>
-  <TellTheModder_SaveFailed>La sauvegarde n’a pas pu être envoyée vers {0}. Cela ne change rien au rapport.</TellTheModder_SaveFailed>
+  <TellTheModder_Save>Joindre la dernière sauvegarde ({0})</TellTheModder_Save>
   <TellTheModder_Content>Le rapport contient le journal du jeu, la liste des mods, les réglages de ce mod et les données des objets sélectionnés. Le nom de votre compte et celui de votre ordinateur sont retirés du journal. Rien n’est envoyé avant que vous n’appuyiez sur un bouton.</TellTheModder_Content>
   <TellTheModder_Send>Envoyer le rapport</TellTheModder_Send>
   <TellTheModder_Working>Veuillez patienter...</TellTheModder_Working>
@@ -19,6 +14,7 @@
   <TellTheModder_Sent>Merci ! Le rapport {0} a été envoyé.</TellTheModder_Sent>
   <TellTheModder_SentAlone>Merci ! Le rapport a été envoyé.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>La description est arrivée, mais pas les fichiers joints.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>La sauvegarde était trop volumineuse pour être envoyée.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Le rapport n’a pas pu être envoyé. Vérifiez votre connexion internet et réessayez.</TellTheModder_Failed>
   <TellTheModder_Limit>Le serveur n’accepte plus de rapports aujourd’hui. Réessayez demain.</TellTheModder_Limit>
   <TellTheModder_NotCreated>Le fichier du rapport n’a pas pu être créé. Vérifiez qu’il reste de l’espace sur le disque.</TellTheModder_NotCreated>
@@ -50,7 +46,7 @@
   <TellTheModder_UploadCode>Votre navigateur s’est ouvert. Saisissez le code {1} sur {0}, il est déjà copié. GitHub donne accès à tous vos gists, mais Tell the Modder ne fait qu’en ajouter un.</TellTheModder_UploadCode>
   <TellTheModder_UploadDone>C’est fait. Vous pouvez fermer cette page et revenir au jeu.</TellTheModder_UploadDone>
   <TellTheModder_UploadFailed>Les fichiers n’ont pas pu être envoyés sur {0}. Réessayez ou envoyez le rapport sans mise en ligne.</TellTheModder_UploadFailed>
-  <TellTheModder_UploadTexts>{0} n’accepte que des textes, comme le journal et la liste des mods. L’image n’est pas envoyée.</TellTheModder_UploadTexts>
+  <TellTheModder_UploadTexts>{0} n’accepte que des textes, comme le journal et la liste des mods. L’image et la sauvegarde ne sont pas envoyées.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Une page GitHub s’est ouverte, et votre rapport contient déjà un lien vers les fichiers.\n\nCliquez sur « Create » sur la page.\n\nIl faut un compte GitHub, et tout le monde peut voir le rapport.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>La page Steam du mod s’est ouverte et le texte de votre rapport a été copié. Il contient un lien vers les fichiers.\n\n1. Lancez une nouvelle discussion.\n2. Cliquez dans le champ de texte et appuyez sur Ctrl+V.\n\nTout le monde peut voir le rapport.</TellTheModder_DiscussionLinked>
   <TellTheModder_GitHubUnsure>Ce lien GitHub a été trouvé automatiquement. La page n'appartient peut-être pas à l'auteur de ce mod.</TellTheModder_GitHubUnsure>
