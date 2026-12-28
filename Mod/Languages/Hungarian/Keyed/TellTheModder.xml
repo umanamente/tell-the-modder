@@ -6,6 +6,7 @@
   <TellTheModder_Steam>Steam-profilom csatolása ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Képernyőkép csatolása</TellTheModder_Picture>
   <TellTheModder_Save>Legutóbbi mentés csatolása ({0})</TellTheModder_Save>
+  <TellTheModder_SaveWarning>A mentés általad beírt neveket és szövegeket tartalmaz, és más modok is tárolhatnak benne saját adatokat.</TellTheModder_SaveWarning>
   <TellTheModder_Content>A jelentés tartalmazza a játék naplóját, a modok listáját, ennek a modnak a beállításait és a kijelölt objektumok adatait. A fiókod és a számítógéped nevét töröljük a naplóból. Semmi sem kerül elküldésre, amíg meg nem nyomsz egy gombot.</TellTheModder_Content>
   <TellTheModder_Send>Jelentés küldése</TellTheModder_Send>
   <TellTheModder_Working>Kérlek, várj...</TellTheModder_Working>

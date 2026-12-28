@@ -6,6 +6,7 @@
   <TellTheModder_Steam>附上我的 Steam 個人檔案（{0}）</TellTheModder_Steam>
   <TellTheModder_Picture>附上螢幕截圖</TellTheModder_Picture>
   <TellTheModder_Save>附上最近的存檔（{0}）</TellTheModder_Save>
+  <TellTheModder_SaveWarning>存檔包含你輸入的名字和文字，其他模組也可能在其中儲存自己的資料。</TellTheModder_SaveWarning>
   <TellTheModder_Content>回報包含遊戲記錄檔、模組清單、本模組的設定以及所選物件的資料。記錄檔中的帳戶名稱和電腦名稱會被移除。在您按下按鈕之前，不會傳送任何內容。</TellTheModder_Content>
   <TellTheModder_Send>傳送回報</TellTheModder_Send>
   <TellTheModder_Working>請稍候……</TellTheModder_Working>

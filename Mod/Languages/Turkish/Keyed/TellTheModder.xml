@@ -6,6 +6,7 @@
   <TellTheModder_Steam>Steam profilimi ekle ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Ekran görüntüsü ekle</TellTheModder_Picture>
   <TellTheModder_Save>Son kayıtlı oyunu ekle ({0})</TellTheModder_Save>
+  <TellTheModder_SaveWarning>Kayıtlı oyun, yazdığın adları ve metinleri içerir; diğer modlar da orada kendi verilerini tutabilir.</TellTheModder_SaveWarning>
   <TellTheModder_Content>Raporda oyun günlüğü, mod listesi, bu modun ayarları ve seçili nesnelerin verileri bulunur. Hesabının ve bilgisayarının adı günlükten silinir. Sen bir düğmeye basmadan hiçbir şey gönderilmez.</TellTheModder_Content>
   <TellTheModder_Send>Raporu gönder</TellTheModder_Send>
   <TellTheModder_Working>Lütfen bekle...</TellTheModder_Working>

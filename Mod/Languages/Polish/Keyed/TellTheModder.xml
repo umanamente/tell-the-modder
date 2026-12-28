@@ -6,6 +6,7 @@
   <TellTheModder_Steam>Dołącz mój profil Steam ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Dołącz zrzut ekranu</TellTheModder_Picture>
   <TellTheModder_Save>Dołącz ostatni zapis gry ({0})</TellTheModder_Save>
+  <TellTheModder_SaveWarning>Zapis gry zawiera imiona i teksty, które wpisano w grze, a inne mody mogą w nim trzymać własne dane.</TellTheModder_SaveWarning>
   <TellTheModder_Content>Zgłoszenie zawiera dziennik gry, listę modów, ustawienia tego moda i dane o zaznaczonych obiektach. Nazwy twojego konta i komputera są usuwane z dziennika. Nic nie zostanie wysłane, dopóki nie naciśniesz przycisku.</TellTheModder_Content>
   <TellTheModder_Send>Wyślij zgłoszenie</TellTheModder_Send>
   <TellTheModder_Working>Proszę czekać...</TellTheModder_Working>

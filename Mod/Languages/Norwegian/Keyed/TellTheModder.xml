@@ -6,6 +6,7 @@
   <TellTheModder_Steam>Legg ved Steam-profilen min ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Legg ved et skjermbilde</TellTheModder_Picture>
   <TellTheModder_Save>Legg ved det siste lagrede spillet ({0})</TellTheModder_Save>
+  <TellTheModder_SaveWarning>Et lagret spill inneholder navn og tekster som du har skrevet, og andre modder kan lagre egne data der.</TellTheModder_SaveWarning>
   <TellTheModder_Content>Rapporten inneholder spilloggen, listen over modder, innstillingene for denne modden og data om de valgte objektene. Navnene på kontoen og datamaskinen din fjernes fra loggen. Ingenting sendes før du trykker på en knapp.</TellTheModder_Content>
   <TellTheModder_Send>Send rapport</TellTheModder_Send>
   <TellTheModder_Working>Vent litt...</TellTheModder_Working>

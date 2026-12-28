@@ -6,6 +6,7 @@
   <TellTheModder_Steam>Приложить мой профиль Steam ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Приложить снимок экрана</TellTheModder_Picture>
   <TellTheModder_Save>Приложить последнее сохранение ({0})</TellTheModder_Save>
+  <TellTheModder_SaveWarning>В сохранении есть имена и тексты, которые вы ввели, а другие моды могут хранить там свои данные.</TellTheModder_SaveWarning>
   <TellTheModder_Content>Отчёт содержит журнал игры, список модов, настройки этого мода и данные выбранных объектов. Имена вашей учётной записи и компьютера удаляются из журнала. Ничего не отправляется, пока вы не нажмёте кнопку.</TellTheModder_Content>
   <TellTheModder_Send>Отправить отчёт</TellTheModder_Send>
   <TellTheModder_Working>Подождите...</TellTheModder_Working>

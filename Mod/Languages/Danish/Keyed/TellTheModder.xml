@@ -6,6 +6,7 @@
   <TellTheModder_Steam>Vedhæft min Steam-profil ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Vedhæft et skærmbillede</TellTheModder_Picture>
   <TellTheModder_Save>Vedhæft det seneste gemte spil ({0})</TellTheModder_Save>
+  <TellTheModder_SaveWarning>Et gemt spil indeholder navne og tekster, som du har skrevet, og andre mods kan gemme deres egne data i det.</TellTheModder_SaveWarning>
   <TellTheModder_Content>Rapporten indeholder spillets log, listen over mods, indstillingerne for denne mod og data om de valgte objekter. Navnene på din konto og din computer fjernes fra loggen. Intet sendes, før du trykker på en knap.</TellTheModder_Content>
   <TellTheModder_Send>Send rapport</TellTheModder_Send>
   <TellTheModder_Working>Vent venligst...</TellTheModder_Working>
