@@ -5,12 +5,7 @@
   <TellTheModder_Contact>E-post või Discord (valikuline)</TellTheModder_Contact>
   <TellTheModder_Steam>Lisa minu Steami profiil ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Lisa kuvatõmmis</TellTheModder_Picture>
-  <TellTheModder_Save>Salvesta viimane mäng ({0}) minu kettale</TellTheModder_Save>
-  <TellTheModder_SaveSend>Saada see ka arendajale</TellTheModder_SaveSend>
-  <TellTheModder_SaveWarning>Salvestatud mäng sisaldab nimesid ja tekste, mille oled kirjutanud, ja teised modid võivad seal oma andmeid hoida. Kõik, kellel on link, saavad faili avada.</TellTheModder_SaveWarning>
-  <TellTheModder_SaveKeeping>Salvestatud mängu laaditakse üles: {0}...</TellTheModder_SaveKeeping>
-  <TellTheModder_SaveKept>Salvestatud mäng on sinu {0} kontol. Ainult sina saad selle avada.</TellTheModder_SaveKept>
-  <TellTheModder_SaveFailed>Salvestatud mängu ei õnnestunud üles laadida: {0}. Teadet see ei mõjuta.</TellTheModder_SaveFailed>
+  <TellTheModder_Save>Lisa viimane salvestatud mäng ({0})</TellTheModder_Save>
   <TellTheModder_Content>Teade sisaldab mängu logi, modide nimekirja, selle modi seadeid ja andmeid valitud objektide kohta. Sinu konto ja arvuti nimi eemaldatakse logist. Midagi ei saadeta enne, kui vajutad nuppu.</TellTheModder_Content>
   <TellTheModder_Send>Saada teade</TellTheModder_Send>
   <TellTheModder_Working>Palun oota...</TellTheModder_Working>
@@ -19,6 +14,7 @@
   <TellTheModder_Sent>Aitäh! Teade {0} on saadetud.</TellTheModder_Sent>
   <TellTheModder_SentAlone>Aitäh! Teade on saadetud.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>Kirjeldus jõudis kohale, kuid lisatud failid mitte.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>Salvestatud mäng oli saatmiseks liiga suur.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Teadet ei õnnestunud saata. Kontrolli internetiühendust ja proovi uuesti.</TellTheModder_Failed>
   <TellTheModder_Limit>Server ei võta täna rohkem teateid vastu. Proovi homme uuesti.</TellTheModder_Limit>
   <TellTheModder_NotCreated>Teate faili ei õnnestunud luua. Kontrolli, kas kettal on vaba ruumi.</TellTheModder_NotCreated>
@@ -50,7 +46,7 @@
   <TellTheModder_UploadCode>Avanes veebilehitseja. Sisesta lehel {0} kood {1}, see on juba kopeeritud. GitHub annab juurdepääsu kõigile sinu gistidele, kuid Tell the Modder lisab ainult uue.</TellTheModder_UploadCode>
   <TellTheModder_UploadDone>Valmis. Võid selle lehe sulgeda ja mängu tagasi minna.</TellTheModder_UploadDone>
   <TellTheModder_UploadFailed>Faile ei õnnestunud üles laadida: {0}. Proovi uuesti või saada teade ilma üleslaadimiseta.</TellTheModder_UploadFailed>
-  <TellTheModder_UploadTexts>{0} võtab vastu ainult tekste, näiteks logi ja modide nimekirja. Pilt jäetakse välja.</TellTheModder_UploadTexts>
+  <TellTheModder_UploadTexts>{0} võtab vastu ainult tekste, näiteks logi ja modide nimekirja. Pilt ja salvestatud mäng jäetakse välja.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Avanes GitHubi leht ja sinu teates on juba failide link.\n\nVajuta lehel nuppu „Create“.\n\nSelleks on vaja GitHubi kontot ja teadet näevad kõik.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Avanes modi Steami leht ja sinu teate tekst kopeeriti. Selles on failide link.\n\n1. Alusta uut arutelu.\n2. Klõpsa tekstiväljal ja vajuta Ctrl+V.\n\nTeadet näevad kõik.</TellTheModder_DiscussionLinked>
   <TellTheModder_GitHubUnsure>See GitHubi link leiti automaatselt. Leht ei pruugi kuuluda selle modi autorile.</TellTheModder_GitHubUnsure>

@@ -46,10 +46,8 @@ internal sealed class GitHubGist(string clientId, string site = "https://github.
         return await Ask(HttpMethod.Post, site + path, content, cancel).ConfigureAwait(false);
     }
 
-    internal override async Task<string> Upload(string path, string name, bool share, CancellationToken cancel)
+    internal override async Task<string> Upload(string path, string name, CancellationToken cancel)
     {
-        // Whoever knows the address of a gist can open it.
-        if (!share) throw new NotSupportedException("A gist cannot be private");
         var files = new Dictionary<string, object>();
         using (var zip = ZipFile.OpenRead(path))
         {

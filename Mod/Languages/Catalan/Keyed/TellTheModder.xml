@@ -5,12 +5,7 @@
   <TellTheModder_Contact>Correu o Discord (opcional)</TellTheModder_Contact>
   <TellTheModder_Steam>Adjunta el meu perfil de Steam ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Adjunta una captura de pantalla</TellTheModder_Picture>
-  <TellTheModder_Save>Desa l'última partida ({0}) al meu núvol</TellTheModder_Save>
-  <TellTheModder_SaveSend>Envia-la també al desenvolupador</TellTheModder_SaveSend>
-  <TellTheModder_SaveWarning>Una partida desada conté noms i textos que has escrit, i altres mods hi poden guardar dades seves. Tothom qui tingui l'enllaç pot obrir el fitxer.</TellTheModder_SaveWarning>
-  <TellTheModder_SaveKeeping>La partida desada s'està pujant a {0}...</TellTheModder_SaveKeeping>
-  <TellTheModder_SaveKept>La partida desada és al teu {0}. Només tu la pots obrir.</TellTheModder_SaveKept>
-  <TellTheModder_SaveFailed>La partida desada no s'ha pogut pujar a {0}. Això no afecta l'informe.</TellTheModder_SaveFailed>
+  <TellTheModder_Save>Adjunta l'última partida desada ({0})</TellTheModder_Save>
   <TellTheModder_Content>L'informe inclou el registre del joc, la llista de mods, la configuració d'aquest mod i dades dels objectes seleccionats. Els noms del teu compte i del teu ordinador s'eliminen del registre. No s'envia res fins que prems un botó.</TellTheModder_Content>
   <TellTheModder_Send>Envia l'informe</TellTheModder_Send>
   <TellTheModder_Working>Espera...</TellTheModder_Working>
@@ -19,6 +14,7 @@
   <TellTheModder_Sent>Gràcies! S'ha enviat l'informe {0}.</TellTheModder_Sent>
   <TellTheModder_SentAlone>Gràcies! S'ha enviat l'informe.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>La descripció ha arribat, però els fitxers adjunts no.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>La partida desada era massa gran per enviar-la.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>No s'ha pogut enviar l'informe. Comprova la connexió a internet i torna-ho a provar.</TellTheModder_Failed>
   <TellTheModder_Limit>El servidor no accepta més informes avui. Torna-ho a provar demà.</TellTheModder_Limit>
   <TellTheModder_NotCreated>No s'ha pogut crear el fitxer de l'informe. Comprova que hi hagi espai lliure al disc.</TellTheModder_NotCreated>
@@ -50,7 +46,7 @@
   <TellTheModder_UploadCode>S'ha obert el navegador. Introdueix el codi {1} a {0}, ja està copiat. GitHub dona accés a tots els teus gists, però Tell the Modder només n'afegeix un de nou.</TellTheModder_UploadCode>
   <TellTheModder_UploadDone>Fet. Pots tancar aquesta pàgina i tornar al joc.</TellTheModder_UploadDone>
   <TellTheModder_UploadFailed>No s'han pogut pujar els fitxers a {0}. Torna-ho a provar o envia l'informe sense pujar-los.</TellTheModder_UploadFailed>
-  <TellTheModder_UploadTexts>{0} només accepta textos, com ara el registre i la llista de mods. La imatge no s'inclou.</TellTheModder_UploadTexts>
+  <TellTheModder_UploadTexts>{0} només accepta textos, com ara el registre i la llista de mods. La imatge i la partida desada no s'inclouen.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>S'ha obert una pàgina de GitHub, i el teu informe ja té un enllaç als fitxers.\n\nPrem «Create» a la pàgina.\n\nCal un compte de GitHub, i tothom pot veure l'informe.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>S'ha obert la pàgina del mod a Steam i s'ha copiat el text del teu informe. Conté un enllaç als fitxers.\n\n1. Inicia una discussió nova.\n2. Fes clic al camp de text i prem Ctrl+V.\n\nTothom pot veure l'informe.</TellTheModder_DiscussionLinked>
   <TellTheModder_GitHubUnsure>Aquest enllaç a GitHub s'ha trobat automàticament. Potser la pàgina no és de l'autor d'aquest mod.</TellTheModder_GitHubUnsure>

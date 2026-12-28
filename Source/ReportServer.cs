@@ -19,10 +19,10 @@ internal static class ReportServer
 
     internal readonly record struct Receipt(long Id, string Key, bool Files);
 
-    /// <summary>What the server takes now.</summary>
-    internal sealed record Health(bool Accepts);
+    /// <summary>What the server takes now. An older server does not name the size of the files.</summary>
+    internal sealed record Health(bool Accepts, long ArchiveBytes);
 
-    private static readonly Health Closed = new(false);
+    private static readonly Health Closed = new(false, ReportData.MaxArchive);
 
     internal sealed class LimitException : Exception { }
 
@@ -36,7 +36,8 @@ internal static class ReportServer
             using var limit = CancellationTokenSource.CreateLinkedTokenSource(cancel);
             limit.CancelAfter(TimeSpan.FromSeconds(10));
             using var answer = JsonDocument.Parse(await Client.GetStringAsync(mod.Config.Server + "/v1/health", limit.Token).ConfigureAwait(false));
-            return new(answer.RootElement.GetProperty("accepts").GetBoolean());
+            return new(answer.RootElement.GetProperty("accepts").GetBoolean(),
+                answer.RootElement.TryGetProperty("archiveBytes", out var size) ? size.GetInt64() : ReportData.MaxArchive);
         }
         catch (Exception) { return Closed; }
     }
@@ -79,7 +80,6 @@ internal static class ReportServer
         string key = ReportStatus.NewKey();
         var report = Fields(data).ToDictionary(field => field.Key, field => (object)field.Value);
         (report["schema"], report["key"]) = (1, key);
-        if (data.SaveLink != null) report["more"] = new[] { new { title = "Saved game", text = data.SaveLink } };
         string json = JsonSerializer.Serialize(report);
         using var content = new StringContent(json, Encoding.UTF8, "application/json");
         using var answer = await Client.PostAsync(data.About.Config.Server + "/v1/reports", content, cancel).ConfigureAwait(false);
@@ -107,18 +107,18 @@ internal static class ReportServer
         ["summary"] = data.Summary
     };
 
-    /// <summary>Sends everything to a webhook in one request. Files that are too large for it are left out, and the result is false.</summary>
-    internal static async Task<bool> SendToWebhook(ReportData data, CancellationToken cancel)
+    /// <summary>Sends everything to a webhook in one request. What is too large for it is left out: first the save, then all files.</summary>
+    internal static async Task<(bool Files, bool Save)> SendToWebhook(ReportData data, bool hasSave, CancellationToken cancel)
     {
         var report = Fields(data);
         report["schema"] = "1";
         report["title"] = ReportText.Title(data.What.Length > 0 ? data.What : data.FirstError);
         report["modName"] = data.About.Name;
-        if (data.SaveLink != null) report["save"] = data.SaveLink;
         string address = data.About.Config.Webhook;
-        if (await ReportWebhook.Send(Client, address, report, data.About.Archive, cancel).ConfigureAwait(false)) return true;
+        if (await ReportWebhook.Send(Client, address, report, data.About.Archive, cancel).ConfigureAwait(false)) return (true, hasSave);
+        if (hasSave && !data.Pack(0) && await ReportWebhook.Send(Client, address, report, data.About.Archive, cancel).ConfigureAwait(false)) return (true, false);
         await ReportWebhook.Send(Client, address, report, null, cancel).ConfigureAwait(false);
-        return false;
+        return (false, false);
     }
 
     // The text has arrived by now, so lost files do not make the report fail.

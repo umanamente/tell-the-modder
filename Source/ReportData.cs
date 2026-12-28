@@ -19,6 +19,8 @@ namespace TellTheModder;
 /// </summary>
 internal sealed class ReportData
 {
+    // For the storages, and for a server that does not name its own limit.
+    internal const long MaxArchive = 10 * 1024 * 1024;
     private const int MaxMachine = 40000;
 
     /// <summary>The mod that the report is about.</summary>
@@ -34,10 +36,9 @@ internal sealed class ReportData
     internal string FirstError { get; private set; }
     internal string Fingerprint { get; private set; }
     internal string Summary { get; private set; }
+    internal string SavePath { get; private set; }
     /// <summary>Address of the uploaded files, or null.</summary>
     internal string Link { get; set; }
-    /// <summary>Address of the save that the player gives to the author, or null.</summary>
-    internal string SaveLink { get; set; }
     private byte[] picture;
     private readonly Dictionary<string, string> texts = [];
     private string log, settings, crashes;
@@ -73,7 +74,7 @@ internal sealed class ReportData
         return Secrets.Read([.. Directory.Exists(settings) ? Directory.GetFiles(settings, "*.xml") : [], .. File.Exists(hugs) ? [hugs] : Array.Empty<string>()]);
     }
 
-    internal static ReportData Collect(ReportMod mod, string what, string contact, bool withSteam, byte[] picture, Secrets secrets)
+    internal static ReportData Collect(ReportMod mod, string what, string contact, bool withSteam, byte[] picture, bool withSave, Secrets secrets)
     {
         string steamName = SteamManager.Initialized ? SteamFriends.GetPersonaName() : null;
         var error = mod.Errors().FirstOrDefault();
@@ -93,6 +94,7 @@ internal sealed class ReportData
             Selected = string.Join(", ", selected.Select(b => $"{b.def.defName} {b.Position}")),
             FirstError = ReportText.Shorten(errorText, 4000, 1000),
             Fingerprint = ReportText.Fingerprint(errorText, mod.Namespaces),
+            SavePath = withSave ? LastSave?.FullName : null,
             picture = picture,
             secrets = secrets,
             steamName = steamName,
@@ -180,26 +182,18 @@ internal sealed class ReportData
         $"{index + 1}. {mod.Name} | {mod.PackageIdPlayerFacing} | {mod.ModMetaData?.ModVersion} | " +
         (mod.ModMetaData?.OnSteamWorkshop == true ? "Workshop " + mod.ModMetaData.GetPublishedFileId() : mod.ModMetaData?.Source.ToString())));
 
-    /// <summary>Writes the zip file.</summary>
-    internal void Pack()
+    /// <summary>Writes the zip file. Returns false when the save had to be left out because of its size.</summary>
+    internal bool Pack(long most)
     {
         Directory.CreateDirectory(About.Folder);
         AddLog();
         foreach (var file in Directory.Exists(settings) ? Directory.GetFiles(settings, $"Mod_{About.Content.FolderName}_*.xml") : [])
             texts["settings/" + Path.GetFileName(file)] = Clean(Secrets.Settings(ReadShared(file, 5_000_000, 0), InCode));
         AddCrash();
-        if (SaveLink != null) texts["report.txt"] += $"\nSaved game: {SaveLink}\n";
-        Write();
-    }
-
-    /// <summary>Writes a zip file with the save, which goes its own way. The caller deletes it.</summary>
-    internal void PackSave(string save)
-    {
-        Directory.CreateDirectory(About.Folder);
-        using var zip = new ZipArchive(File.Create(About.SaveArchive), ZipArchiveMode.Create);
-        using var source = new FileStream(save, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
-        using var target = zip.CreateEntry("save.rws").Open();
-        secrets.Copy(source, target);
+        Write(SavePath);
+        if (SavePath == null || new FileInfo(About.Archive).Length <= most) return true;
+        Write(null);
+        return false;
     }
 
     private void AddLog()
@@ -235,7 +229,7 @@ internal sealed class ReportData
         }
     }
 
-    private void Write()
+    private void Write(string save)
     {
         using var zip = new ZipArchive(File.Create(About.Archive), ZipArchiveMode.Create);
         foreach (var (name, text) in texts)
@@ -243,9 +237,15 @@ internal sealed class ReportData
             using var writer = new StreamWriter(zip.CreateEntry(name).Open());
             writer.Write(text);
         }
-        if (picture == null) return;
-        using var stream = zip.CreateEntry("screenshot.jpg", CompressionLevel.NoCompression).Open();
-        stream.Write(picture);
+        if (picture != null)
+        {
+            using var stream = zip.CreateEntry("screenshot.jpg", CompressionLevel.NoCompression).Open();
+            stream.Write(picture);
+        }
+        if (save == null) return;
+        using var source = new FileStream(save, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+        using var target = zip.CreateEntry("save.rws").Open();
+        secrets.Copy(source, target);
     }
 
     // The game keeps its log open, and a log of a broken game can take gigabytes.

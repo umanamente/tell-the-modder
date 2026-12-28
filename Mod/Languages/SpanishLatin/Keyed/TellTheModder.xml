@@ -5,12 +5,7 @@
   <TellTheModder_Contact>Correo o Discord (opcional)</TellTheModder_Contact>
   <TellTheModder_Steam>Adjuntar mi perfil de Steam ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Adjuntar una captura de pantalla</TellTheModder_Picture>
-  <TellTheModder_Save>Guardar la última partida ({0}) en mi nube</TellTheModder_Save>
-  <TellTheModder_SaveSend>Enviarla también al desarrollador</TellTheModder_SaveSend>
-  <TellTheModder_SaveWarning>Una partida guardada contiene nombres y textos que escribiste, y otros mods pueden guardar ahí sus propios datos. Cualquiera con el enlace puede abrir el archivo.</TellTheModder_SaveWarning>
-  <TellTheModder_SaveKeeping>La partida guardada se está subiendo a {0}...</TellTheModder_SaveKeeping>
-  <TellTheModder_SaveKept>La partida guardada está en tu {0}. Solo tú puedes abrirla.</TellTheModder_SaveKept>
-  <TellTheModder_SaveFailed>No se pudo subir la partida guardada a {0}. Esto no afecta al reporte.</TellTheModder_SaveFailed>
+  <TellTheModder_Save>Adjuntar la última partida guardada ({0})</TellTheModder_Save>
   <TellTheModder_Content>El reporte incluye el registro del juego, la lista de mods, los ajustes de este mod y los datos de los objetos seleccionados. El nombre de tu cuenta y el de tu computadora se eliminan del registro. No se envía nada hasta que presiones un botón.</TellTheModder_Content>
   <TellTheModder_Send>Enviar reporte</TellTheModder_Send>
   <TellTheModder_Working>Espera, por favor...</TellTheModder_Working>
@@ -19,6 +14,7 @@
   <TellTheModder_Sent>¡Gracias! Se envió el reporte {0}.</TellTheModder_Sent>
   <TellTheModder_SentAlone>¡Gracias! Se envió el reporte.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>La descripción llegó, pero los archivos adjuntos no.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>La partida guardada era demasiado grande para enviarla.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>No se pudo enviar el reporte. Revisa tu conexión a internet e inténtalo de nuevo.</TellTheModder_Failed>
   <TellTheModder_Limit>El servidor no acepta más reportes hoy. Inténtalo mañana.</TellTheModder_Limit>
   <TellTheModder_NotCreated>No se pudo crear el archivo del reporte. Revisa que haya espacio libre en el disco.</TellTheModder_NotCreated>
@@ -50,7 +46,7 @@
   <TellTheModder_UploadCode>Se abrió el navegador. Ingresa el código {1} en {0}, ya está copiado. GitHub da acceso a todos tus gists, pero Tell the Modder solo agrega uno nuevo.</TellTheModder_UploadCode>
   <TellTheModder_UploadDone>Listo. Puedes cerrar esta página y volver al juego.</TellTheModder_UploadDone>
   <TellTheModder_UploadFailed>No se pudieron subir los archivos a {0}. Inténtalo de nuevo o envía el reporte sin subirlos.</TellTheModder_UploadFailed>
-  <TellTheModder_UploadTexts>{0} solo acepta textos, como el registro y la lista de mods. La imagen no se incluye.</TellTheModder_UploadTexts>
+  <TellTheModder_UploadTexts>{0} solo acepta textos, como el registro y la lista de mods. La imagen y la partida guardada no se incluyen.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Se abrió una página de GitHub y tu reporte ya tiene un enlace a los archivos.\n\nPresiona "Create" en la página.\n\nNecesitas una cuenta de GitHub, y todos pueden ver el reporte.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Se abrió la página de Steam del mod y se copió el texto de tu reporte. Tiene un enlace a los archivos.\n\n1. Inicia una nueva discusión.\n2. Haz clic en el campo de texto y presiona Ctrl+V.\n\nTodos pueden ver el reporte.</TellTheModder_DiscussionLinked>
   <TellTheModder_GitHubUnsure>Este enlace de GitHub se encontró automáticamente. Es posible que la página no pertenezca al autor de este mod.</TellTheModder_GitHubUnsure>

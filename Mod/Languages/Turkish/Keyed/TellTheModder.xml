@@ -5,12 +5,7 @@
   <TellTheModder_Contact>E-posta veya Discord (isteğe bağlı)</TellTheModder_Contact>
   <TellTheModder_Steam>Steam profilimi ekle ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Ekran görüntüsü ekle</TellTheModder_Picture>
-  <TellTheModder_Save>Son kayıtlı oyunu ({0}) kendi depolama alanıma kaydet</TellTheModder_Save>
-  <TellTheModder_SaveSend>Geliştiriciye de gönder</TellTheModder_SaveSend>
-  <TellTheModder_SaveWarning>Kayıtlı oyun, yazdığın adları ve metinleri içerir; diğer modlar da orada kendi verilerini tutabilir. Bağlantıya sahip herkes dosyayı açabilir.</TellTheModder_SaveWarning>
-  <TellTheModder_SaveKeeping>Kayıtlı oyun yükleniyor: {0}...</TellTheModder_SaveKeeping>
-  <TellTheModder_SaveKept>Kayıtlı oyun senin {0} hesabında. Yalnızca sen açabilirsin.</TellTheModder_SaveKept>
-  <TellTheModder_SaveFailed>Kayıtlı oyun yüklenemedi: {0}. Bu, raporu etkilemez.</TellTheModder_SaveFailed>
+  <TellTheModder_Save>Son kayıtlı oyunu ekle ({0})</TellTheModder_Save>
   <TellTheModder_Content>Raporda oyun günlüğü, mod listesi, bu modun ayarları ve seçili nesnelerin verileri bulunur. Hesabının ve bilgisayarının adı günlükten silinir. Sen bir düğmeye basmadan hiçbir şey gönderilmez.</TellTheModder_Content>
   <TellTheModder_Send>Raporu gönder</TellTheModder_Send>
   <TellTheModder_Working>Lütfen bekle...</TellTheModder_Working>
@@ -19,6 +14,7 @@
   <TellTheModder_Sent>Teşekkürler! {0} numaralı rapor gönderildi.</TellTheModder_Sent>
   <TellTheModder_SentAlone>Teşekkürler! Rapor gönderildi.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>Açıklama ulaştı, ancak ekli dosyalar ulaşmadı.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>Kayıtlı oyun gönderilemeyecek kadar büyüktü.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Rapor gönderilemedi. İnternet bağlantını kontrol edip tekrar dene.</TellTheModder_Failed>
   <TellTheModder_Limit>Sunucu bugün başka rapor kabul etmiyor. Yarın tekrar dene.</TellTheModder_Limit>
   <TellTheModder_NotCreated>Rapor dosyası oluşturulamadı. Diskte boş yer olup olmadığını kontrol et.</TellTheModder_NotCreated>
@@ -50,7 +46,7 @@
   <TellTheModder_UploadCode>Tarayıcın açıldı. {0} sayfasına {1} kodunu gir, kod zaten kopyalandı. GitHub tüm gist'lerine erişim verir, ancak Tell the Modder yalnızca yeni bir tane ekler.</TellTheModder_UploadCode>
   <TellTheModder_UploadDone>Tamam. Bu sayfayı kapatıp oyuna dönebilirsin.</TellTheModder_UploadDone>
   <TellTheModder_UploadFailed>Dosyalar {0} hizmetine yüklenemedi. Tekrar dene veya raporu dosya yüklemeden gönder.</TellTheModder_UploadFailed>
-  <TellTheModder_UploadTexts>{0} yalnızca günlük ve mod listesi gibi metinleri kabul eder. Görüntü eklenmez.</TellTheModder_UploadTexts>
+  <TellTheModder_UploadTexts>{0} yalnızca günlük ve mod listesi gibi metinleri kabul eder. Görüntü ve kayıtlı oyun eklenmez.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Bir GitHub sayfası açıldı ve raporunda dosyaların bağlantısı zaten var.\n\nSayfada "Create" düğmesine bas.\n\nBunun için GitHub hesabı gerekir ve raporu herkes görebilir.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Modun Steam sayfası açıldı ve raporunun metni kopyalandı. Metinde dosyaların bağlantısı var.\n\n1. Yeni bir tartışma başlat.\n2. Metin alanına tıkla ve Ctrl+V tuşlarına bas.\n\nRaporu herkes görebilir.</TellTheModder_DiscussionLinked>
   <TellTheModder_GitHubUnsure>Bu GitHub bağlantısı otomatik olarak bulundu. Sayfa bu modun yapımcısına ait olmayabilir.</TellTheModder_GitHubUnsure>

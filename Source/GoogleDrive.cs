@@ -17,7 +17,7 @@ internal sealed class GoogleDrive(string clientId, string clientSecret, string s
 
     protected override string Scope => "https://www.googleapis.com/auth/drive.file";
 
-    internal override async Task<string> Upload(string path, string name, bool share, CancellationToken cancel)
+    internal override async Task<string> Upload(string path, string name, CancellationToken cancel)
     {
         string folder = await Folder(cancel).ConfigureAwait(false);
         // Google takes files above 5 MB only in two steps.
@@ -27,10 +27,7 @@ internal sealed class GoogleDrive(string clientId, string clientSecret, string s
         using var file = new StreamContent(File.OpenRead(path));
         file.Headers.ContentType = new MediaTypeHeaderValue("application/zip");
         string id = (await Ask(HttpMethod.Put, place, file, cancel).ConfigureAwait(false)).GetProperty("id").GetString();
-        if (share)
-        {
-            using var shared = await Send(HttpMethod.Post, $"{api}/drive/v3/files/{id}/permissions", Json(new { role = "reader", type = "anyone" }), cancel).ConfigureAwait(false);
-        }
+        using var shared = await Send(HttpMethod.Post, $"{api}/drive/v3/files/{id}/permissions", Json(new { role = "reader", type = "anyone" }), cancel).ConfigureAwait(false);
         return $"https://drive.google.com/file/d/{id}/view";
     }
 

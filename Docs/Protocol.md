@@ -27,7 +27,7 @@ The game asks this when the player opens the window. Without this answer the but
 | Field | Meaning |
 |---|---|
 | `accepts` | `true` if a report of this player would be taken now |
-| `archiveBytes` | Largest file. Without it the game sends at most 10485760 bytes. Only versions 1.0.0 and 1.0.1 of the mod read it, for the save in the file |
+| `archiveBytes` | Largest file. Without it the game sends at most 10485760 bytes |
 | `version` | Version of our server, for people |
 
 ### POST /v1/reports
@@ -45,7 +45,7 @@ JSON, at most 128 KB. Texts can be empty, but `text` or `firstError` is filled.
 | `firstError` | First error of the mod in the log |
 | `fingerprint` | Up to 64 hexadecimal digits, equal for equal errors |
 | `summary` | More about the game, up to 20000 characters |
-| `more` | Optional list of up to 5 objects `{"title", "text"}` with other facts. The mod sends the link to the save there, with the title `Saved game` |
+| `more` | Optional list of up to 5 objects `{"title", "text"}` with other facts. No version of the mod sends it yet |
 
 Answer `201` with `{"id": 12, "uploadKey": "..."}`. `id` is a whole number that the player sees. `429` means that the limit of today is reached.
 

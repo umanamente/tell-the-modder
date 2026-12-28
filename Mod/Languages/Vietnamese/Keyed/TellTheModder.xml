@@ -5,12 +5,7 @@
   <TellTheModder_Contact>E-mail hoặc Discord (không bắt buộc)</TellTheModder_Contact>
   <TellTheModder_Steam>Đính kèm hồ sơ Steam của tôi ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Đính kèm ảnh chụp màn hình</TellTheModder_Picture>
-  <TellTheModder_Save>Lưu bản lưu mới nhất ({0}) vào ổ của tôi</TellTheModder_Save>
-  <TellTheModder_SaveSend>Gửi cả cho nhà phát triển</TellTheModder_SaveSend>
-  <TellTheModder_SaveWarning>Bản lưu chứa tên và văn bản bạn đã nhập, và các mod khác có thể lưu dữ liệu riêng trong đó. Ai có liên kết đều mở được tệp.</TellTheModder_SaveWarning>
-  <TellTheModder_SaveKeeping>Đang tải bản lưu lên {0}...</TellTheModder_SaveKeeping>
-  <TellTheModder_SaveKept>Bản lưu đã nằm trên {0} của bạn. Chỉ bạn mở được.</TellTheModder_SaveKept>
-  <TellTheModder_SaveFailed>Không tải được bản lưu lên {0}. Báo cáo không bị ảnh hưởng.</TellTheModder_SaveFailed>
+  <TellTheModder_Save>Đính kèm bản lưu mới nhất ({0})</TellTheModder_Save>
   <TellTheModder_Content>Báo cáo gồm nhật ký trò chơi, danh sách mod, cài đặt của mod này và dữ liệu về các đối tượng đang chọn. Tên tài khoản và tên máy tính của bạn được xóa khỏi nhật ký. Không có gì được gửi cho đến khi bạn nhấn nút.</TellTheModder_Content>
   <TellTheModder_Send>Gửi báo cáo</TellTheModder_Send>
   <TellTheModder_Working>Vui lòng chờ...</TellTheModder_Working>
@@ -19,6 +14,7 @@
   <TellTheModder_Sent>Cảm ơn bạn! Đã gửi báo cáo {0}.</TellTheModder_Sent>
   <TellTheModder_SentAlone>Cảm ơn bạn! Đã gửi báo cáo.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>Phần mô tả đã đến nơi, nhưng các tệp đính kèm thì chưa.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>Bản lưu quá lớn nên không gửi được.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Không gửi được báo cáo. Hãy kiểm tra kết nối internet rồi thử lại.</TellTheModder_Failed>
   <TellTheModder_Limit>Hôm nay máy chủ không nhận thêm báo cáo. Hãy thử lại vào ngày mai.</TellTheModder_Limit>
   <TellTheModder_NotCreated>Không tạo được tệp báo cáo. Hãy kiểm tra xem ổ đĩa còn chỗ trống không.</TellTheModder_NotCreated>
@@ -50,7 +46,7 @@
   <TellTheModder_UploadCode>Trình duyệt đã mở. Nhập mã {1} trên {0}, mã đã được sao chép sẵn. GitHub cấp quyền truy cập mọi gist của bạn, nhưng Tell the Modder chỉ thêm một gist mới.</TellTheModder_UploadCode>
   <TellTheModder_UploadDone>Xong. Bạn có thể đóng trang này và quay lại trò chơi.</TellTheModder_UploadDone>
   <TellTheModder_UploadFailed>Không tải được tệp lên {0}. Hãy thử lại hoặc gửi báo cáo mà không tải tệp lên.</TellTheModder_UploadFailed>
-  <TellTheModder_UploadTexts>{0} chỉ nhận văn bản, chẳng hạn nhật ký và danh sách mod. Ảnh sẽ bị bỏ qua.</TellTheModder_UploadTexts>
+  <TellTheModder_UploadTexts>{0} chỉ nhận văn bản, chẳng hạn nhật ký và danh sách mod. Ảnh và bản lưu sẽ bị bỏ qua.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>Một trang GitHub đã mở, và báo cáo của bạn đã có liên kết đến các tệp.\n\nNhấn "Create" trên trang.\n\nBạn cần tài khoản GitHub, và mọi người đều xem được báo cáo.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>Trang Steam của mod đã mở và nội dung báo cáo của bạn đã được sao chép. Trong đó có liên kết đến các tệp.\n\n1. Tạo một thảo luận mới.\n2. Nhấp vào ô văn bản rồi nhấn Ctrl+V.\n\nMọi người đều xem được báo cáo.</TellTheModder_DiscussionLinked>
   <TellTheModder_GitHubUnsure>Liên kết GitHub này được tìm thấy tự động. Trang này có thể không thuộc về tác giả của mod.</TellTheModder_GitHubUnsure>

@@ -5,12 +5,7 @@
   <TellTheModder_Contact>邮箱或 Discord（可选）</TellTheModder_Contact>
   <TellTheModder_Steam>附上我的 Steam 个人资料（{0}）</TellTheModder_Steam>
   <TellTheModder_Picture>附上截图</TellTheModder_Picture>
-  <TellTheModder_Save>将最近的存档（{0}）保存到我的网盘</TellTheModder_Save>
-  <TellTheModder_SaveSend>同时发送给开发者</TellTheModder_SaveSend>
-  <TellTheModder_SaveWarning>存档包含你输入的名字和文字，其他模组也可能在其中保存自己的数据。任何有链接的人都能打开该文件。</TellTheModder_SaveWarning>
-  <TellTheModder_SaveKeeping>正在将存档上传到 {0}……</TellTheModder_SaveKeeping>
-  <TellTheModder_SaveKept>存档已保存到你的 {0}，只有你能打开。</TellTheModder_SaveKept>
-  <TellTheModder_SaveFailed>无法将存档上传到 {0}。报告不受影响。</TellTheModder_SaveFailed>
+  <TellTheModder_Save>附上最近的存档（{0}）</TellTheModder_Save>
   <TellTheModder_Content>报告包含游戏日志、模组列表、本模组的设置以及所选物体的数据。日志中的账户名和计算机名会被移除。在您按下按钮之前，不会发送任何内容。</TellTheModder_Content>
   <TellTheModder_Send>发送报告</TellTheModder_Send>
   <TellTheModder_Working>请稍候……</TellTheModder_Working>
@@ -19,6 +14,7 @@
   <TellTheModder_Sent>谢谢！报告 {0} 已发送。</TellTheModder_Sent>
   <TellTheModder_SentAlone>谢谢！报告已发送。</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>描述已送达，但附件未能送达。</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>存档过大，无法发送。</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>报告未能发送。请检查网络连接后重试。</TellTheModder_Failed>
   <TellTheModder_Limit>服务器今天不再接收报告。请明天再试。</TellTheModder_Limit>
   <TellTheModder_NotCreated>无法创建报告文件。请检查磁盘是否有可用空间。</TellTheModder_NotCreated>
@@ -50,7 +46,7 @@
   <TellTheModder_UploadCode>浏览器已打开。请在 {0} 上输入代码 {1}，代码已复制。GitHub 会授予对您所有 gist 的访问权限，但 Tell the Modder 只会添加一个新的。</TellTheModder_UploadCode>
   <TellTheModder_UploadDone>完成。您可以关闭此页面并返回游戏。</TellTheModder_UploadDone>
   <TellTheModder_UploadFailed>文件未能上传到 {0}。请重试，或不上传文件直接发送报告。</TellTheModder_UploadFailed>
-  <TellTheModder_UploadTexts>{0} 只接受文本，例如日志和模组列表。截图不会上传。</TellTheModder_UploadTexts>
+  <TellTheModder_UploadTexts>{0} 只接受文本，例如日志和模组列表。截图和存档不会上传。</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>GitHub 页面已打开，报告中已有文件链接。\n\n请在页面上点击“Create”。\n\n这需要 GitHub 账号，并且所有人都能看到报告。</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>模组的 Steam 页面已打开，报告内容已复制，其中有文件链接。\n\n1. 发起新讨论。\n2. 点击文本框并按 Ctrl+V。\n\n所有人都能看到报告。</TellTheModder_DiscussionLinked>
   <TellTheModder_GitHubUnsure>此 GitHub 链接是自动找到的，该页面可能不属于此模组的作者。</TellTheModder_GitHubUnsure>

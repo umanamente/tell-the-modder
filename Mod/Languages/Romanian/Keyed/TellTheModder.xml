@@ -5,12 +5,7 @@
   <TellTheModder_Contact>E-mail sau Discord (opțional)</TellTheModder_Contact>
   <TellTheModder_Steam>Atașează profilul meu Steam ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Atașează o captură de ecran</TellTheModder_Picture>
-  <TellTheModder_Save>Păstrează ultima salvare ({0}) pe spațiul meu</TellTheModder_Save>
-  <TellTheModder_SaveSend>Trimite-o și autorului</TellTheModder_SaveSend>
-  <TellTheModder_SaveWarning>O salvare conține nume și texte scrise de tine, iar alte moduri își pot păstra acolo propriile date. Oricine are linkul poate deschide fișierul.</TellTheModder_SaveWarning>
-  <TellTheModder_SaveKeeping>Salvarea se încarcă pe {0}...</TellTheModder_SaveKeeping>
-  <TellTheModder_SaveKept>Salvarea este pe contul tău {0}. Doar tu o poți deschide.</TellTheModder_SaveKept>
-  <TellTheModder_SaveFailed>Salvarea nu a putut fi încărcată pe {0}. Raportul nu este afectat.</TellTheModder_SaveFailed>
+  <TellTheModder_Save>Atașează ultima salvare ({0})</TellTheModder_Save>
   <TellTheModder_Content>Raportul conține jurnalul jocului, lista de moduri, setările acestui mod și date despre obiectele selectate. Numele contului și al calculatorului tău sunt eliminate din jurnal. Nu se trimite nimic până nu apeși un buton.</TellTheModder_Content>
   <TellTheModder_Send>Trimite raportul</TellTheModder_Send>
   <TellTheModder_Working>Așteaptă...</TellTheModder_Working>
@@ -19,6 +14,7 @@
   <TellTheModder_Sent>Mulțumim! Raportul {0} a fost trimis.</TellTheModder_Sent>
   <TellTheModder_SentAlone>Mulțumim! Raportul a fost trimis.</TellTheModder_SentAlone>
   <TellTheModder_NoFiles>Descrierea a ajuns, dar fișierele atașate nu.</TellTheModder_NoFiles>
+  <TellTheModder_SaveTooLarge>Salvarea a fost prea mare pentru a fi trimisă.</TellTheModder_SaveTooLarge>
   <TellTheModder_Failed>Raportul nu a putut fi trimis. Verifică conexiunea la internet și încearcă din nou.</TellTheModder_Failed>
   <TellTheModder_Limit>Serverul nu mai acceptă rapoarte astăzi. Încearcă din nou mâine.</TellTheModder_Limit>
   <TellTheModder_NotCreated>Fișierul raportului nu a putut fi creat. Verifică dacă există spațiu liber pe disc.</TellTheModder_NotCreated>
@@ -50,7 +46,7 @@
   <TellTheModder_UploadCode>S-a deschis browserul. Introdu codul {1} pe {0}, este deja copiat. GitHub oferă acces la toate gisturile tale, dar Tell the Modder adaugă doar unul nou.</TellTheModder_UploadCode>
   <TellTheModder_UploadDone>Gata. Poți închide această pagină și te poți întoarce în joc.</TellTheModder_UploadDone>
   <TellTheModder_UploadFailed>Fișierele nu au putut fi încărcate pe {0}. Încearcă din nou sau trimite raportul fără încărcare.</TellTheModder_UploadFailed>
-  <TellTheModder_UploadTexts>{0} acceptă doar texte, cum ar fi jurnalul și lista de moduri. Captura este omisă.</TellTheModder_UploadTexts>
+  <TellTheModder_UploadTexts>{0} acceptă doar texte, cum ar fi jurnalul și lista de moduri. Captura și salvarea sunt omise.</TellTheModder_UploadTexts>
   <TellTheModder_GitHubLinked>S-a deschis o pagină GitHub, iar raportul tău conține deja un link către fișiere.\n\nApasă „Create” pe pagină.\n\nAi nevoie de un cont GitHub, iar raportul poate fi văzut de oricine.</TellTheModder_GitHubLinked>
   <TellTheModder_DiscussionLinked>S-a deschis pagina Steam a modului, iar textul raportului a fost copiat. Conține un link către fișiere.\n\n1. Începe o discuție nouă.\n2. Dă clic în câmpul de text și apasă Ctrl+V.\n\nRaportul poate fi văzut de oricine.</TellTheModder_DiscussionLinked>
   <TellTheModder_GitHubUnsure>Acest link GitHub a fost găsit automat. Este posibil ca pagina să nu aparțină autorului acestui mod.</TellTheModder_GitHubUnsure>
