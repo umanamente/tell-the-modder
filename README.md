@@ -1,6 +1,6 @@
 # Tell the Modder
 
-A RimWorld 1.7 mod that lets players report a problem with any mod from inside the game.
+A RimWorld 1.7 mod that lets players report a problem with any mod from inside the game. [Get it on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3864158978).
 
 - **Players** click the bug next to the information button, or "Report a problem" in the menu. If the author runs a report server, the answer appears in the main menu.
 - **Any mod** works at once: the report opens on its GitHub or Steam page with the text ready. The log and other files can go to the player's Google Drive, Dropbox or GitHub.
