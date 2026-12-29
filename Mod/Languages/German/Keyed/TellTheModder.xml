@@ -6,6 +6,7 @@
   <TellTheModder_Steam>Mein Steam-Profil beifügen ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Bildschirmfoto beifügen</TellTheModder_Picture>
   <TellTheModder_Save>Letzten Spielstand beifügen ({0})</TellTheModder_Save>
+  <TellTheModder_SaveWarning>Ein Spielstand enthält Namen und Texte, die du eingegeben hast, und andere Mods können dort eigene Daten ablegen.</TellTheModder_SaveWarning>
   <TellTheModder_Content>Der Bericht enthält das Spielprotokoll, die Modliste, die Einstellungen dieser Mod und Daten der ausgewählten Objekte. Die Namen deines Kontos und deines Computers werden aus dem Protokoll entfernt. Nichts wird gesendet, bevor du eine Schaltfläche drückst.</TellTheModder_Content>
   <TellTheModder_Send>Bericht senden</TellTheModder_Send>
   <TellTheModder_Working>Bitte warten ...</TellTheModder_Working>

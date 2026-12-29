@@ -6,6 +6,7 @@
   <TellTheModder_Steam>Steamプロフィールを添付（{0}）</TellTheModder_Steam>
   <TellTheModder_Picture>スクリーンショットを添付</TellTheModder_Picture>
   <TellTheModder_Save>最新のセーブデータを添付（{0}）</TellTheModder_Save>
+  <TellTheModder_SaveWarning>セーブデータには、あなたが入力した名前や文章が含まれ、ほかのModが独自のデータを保存していることもあります。</TellTheModder_SaveWarning>
   <TellTheModder_Content>報告には、ゲームのログ、Modリスト、このModの設定、選択中のオブジェクトの情報が含まれます。アカウント名とコンピューター名はログから削除されます。ボタンを押すまで何も送信されません。</TellTheModder_Content>
   <TellTheModder_Send>報告を送信</TellTheModder_Send>
   <TellTheModder_Working>お待ちください...</TellTheModder_Working>

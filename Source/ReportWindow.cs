@@ -135,8 +135,8 @@ internal sealed class ReportWindow : Window
         bool upload = other && storage != null && (mod.Config.Issues != null || mod.Discussions != null);
         var known = repository is { IsCompletedSuccessfully: true } ? repository.Result : null;
         string doubt = Doubt(known);
-        const float warning = 60;
-        float below = (direct ? 34 + row + buttons + 8 : 0) + row * (upload ? 3 : 2) + 80 + (doubt.Length > 0 ? warning : 0) + buttons + 12;
+        const float warning = 60, about = 36;
+        float below = (direct ? 34 + row + buttons + 8 : 0) + row * (upload ? 3 : 2) + (save != null ? about : 0) + 80 + (doubt.Length > 0 ? warning : 0) + buttons + 12;
         var area = new Rect(r.x, y, r.width, Math.Max(60, r.yMax - y - below));
         string typed = Widgets.TextArea(area, what, busy);
         if (!busy) what = typed.Length > MaxText ? typed[..MaxText] : typed;
@@ -152,7 +152,12 @@ internal sealed class ReportWindow : Window
         }
         if (inColony) Option(new Rect(r.x, y, r.width, row), Tr("Picture"), ref withPicture, busy);
         y += row;
-        if (save != null) Option(new Rect(r.x, y, r.width, row), Tr("Save", Path.GetFileNameWithoutExtension(save.Name)), ref withSave, busy);
+        if (save != null)
+        {
+            Option(new Rect(r.x, y, r.width, row), Tr("Save", Path.GetFileNameWithoutExtension(save.Name)), ref withSave, busy);
+            Label(new Rect(r.x + 32, y + row, r.width - 32, about), Tr("SaveWarning"), Amber, GameFont.Tiny, TextAnchor.UpperLeft, true);
+            y += about;
+        }
         y += row;
         if (upload)
         {

@@ -6,6 +6,7 @@
   <TellTheModder_Steam>Bifoga min Steam-profil ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Bifoga en skärmbild</TellTheModder_Picture>
   <TellTheModder_Save>Bifoga det senaste sparade spelet ({0})</TellTheModder_Save>
+  <TellTheModder_SaveWarning>Ett sparat spel innehåller namn och texter som du har skrivit, och andra moddar kan lagra egna data där.</TellTheModder_SaveWarning>
   <TellTheModder_Content>Rapporten innehåller spelets logg, listan över moddar, den här moddens inställningar och data om de valda objekten. Namnen på ditt konto och din dator tas bort ur loggen. Inget skickas förrän du trycker på en knapp.</TellTheModder_Content>
   <TellTheModder_Send>Skicka rapport</TellTheModder_Send>
   <TellTheModder_Working>Vänta...</TellTheModder_Working>

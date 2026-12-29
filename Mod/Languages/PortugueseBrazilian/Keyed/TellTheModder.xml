@@ -6,6 +6,7 @@
   <TellTheModder_Steam>Anexar meu perfil Steam ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Anexar uma captura de tela</TellTheModder_Picture>
   <TellTheModder_Save>Anexar o último jogo salvo ({0})</TellTheModder_Save>
+  <TellTheModder_SaveWarning>Um jogo salvo contém nomes e textos que você digitou, e outros mods podem guardar dados próprios nele.</TellTheModder_SaveWarning>
   <TellTheModder_Content>O relato inclui o registro do jogo, a lista de mods, as configurações deste mod e os dados dos objetos selecionados. O nome da sua conta e o do seu computador são removidos do registro. Nada é enviado até você apertar um botão.</TellTheModder_Content>
   <TellTheModder_Send>Enviar relato</TellTheModder_Send>
   <TellTheModder_Working>Aguarde...</TellTheModder_Working>

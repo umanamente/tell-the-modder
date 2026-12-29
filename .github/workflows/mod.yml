@@ -1,0 +1,27 @@
+name: Mod
+
+# A pull request into main needs the job "tests", so it runs for every pull request, whatever files changed.
+on:
+  push:
+    branches: [develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mod-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test Tests
+      # The reference assemblies replace the game. The numbers of the storage apps are not needed here.
+      - run: dotnet build Source -c Release

@@ -6,6 +6,7 @@
   <TellTheModder_Steam>Επισύναψη του προφίλ μου στο Steam ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Επισύναψη στιγμιότυπου οθόνης</TellTheModder_Picture>
   <TellTheModder_Save>Επισύναψη της τελευταίας αποθήκευσης ({0})</TellTheModder_Save>
+  <TellTheModder_SaveWarning>Μια αποθήκευση περιέχει ονόματα και κείμενα που έγραψες, και άλλα mod μπορεί να κρατούν εκεί δικά τους δεδομένα.</TellTheModder_SaveWarning>
   <TellTheModder_Content>Η αναφορά περιέχει το αρχείο καταγραφής του παιχνιδιού, τη λίστα των mod, τις ρυθμίσεις αυτού του mod και δεδομένα για τα επιλεγμένα αντικείμενα. Τα ονόματα του λογαριασμού και του υπολογιστή σου αφαιρούνται από το αρχείο καταγραφής. Δεν στέλνεται τίποτα μέχρι να πατήσεις ένα κουμπί.</TellTheModder_Content>
   <TellTheModder_Send>Αποστολή αναφοράς</TellTheModder_Send>
   <TellTheModder_Working>Περίμενε...</TellTheModder_Working>

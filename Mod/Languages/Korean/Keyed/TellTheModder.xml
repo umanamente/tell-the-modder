@@ -6,6 +6,7 @@
   <TellTheModder_Steam>내 Steam 프로필 첨부({0})</TellTheModder_Steam>
   <TellTheModder_Picture>스크린샷 첨부</TellTheModder_Picture>
   <TellTheModder_Save>최근 저장 파일 첨부({0})</TellTheModder_Save>
+  <TellTheModder_SaveWarning>저장 파일에는 직접 입력한 이름과 글이 들어 있으며, 다른 모드가 자체 데이터를 저장해 두었을 수도 있습니다.</TellTheModder_SaveWarning>
   <TellTheModder_Content>신고에는 게임 로그, 모드 목록, 이 모드의 설정, 선택한 대상의 정보가 포함됩니다. 로그에서 계정 이름과 컴퓨터 이름은 제거됩니다. 버튼을 누르기 전에는 아무것도 전송되지 않습니다.</TellTheModder_Content>
   <TellTheModder_Send>신고 보내기</TellTheModder_Send>
   <TellTheModder_Working>잠시 기다려 주세요...</TellTheModder_Working>

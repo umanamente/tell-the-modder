@@ -6,6 +6,7 @@
   <TellTheModder_Steam>附上我的 Steam 个人资料（{0}）</TellTheModder_Steam>
   <TellTheModder_Picture>附上截图</TellTheModder_Picture>
   <TellTheModder_Save>附上最近的存档（{0}）</TellTheModder_Save>
+  <TellTheModder_SaveWarning>存档包含你输入的名字和文字，其他模组也可能在其中保存自己的数据。</TellTheModder_SaveWarning>
   <TellTheModder_Content>报告包含游戏日志、模组列表、本模组的设置以及所选物体的数据。日志中的账户名和计算机名会被移除。在您按下按钮之前，不会发送任何内容。</TellTheModder_Content>
   <TellTheModder_Send>发送报告</TellTheModder_Send>
   <TellTheModder_Working>请稍候……</TellTheModder_Working>

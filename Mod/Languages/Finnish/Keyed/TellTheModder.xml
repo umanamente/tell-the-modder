@@ -6,6 +6,7 @@
   <TellTheModder_Steam>Liitä Steam-profiilini ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Liitä kuvakaappaus</TellTheModder_Picture>
   <TellTheModder_Save>Liitä viimeisin tallennus ({0})</TellTheModder_Save>
+  <TellTheModder_SaveWarning>Tallennus sisältää kirjoittamiasi nimiä ja tekstejä, ja muut modit voivat säilyttää siinä omia tietojaan.</TellTheModder_SaveWarning>
   <TellTheModder_Content>Ilmoitus sisältää pelin lokin, modiluettelon, tämän modin asetukset ja valittujen kohteiden tiedot. Käyttäjätilin ja tietokoneen nimet poistetaan lokista. Mitään ei lähetetä ennen kuin painat painiketta.</TellTheModder_Content>
   <TellTheModder_Send>Lähetä ilmoitus</TellTheModder_Send>
   <TellTheModder_Working>Odota hetki...</TellTheModder_Working>

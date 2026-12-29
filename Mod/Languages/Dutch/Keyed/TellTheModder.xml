@@ -6,6 +6,7 @@
   <TellTheModder_Steam>Mijn Steam-profiel meesturen ({0})</TellTheModder_Steam>
   <TellTheModder_Picture>Schermafbeelding meesturen</TellTheModder_Picture>
   <TellTheModder_Save>Laatste opgeslagen spel meesturen ({0})</TellTheModder_Save>
+  <TellTheModder_SaveWarning>Een opgeslagen spel bevat namen en teksten die je hebt getypt, en andere mods kunnen er eigen gegevens in bewaren.</TellTheModder_SaveWarning>
   <TellTheModder_Content>De melding bevat het spellogboek, de lijst met mods, de instellingen van deze mod en gegevens over de geselecteerde objecten. De namen van je account en je computer worden uit het logboek verwijderd. Er wordt niets verstuurd totdat je op een knop drukt.</TellTheModder_Content>
   <TellTheModder_Send>Melding versturen</TellTheModder_Send>
   <TellTheModder_Working>Even geduld...</TellTheModder_Working>

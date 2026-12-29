@@ -202,6 +202,8 @@ public sealed class Probe : GameComponent
         File.WriteAllText(Path.Combine(GenFilePaths.ConfigFolderPath, $"Mod_{farm.Content.FolderName}_FarmMod.xml"),
             $"<SettingsBlock><ModSettings><{speed}>7</{speed}><{apiKey}>{key}</{apiKey}><owner>MyCat</owner><!-- MyCat --><{room}>1</{room}></ModSettings></SettingsBlock>");
         Log.Warning("Sent with " + key);
+        // The window offers a save only when there is one.
+        GameDataSaveLoader.SaveGame("Probe");
         ReportWindow.Open(farm);
         yield return 20;
         var window = Open("ReportWindow");
